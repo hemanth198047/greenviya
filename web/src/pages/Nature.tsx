@@ -1,3 +1,4 @@
+import { Sightings } from './Platform';
 import { CitizenScience, ObservationTools, PlacePhotos } from './Knowledge';
 import { useEffect, useMemo, useState } from 'react';
 import { api, fetchBlob } from '../api';
@@ -132,6 +133,7 @@ export function ObservationsPage() {
         <label className="check"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} />{' '}{tr('Only mine')}</label>
         <select aria-label={tr('Group')} value={group} onChange={(e) => setGroup(e.target.value)}><option value="">{tr('All groups')}</option><Options values={GROUPS} /></select>
       </div>
+      <Sightings />
       <MapView pins={pins} />
       <State data={data} error={error}>{() => data!.length ? <div className="cards">{data!.map((o) => (
         <article key={o.id} className="card">

@@ -34,7 +34,10 @@ public class IdentificationController {
     private final AiGateway ai;
     private final JdbcClient db;
 
-    public IdentificationController(AiGateway ai, JdbcClient db) {
+    private final PlantNet plantNet;
+
+    public IdentificationController(AiGateway ai, JdbcClient db, PlantNet plantNet) {
+        this.plantNet = plantNet;
         this.ai = ai;
         this.db = db;
     }
@@ -45,6 +48,7 @@ public class IdentificationController {
         if (files.isEmpty() || files.size() > 4) throw ApiException.bad("Send one to four photos");
         List<byte[]> clean = new ArrayList<>();
         for (MultipartFile file : files) clean.add(ImageSanitizer.toCleanJpeg(file.getBytes()));
+        if (plantNet.configured()) return fromPlantNet(Current.id(jwt), clean);
         byte[] jpeg = Collage.of(clean);
         var reply = ai.complete(Current.id(jwt), "IDENTIFY", new AiProvider.Request(SYSTEM,
                 List.of(new AiProvider.Turn("user", files.size() == 1 ? "Identify the plant in this photo."
@@ -63,5 +67,22 @@ public class IdentificationController {
         return new Result(out, out.isEmpty()
                 ? "No confident match. Try a closer photo of a leaf or flower."
                 : "These are AI suggestions, not a confirmed identification. Confidence is the model's own estimate.");
+    }
+
+    private Result fromPlantNet(UUID user, List<byte[]> photos) {
+        // The photos leave this server, so the same consent applies as for the AI features.
+        if (!db.sql("select ai_consent from profiles where user_id = ?").param(user).query(Boolean.class).single()) {
+            throw new ApiException(org.springframework.http.HttpStatus.FORBIDDEN, "Turn on AI features in Settings first");
+        }
+        if (db.sql("select count(*) from ai_usage where user_id = ? and created_at > now() - interval '1 day'")
+                .param(user).query(Integer.class).single() >= ai.dailyLimit(user)) {
+            throw new ApiException(org.springframework.http.HttpStatus.TOO_MANY_REQUESTS, "You have reached today's AI limit");
+        }
+        db.sql("insert into ai_usage(user_id, feature, provider, model, succeeded) values (?, 'IDENTIFY', 'plantnet', 'plantnet', true)")
+                .param(user).update();
+        List<Candidate> out = plantNet.identify(photos).stream().map(m -> new Candidate(m.commonName(), m.scientificName(),
+                m.confidencePercent(), "Pl@ntNet match", db.sql("select id from species where lower(scientific_name) = lower(?)")
+                        .param(m.scientificName()).query(UUID.class).optional().orElse(null))).toList();
+        return new Result(out, "Suggestions from Pl@ntNet, not a confirmed identification.");
     }
 }

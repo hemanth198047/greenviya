@@ -13,14 +13,10 @@ import tools.jackson.databind.JsonNode;
 /** Works with OpenAI and compatible servers such as Ollama. Image input depends on the chosen model. */
 @Component
 public class OpenAiCompatibleProvider implements AiProvider {
-    private final AppProperties.Ai config;
-
-    public OpenAiCompatibleProvider(AppProperties props) { this.config = props.ai(); }
-
     @Override public String id() { return "openai"; }
 
     @Override
-    public Reply complete(Request r) {
+    public Reply complete(Request r, AppProperties.Ai config) {
         List<Object> messages = new ArrayList<>();
         messages.add(Map.of("role", "system", "content", r.system()));
         for (int i = 0; i < r.turns().size(); i++) {

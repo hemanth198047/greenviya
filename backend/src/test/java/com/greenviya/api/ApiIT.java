@@ -146,6 +146,23 @@ class ApiIT {
     }
 
     @Test
+    void platformAdditionsWorkAndAreGuarded() throws Exception {
+        String me = register();
+        for (String path : new String[] {"/ai/status", "/journal/timeline", "/me/roles", "/citizen-science/nearby?lat=12.9&lon=77.6"}) {
+            assertEquals(200, call(me, "GET", path, null).status(), path);
+        }
+        for (String path : new String[] {"/admin/staff", "/admin/requests", "/admin/ai-cost", "/admin/support"}) {
+            assertEquals(404, call(me, "GET", path, null).status(), path);
+        }
+        String garden = call(me, "POST", "/gardens", "{\"name\":\"Roof\",\"gardenType\":\"TERRACE\",\"sunlight\":\"FULL\"}").body().get("id").asString();
+        String plant = call(me, "POST", "/gardens/" + garden + "/plants", "{\"nickname\":\"Tulsi\",\"status\":\"ACTIVE\"}").body().get("id").asString();
+        String edit = "{\"nickname\":\"%s\",\"baseVersion\":0}";
+        assertEquals(200, call(me, "POST", "/plants/" + plant + "/notes", edit.formatted("Holy basil")).status());
+        assertEquals(200, call(me, "POST", "/plants/" + plant + "/notes", edit.formatted("Holy basil")).status(), "a repeat is not a conflict");
+        assertEquals(409, call(me, "POST", "/plants/" + plant + "/notes", edit.formatted("Basil")).status());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

@@ -274,6 +274,25 @@ b15("Sensor alert rules", "Notify above or below a value")
 b15("Manual watering requests", "A device may fetch a time-limited request", ["No hardware has been tried"])
 b15("Device health", "Silent-device warning and daily reading count")
 
+# ---- Batch 16 (platform, operations, integrations)
+def b16(feature, desc, issues=()):
+    f("platform", feature, desc, phase=7, issues=list(issues), fe="Implemented", be="Implemented", db="Implemented")
+
+b16("Encrypted file storage", "AES-256-GCM when a key is set", ["Database encryption depends on the host"])
+b16("S3 storage", "Amazon S3 or compatible", ["Never tried against a real service"])
+b16("Virus scanning", "ClamAV daemon before storing", ["Tested against a stand-in only; needs a ClamAV server"])
+b16("Request log and counters", "Request id, one line per request, error counts")
+b16("Backups", "Backup and restore-check scripts", ["Scheduling and off-site copies are up to the operator"])
+b16("HTTPS deployment files", "Caddy proxy and health monitor script", ["Never deployed"])
+b16("AI fallback, cache and cost", "Second provider, one-day cache, cost estimate", ["Never verified live"])
+b16("AI evaluation set", "Four wording checks against a running server", ["Needs an AI service; small"])
+b16("AI settings", "Daily use and history deletion")
+b16("Staff roles", "Support, moderation and content roles")
+b16("Offline plant edits", "Phone edits with conflict detection", ["Never run on a device"])
+b16("Plant identification service", "Pl@ntNet as an alternative", ["Needs a key; never verified live"])
+b16("Citizen science", "Links, and iNaturalist and eBird sightings", ["Off until configured; never verified live"])
+b16("Timeline", "Journal, care and plants in one list")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

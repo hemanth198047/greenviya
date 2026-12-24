@@ -12,14 +12,10 @@ import tools.jackson.databind.JsonNode;
 
 @Component
 public class AnthropicProvider implements AiProvider {
-    private final AppProperties.Ai config;
-
-    public AnthropicProvider(AppProperties props) { this.config = props.ai(); }
-
     @Override public String id() { return "anthropic"; }
 
     @Override
-    public Reply complete(Request r) {
+    public Reply complete(Request r, AppProperties.Ai config) {
         List<Map<String, Object>> messages = new ArrayList<>();
         for (int i = 0; i < r.turns().size(); i++) {
             Turn t = r.turns().get(i);

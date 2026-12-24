@@ -56,11 +56,11 @@ public class ContentController {
     @GetMapping("/articles")
     List<Article> articles() { return db.sql(SELECT + "where published order by topic, title limit 500").query(Article.class).list(); }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @GetMapping("/admin/articles")
     List<Article> allArticles() { return db.sql(SELECT + "order by updated_at desc limit 500").query(Article.class).list(); }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @PostMapping("/admin/articles")
     @ResponseStatus(HttpStatus.CREATED)
     void create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ArticleInput in) {
@@ -70,7 +70,7 @@ public class ContentController {
         audit.log(Current.id(jwt), "ARTICLE_SAVED", id.toString());
     }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @PutMapping("/admin/articles/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void update(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody ArticleInput in) {
@@ -86,14 +86,14 @@ public class ContentController {
         }
     }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @PostMapping("/admin/species")
     @ResponseStatus(HttpStatus.CREATED)
     void addSpecies(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody SpeciesInput in) {
         save(jwt, null, in);
     }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @PutMapping("/admin/species/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void editSpecies(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody SpeciesInput in) {
@@ -122,7 +122,7 @@ public class ContentController {
         audit.log(Current.id(jwt), "SPECIES_SAVED", in.scientificName());
     }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @PostMapping("/admin/challenges")
     @ResponseStatus(HttpStatus.CREATED)
     void challenge(@Valid @RequestBody ChallengeInput in) {
@@ -131,11 +131,11 @@ public class ContentController {
                 .params(in.title().trim(), in.description().trim(), in.metric(), in.target(), in.startsOn(), in.endsOn()).update();
     }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @GetMapping("/admin/flags")
     List<Map<String, Object>> flags() { return db.sql("select key, enabled from feature_flags order by key").query().listOfRows(); }
 
-    @AdminOnly
+    @AdminOnly("CONTENT")
     @PutMapping("/admin/flags/{key}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void flag(@AuthenticationPrincipal Jwt jwt, @PathVariable String key, @RequestBody Flag in) {

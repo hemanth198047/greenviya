@@ -1,4 +1,8 @@
 # Changelog
+## 0.16.0 (24 Dec 2026)
+Batch 16: encrypted and S3 storage, virus scanning, request log, backup and restore check, HTTPS deployment files, AI
+fallback, cache, cost estimate, evaluation set and settings, staff roles, offline plant edits, Pl@ntNet, sightings,
+timeline.
 ## 0.15.0 (24 Dec 2026)
 Batch 15: course authoring, lesson video links, assignments, learning paths, kids game controls and guide, onboarding
 climate, plants and space photos, Home sections, themes, plant drawings, sensor alert rules, manual watering requests,

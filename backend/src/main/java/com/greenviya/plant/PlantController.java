@@ -107,7 +107,7 @@ public class PlantController {
         access.requirePlant(Current.id(jwt), id, Role.EDITOR);
         db.sql("""
                 update plants set species_id=?, nickname=?, acquired_on=?, planted_on=?, purchase_cost=?,
-                  source_nursery=?, location_note=?, container_litres=?, soil_mix=?, notes=?, status=? where id=?""")
+                  source_nursery=?, location_note=?, container_litres=?, soil_mix=?, notes=?, status=?, version=version+1 where id=?""")
                 .params(in.speciesId(), in.nickname(), in.acquiredOn(), in.plantedOn(), in.purchaseCost(),
                         in.sourceNursery(), in.locationNote(), in.containerLitres(), in.soilMix(), in.notes(),
                         in.status(), id)

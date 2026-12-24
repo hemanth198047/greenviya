@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, View } from 'react-native';
 import { api } from '../api';
 import { LANGUAGES, language } from '../i18n';
-import { discard, pending, sync, useCached, type Pending } from '../offline';
+import { discard, overwrite, pending, sync, useCached, type Pending } from '../offline';
 import { enablePush } from '../push';
 import { Button, Card, Input, Screen, nice, useAction } from '../ui';
 import { Inspections, Journal, Observe } from './Field';
@@ -47,6 +47,7 @@ function Waiting({ back }: { back: () => void }) {
       })} />
       {items.map((i) => (
         <Card key={i.ref} title={i.label} lines={[i.problem ? `Refused: ${i.problem}` : 'Not sent yet']}>
+          {!!i.problem && i.body.baseVersion !== undefined && <Button quiet title={t('Keep my version')} onPress={() => run(async () => { await overwrite(i.ref); load(); return ''; })} />}
           <Button quiet title={t('Discard')} onPress={() => Alert.alert('Discard this record?', i.label, [{ text: 'Keep' }, { text: 'Discard', style: 'destructive', onPress: () => { void discard(i.ref).then(load); } }])} />
         </Card>
       ))}

@@ -67,6 +67,7 @@ public class AdminController {
         audit.log(Current.id(jwt), "BUSINESS_" + in.status(), id.toString());
     }
 
+    @AdminOnly("MODERATION")
     @GetMapping("/reports")
     List<Reported> reports() {
         return db.sql("""
@@ -84,6 +85,7 @@ public class AdminController {
                 order by count(*) desc limit 200""").query(Reported.class).list();
     }
 
+    @AdminOnly("MODERATION")
     @PostMapping("/reports/resolve")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Transactional

@@ -1,3 +1,4 @@
+import { Staff } from './Platform';
 import { Operations, PlanOptions } from './Social';
 import { useState } from 'react';
 import { api } from '../api';
@@ -123,5 +124,12 @@ function AuditLog() {
 import { Experts } from './Restoration';
 
 export function AdminPage() {
-  return <><h1>{t('Administration')}</h1><SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><Operations /><AuditLog /></>;
+  const me = useLoad(() => api<{ admin: boolean }>('/me/id'), []);
+  const roles = useLoad(() => api<string[]>('/me/roles'), []);
+  if (!me.data || !roles.data) return <p className="muted" role="status">{t('Loading…')}</p>;
+  const title = <h1>{t('Administration')}</h1>;
+  if (!me.data.admin) {
+    return <>{title}{roles.data.includes('SUPPORT') && <SupportQueue />}{roles.data.includes('MODERATION') && <Reports />}{roles.data.includes('CONTENT') && <><Articles /><Catalogue /><NewChallenge /></>}</>;
+  }
+  return <>{title}<SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><Operations /><Staff /><AuditLog /></>;
 }

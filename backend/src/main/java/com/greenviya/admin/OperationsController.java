@@ -36,14 +36,36 @@ public class OperationsController {
     private final NotificationService notifications;
     private final Audit audit;
     private final double commissionPercent;
+    private final com.greenviya.common.RequestLog requestLog;
+    private final double inputCost, outputCost;
 
     public OperationsController(JdbcClient db, AppProperties props, NotificationService notifications, Audit audit,
-            @Value("${greenviya.market.commission-percent:0}") double commissionPercent) {
+            @Value("${greenviya.market.commission-percent:0}") double commissionPercent,
+            com.greenviya.common.RequestLog requestLog, @Value("${AI_INPUT_COST_PER_MTOK:0}") double inputCost,
+            @Value("${AI_OUTPUT_COST_PER_MTOK:0}") double outputCost) {
+        this.requestLog = requestLog;
+        this.inputCost = inputCost;
+        this.outputCost = outputCost;
         this.db = db;
         this.props = props;
         this.notifications = notifications;
         this.audit = audit;
         this.commissionPercent = commissionPercent;
+    }
+
+    /** Estimated from the prices the operator configured; the provider's bill is the real figure. */
+    @GetMapping("/ai-cost")
+    Map<String, Object> aiCost() {
+        return db.sql("select coalesce(sum(input_tokens), 0) as i, coalesce(sum(output_tokens), 0) as o from ai_usage "
+                + "where created_at > now() - interval '30 days'").query((rs, n) -> Map.<String, Object>of(
+                "priced", inputCost > 0 || outputCost > 0,
+                "estimate", Math.round((rs.getLong("i") * inputCost + rs.getLong("o") * outputCost) / 10_000.0) / 100.0)).single();
+    }
+
+    @GetMapping("/requests")
+    Map<String, Long> requests() {
+        return Map.of("sinceStart", requestLog.requests(), "serverErrors", requestLog.serverErrors(),
+                "averageMillis", requestLog.averageMillis());
     }
 
     @GetMapping("/system")

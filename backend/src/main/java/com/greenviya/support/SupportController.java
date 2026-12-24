@@ -73,17 +73,17 @@ public class SupportController {
         db.sql("update support_tickets set status = 'OPEN', updated_at = now() where id = ?").param(id).update();
     }
 
-    @AdminOnly
+    @AdminOnly("SUPPORT")
     @GetMapping("/admin/support")
     List<Ticket> queue() {
         return db.sql(SELECT + "where status = 'OPEN' order by updated_at limit 200").query(Ticket.class).list();
     }
 
-    @AdminOnly
+    @AdminOnly("SUPPORT")
     @GetMapping("/admin/support/{id}")
     List<Message> adminRead(@PathVariable UUID id) { return messages(id); }
 
-    @AdminOnly
+    @AdminOnly("SUPPORT")
     @PostMapping("/admin/support/{id}")
     @ResponseStatus(HttpStatus.CREATED)
     void answer(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody Reply in,

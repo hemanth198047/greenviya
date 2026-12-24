@@ -10,5 +10,5 @@ public interface AiProvider {
     String id();
 
     /** An image, when present, belongs to the last turn. */
-    Reply complete(Request request);
+    Reply complete(Request request, com.greenviya.common.AppProperties.Ai config);
 }

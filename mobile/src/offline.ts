@@ -80,6 +80,15 @@ export async function sync(): Promise<number> {
   return (await pending()).length;
 }
 
+/** For an edit refused because the record moved on: send it again over the current version. */
+export async function overwrite(ref: string) {
+  const item = (await pending()).find((p) => p.ref === ref);
+  if (!item || item.body.baseVersion === undefined) return;
+  const now = await api<{ version: number }>(item.path);
+  await save((await pending()).map((p) => (p.ref === ref ? { ...p, problem: undefined, body: { ...p.body, baseVersion: now.version } } : p)));
+  await sync();
+}
+
 export async function discard(ref: string) {
   const q = await pending();
   const item = q.find((p) => p.ref === ref);

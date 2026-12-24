@@ -1,3 +1,4 @@
+import { AiSettings, Timeline } from './Platform';
 import { SpaceSection, ThemeChoice } from './Extras';
 import { AnalyticsChoice } from './Social';
 import { JournalSummary } from './Knowledge';
@@ -67,6 +68,7 @@ export function JournalPage() {
           <button className="ghost" onClick={async () => { if (confirm('Delete this entry?')) { await api(`/journal/${e.id}`, 'DELETE'); reload(); } }}>{tr('Delete')}</button></li>
       ))}</ul> : <Empty title={tr('No entries yet')} />}</State>
       <JournalSummary />
+      <Timeline />
     </>
   );
 }
@@ -108,6 +110,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
       <h1>{tr('Settings')}</h1>
       <AnalyticsChoice />
       <ThemeChoice />
+      <AiSettings />
       <SpaceSection />
       <Field label={tr('Appearance')}><select value={theme} onChange={(e) => {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;

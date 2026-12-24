@@ -14,6 +14,29 @@ interface Passport {
   events: { id: string; eventType: string; occurredAt: string; note: string | null }[];
 }
 
+function NotesEditor({ id }: { id: string }) {
+  const saved = useCached<{ nickname: string; locationNote: string | null; notes: string | null; version: number }>(`/plants/${id}/notes`);
+  const [draft, setDraft] = useState<{ nickname: string; notes: string }>();
+  const { message, busy, run } = useAction();
+  if (!saved.data) return null;
+  const value = draft ?? { nickname: saved.data.nickname, notes: saved.data.notes ?? '' };
+  return (
+    <>
+      <Input label={t('Nickname')} value={value.nickname} onChangeText={(nickname) => setDraft({ ...value, nickname })} maxLength={100} />
+      <Input label={t('Notes')} value={value.notes} onChangeText={(notes) => setDraft({ ...value, notes })} maxLength={4000} />
+      {!!message && <Card title={message} lines={[]} />}
+      <Button title={t('Save notes')} disabled={busy || !draft || !value.nickname.trim()} onPress={() => run(async () => {
+        const how = await record({ ref: newRef(), path: `/plants/${id}/notes`, label: `Notes for ${value.nickname}`,
+          body: { nickname: value.nickname.trim(), notes: value.notes || null, locationNote: saved.data!.locationNote, baseVersion: saved.data!.version } });
+        if (how === 'queued') return t('Saved on this phone; it will be sent later.');
+        setDraft(undefined);
+        await saved.reload();
+        return 'Recorded.';
+      })} />
+    </>
+  );
+}
+
 function PlantView({ id, canEdit, back }: { id: string; canEdit: boolean; back: () => void }) {
   const c = useTheme();
   const p = useCached<Passport>(`/plants/${id}`);
@@ -27,6 +50,7 @@ function PlantView({ id, canEdit, back }: { id: string; canEdit: boolean; back: 
       {plant && <Card title={plant.commonName ?? 'Species not set'} lines={[plant.scientificName, plant.gardenName, plant.toxicityNote && `Safety: ${plant.toxicityNote}`]} />}
       {p.data?.schedules.map((s) => <Card key={s.id} title={nice(s.careType)} lines={[`Next on ${s.nextDue}`]} />)}
       {canEdit && plant && <>
+        <NotesEditor id={id} />
         <Chips values={['WATER', 'FERTILIZE', 'PRUNE', 'REPOT', 'INSPECT', 'FLOWERING', 'NOTE']} value={kind} onChange={setKind} />
         <Input label={t('Note (optional)')} value={note} onChangeText={setNote} maxLength={1000} />
         <Button title={t('Record')} disabled={busy} onPress={() => run(async () => {

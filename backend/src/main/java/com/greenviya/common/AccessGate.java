@@ -50,7 +50,11 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
                 .param(feature).query(Boolean.class).single()) {
             throw ApiException.notFound("Page");
         }
-        if (has(method, AdminOnly.class) && !admins.is(user)) throw ApiException.notFound("Page");
+        AdminOnly admin = method.getMethodAnnotation(AdminOnly.class) != null ? method.getMethodAnnotation(AdminOnly.class)
+                : method.getBeanType().getAnnotation(AdminOnly.class);
+        if (admin != null && !admins.is(user) && (admin.value().isEmpty() || !db.sql(
+                "select exists(select 1 from staff_roles where user_id = ? and role = ?)").params(user, admin.value())
+                .query(Boolean.class).single())) throw ApiException.notFound("Page");
         if (has(method, AdultOnly.class) && !flags.adult()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Confirm that you are 18 or older to use this");
         }

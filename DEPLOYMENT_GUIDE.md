@@ -6,3 +6,24 @@ uptime monitoring. Docker images have not been built or verified yet.
 ## First administrator
 Register an account, copy the Account ID from Settings, set `ADMIN_USER_IDS` to it and restart. Without an
 administrator, no business can be approved.
+
+## Optional settings added in 0.16.0
+All are off when unset.
+
+| Variable | Effect |
+|---|---|
+| `FILE_ENCRYPTION_KEY` | 32 bytes in base64 (`openssl rand -base64 32`). New files are encrypted. Losing the key loses them. |
+| `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT` | Store files in S3; credentials from `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Existing local files are not moved. |
+| `CLAMAV_HOST`, `CLAMAV_PORT` | Scan uploads with a clamd server. Uploads are refused while it is unreachable. |
+| `AI_FALLBACK_PROVIDER`, `_BASE_URL`, `_API_KEY`, `_MODEL` | Used when the first AI service fails. |
+| `AI_INPUT_COST_PER_MTOK`, `AI_OUTPUT_COST_PER_MTOK` | Prices for the cost estimate. |
+| `PLANTNET_API_KEY`, `INATURALIST_ENABLED`, `EBIRD_API_KEY` | Outside data services. Check each one's terms first. |
+| `LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs` | JSON logs. |
+
+These must be passed to the `api` service (they are read from `.env` through `env_file`).
+
+## Backups
+`scripts/backup.sh <dir>` then `scripts/restore-check.sh <dump>`. Run both on a schedule and copy the results elsewhere.
+
+## HTTPS and monitoring
+`deploy/docker-compose.prod.yml` adds Caddy. `deploy/monitor.sh` is for cron on a second machine.

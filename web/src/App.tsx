@@ -77,6 +77,7 @@ export function App() {
     if (auth !== 'in') { setAdmin(false); return; }
     api<{ units: string }>('/me').then((p) => setUnits(p.units)).catch(() => {});
     api<{ admin: boolean; expert: boolean }>('/me/id').then((m) => { setAdmin(m.admin); setExpert(m.expert); }).catch(() => {});
+    api<string[]>('/me/roles').then((r) => { if (r.length) setAdmin(true); }).catch(() => {});
   }, [auth]);
   useEffect(() => {
     setSignedOutHandler(() => setAuth('out'));

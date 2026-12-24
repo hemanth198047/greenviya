@@ -5,6 +5,7 @@ import com.greenviya.common.AppProperties;
 import java.util.List;
 import java.util.UUID;
 import org.slf4j.Logger;
+import org.springframework.beans.factory.annotation.Value;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -22,7 +23,13 @@ public class AiGateway {
     private final List<AiProvider> providers;
     private final JsonMapper json;
 
-    public AiGateway(JdbcClient db, AppProperties props, List<AiProvider> providers, JsonMapper json) {
+    private final AppProperties.Ai fallback;
+    private static final java.util.Set<String> CACHED = java.util.Set.of("JOURNAL_SUMMARY", "AGENT_PLAN", "LAYOUT");
+
+    public AiGateway(JdbcClient db, AppProperties props, List<AiProvider> providers, JsonMapper json,
+            @Value("${AI_FALLBACK_PROVIDER:none}") String provider, @Value("${AI_FALLBACK_BASE_URL:}") String baseUrl,
+            @Value("${AI_FALLBACK_API_KEY:}") String apiKey, @Value("${AI_FALLBACK_MODEL:}") String model) {
+        this.fallback = new AppProperties.Ai(provider, baseUrl, apiKey, model, 0);
         this.db = db;
         this.config = props.ai();
         this.providers = providers;
@@ -37,25 +44,66 @@ public class AiGateway {
         boolean consent = db.sql("select ai_consent from profiles where user_id = ?").param(userId)
                 .query(Boolean.class).single();
         if (!consent) throw new ApiException(HttpStatus.FORBIDDEN, "Turn on AI features in Settings first");
+        // An identical repeat of a summary or plan within a day costs nothing and uses no quota.
+        String cacheKey = CACHED.contains(feature) && request.jpeg() == null ? hash(userId + "|" + feature + "|" + config.model()
+                + "|" + request.system() + "|" + request.turns()) : null;
+        if (cacheKey != null) {
+            var hit = db.sql("select reply from ai_cache where key = ? and created_at > now() - interval '1 day'")
+                    .param(cacheKey).query(String.class).optional();
+            if (hit.isPresent()) return new AiProvider.Reply(hit.get(), 0, 0);
+        }
         // Reserve before calling so concurrent requests cannot exceed the daily limit by much.
         long usageId = db.sql("insert into ai_usage(user_id, feature, provider, model) values (?,?,?,?) returning id")
                 .params(userId, feature, provider.id(), config.model()).query(Long.class).single();
         long used = db.sql("select count(*) from ai_usage where user_id = ? and created_at > now() - interval '1 day'")
                 .param(userId).query(Long.class).single();
-        boolean plus = db.sql("select plan <> 'FREE' and (plan_expires_at is null or plan_expires_at > now()) from users where id = ?").param(userId).query(Boolean.class).single();
-        if (used > (long) config.dailyLimit() * (plus ? com.greenviya.plan.PlanController.PLUS_AI_MULTIPLIER : 1)) {
+        if (used > dailyLimit(userId)) {
             db.sql("delete from ai_usage where id = ?").param(usageId).update();
             throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "You have reached today's AI limit");
         }
+        AiProvider.Reply reply;
         try {
-            AiProvider.Reply reply = provider.complete(request);
-            db.sql("update ai_usage set input_tokens = ?, output_tokens = ?, succeeded = true where id = ?")
-                    .params(reply.inputTokens(), reply.outputTokens(), usageId).update();
-            return reply;
+            reply = provider.complete(request, config);
         } catch (RuntimeException e) {
             log.warn("AI call failed: {}", e.getClass().getSimpleName());
-            throw new ApiException(HttpStatus.BAD_GATEWAY, "The AI service did not respond. Try again later.");
+            reply = tryFallback(request, usageId);
         }
+        db.sql("update ai_usage set input_tokens = ?, output_tokens = ?, succeeded = true where id = ?")
+                .params(reply.inputTokens(), reply.outputTokens(), usageId).update();
+        if (cacheKey != null) {
+            db.sql("insert into ai_cache(key, user_id, reply) values (?,?,?) on conflict (key) do update "
+                    + "set reply = excluded.reply, created_at = now()").params(cacheKey, userId, reply.text()).update();
+        }
+        return reply;
+    }
+
+    private AiProvider.Reply tryFallback(AiProvider.Request request, long usageId) {
+        var second = providers.stream().filter(p -> p.id().equalsIgnoreCase(fallback.provider()))
+                .findFirst().filter(p -> !fallback.model().isBlank());
+        if (second.isPresent()) {
+            try {
+                var reply = second.get().complete(request, fallback);
+                db.sql("update ai_usage set provider = ?, model = ? where id = ?")
+                        .params(second.get().id(), fallback.model(), usageId).update();
+                return reply;
+            } catch (RuntimeException e) {
+                log.warn("AI fallback failed: {}", e.getClass().getSimpleName());
+            }
+        }
+        throw new ApiException(HttpStatus.BAD_GATEWAY, "The AI service did not respond. Try again later.");
+    }
+
+    private static String hash(String s) { return com.greenviya.auth.Tokens.sha256(s); }
+
+    /** The limit that applies to this account today. */
+    public int dailyLimit(UUID userId) {
+        boolean paid = db.sql("select plan <> 'FREE' and (plan_expires_at is null or plan_expires_at > now()) from users where id = ?")
+                .param(userId).query(Boolean.class).single();
+        return config.dailyLimit() * (paid ? com.greenviya.plan.PlanController.PLUS_AI_MULTIPLIER : 1);
+    }
+
+    public boolean configured() {
+        return !config.model().isBlank() && providers.stream().anyMatch(p -> p.id().equalsIgnoreCase(config.provider()));
     }
 
     /** Parses the first JSON object in a reply; models sometimes wrap it in prose or code fences. */
