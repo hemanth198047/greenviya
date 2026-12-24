@@ -1,3 +1,4 @@
+import { SpaceSection, ThemeChoice } from './Extras';
 import { AnalyticsChoice } from './Social';
 import { JournalSummary } from './Knowledge';
 import { useState } from 'react';
@@ -106,6 +107,8 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
     <>
       <h1>{tr('Settings')}</h1>
       <AnalyticsChoice />
+      <ThemeChoice />
+      <SpaceSection />
       <Field label={tr('Appearance')}><select value={theme} onChange={(e) => {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;
       }}><option value="system">{tr('Match device')}</option><option value="light">{tr('Light')}</option><option value="dark">{tr('Dark')}</option></select></Field>

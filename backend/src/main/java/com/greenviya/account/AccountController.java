@@ -80,6 +80,8 @@ public class AccountController {
         sections.put("placeVisits", "select * from place_visits where user_id = :u");
         sections.put("lessonProgress", "select * from lesson_progress where user_id = :u");
         sections.put("quizAttempts", "select * from quiz_attempts where user_id = :u");
+        sections.put("assignmentSubmissions", "select * from assignment_submissions where user_id = :u");
+        sections.put("spacePhotos", "select id, created_at from space_photos where user_id = :u");
 
         sections.put("organizations", "select org_id, role, joined_at from org_members where user_id = :u");
         sections.put("projectRoles", "select project_id, role from project_members where user_id = :u");

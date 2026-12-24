@@ -127,6 +127,25 @@ class ApiIT {
     }
 
     @Test
+    void learningHomeAndSensorAdditionsWork() throws Exception {
+        String me = register();
+        for (String path : new String[] {"/academy/courses", "/academy/paths", "/academy/teaching", "/home/feed", "/me/space", "/kids"}) {
+            assertEquals(200, call(me, "GET", path, null).status(), path);
+        }
+        assertEquals(403, call(me, "POST", "/academy/courses", "{\"title\":\"a\",\"level\":\"BEGINNER\",\"summary\":\"b\"}").status());
+        String garden = call(me, "POST", "/gardens", "{\"name\":\"Roof\",\"gardenType\":\"TERRACE\",\"sunlight\":\"FULL\"}").body().get("id").asString();
+        assertEquals(404, call(register(), "GET", "/gardens/" + garden + "/devices/" + java.util.UUID.randomUUID() + "/control", null).status());
+        call(me, "POST", "/gardens/" + garden + "/devices", "{\"name\":\"Probe\",\"simulated\":false}");
+        String device = call(me, "GET", "/gardens/" + garden + "/devices", null).body().get(0).get("id").asString();
+        String base = "/gardens/" + garden + "/devices/" + device;
+        assertEquals(400, call(me, "POST", base + "/commands", "{\"seconds\":30}").status(), "commands are off by default");
+        assertEquals(204, call(me, "PUT", base + "/control", "{\"acceptsCommands\":true,\"quietAlertHours\":12}").status());
+        assertEquals(201, call(me, "POST", base + "/commands", "{\"seconds\":30}").status());
+        assertEquals(400, call(me, "POST", base + "/commands", "{\"seconds\":30}").status(), "one at a time");
+        assertEquals(200, call(me, "GET", base + "/control", null).status());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

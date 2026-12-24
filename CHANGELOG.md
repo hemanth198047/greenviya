@@ -1,4 +1,8 @@
 # Changelog
+## 0.15.0 (24 Dec 2026)
+Batch 15: course authoring, lesson video links, assignments, learning paths, kids game controls and guide, onboarding
+climate, plants and space photos, Home sections, themes, plant drawings, sensor alert rules, manual watering requests,
+device health.
 ## 0.14.0 (24 Dec 2026)
 Batch 14: designer elements, floor plan tracing, AI layout, companion planting, shared goals, direct messages, post
 and proposal photos, seed exchange, seller checks, location, figures, commission and appointments, restricted

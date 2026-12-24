@@ -1,3 +1,4 @@
+import { PlantArt } from '../art';
 import { SpeciesFacts, Topics } from './Knowledge';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -25,6 +26,7 @@ export function EncyclopediaPage() {
         <div className="cards">{shown!.map((s) => (
           <Link key={s.id} to={`/explore/${s.id}`} className="card">
             <h3>{s.commonName}</h3><p><i>{s.scientificName}</i></p>
+            <PlantArt category={s.category} />
             <small>{label(s.category)} · {label(s.difficulty)}</small>
           </Link>
         ))}</div>

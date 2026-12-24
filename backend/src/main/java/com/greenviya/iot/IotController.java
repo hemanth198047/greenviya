@@ -94,6 +94,16 @@ public class IotController {
         int stored = db.sql("insert into sensor_readings(device_id, metric, value) select :d, :m, :v where not exists("
                 + "select 1 from sensor_readings where device_id = :d and metric = :m and recorded_at > now() - interval '1 minute')")
                 .param("d", d.id()).param("m", in.metric()).param("v", in.value()).update();
+        if (stored == 1) {
+            record Hit(UUID id, String message) {}
+            db.sql("select id, message from sensor_rules where device_id = :d and metric = :m and "
+                    + "((comparison = 'ABOVE' and :v > threshold) or (comparison = 'BELOW' and :v < threshold))")
+                    .param("d", d.id()).param("m", in.metric()).param("v", in.value()).query(Hit.class).list()
+                    .forEach(hit -> db.sql("select user_id from garden_members where garden_id = ? and role in ('OWNER','EDITOR')")
+                            .param(d.gardenId()).query(UUID.class).list()
+                            .forEach(user -> notifications.add(user, "SENSOR", d.name(), hit.message(),
+                                    "rule:" + hit.id() + ":" + LocalDate.now())));
+        }
         if (stored == 1 && "SOIL_MOISTURE".equals(in.metric()) && d.minSoilMoisture() != null
                 && in.value() < d.minSoilMoisture()) {
             db.sql("select user_id from garden_members where garden_id = ? and role in ('OWNER','EDITOR')")

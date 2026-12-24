@@ -256,6 +256,24 @@ b14("Notification categories", "Project, learning, order and appointment notices
 b14("Operations screens", "System, AI tokens, subscriptions, adoption, announcements")
 b14("Analytics consent", "Adoption figures count only those who agreed")
 
+# ---- Batch 15 (learning, kids, onboarding, home, themes, sensors)
+def b15(feature, desc, issues=()):
+    f("platform", feature, desc, phase=6, issues=list(issues), fe="Implemented", be="Implemented", db="Implemented")
+
+b15("Course authoring", "Experts write courses, lessons and quizzes and publish them", ["Needs listed experts"])
+b15("Lesson videos", "A link to a video on another site", ["Videos are not hosted by Greenviya"])
+b15("Assignments", "Learner work and author feedback")
+b15("Learning paths", "Ordered courses with progress", ["Empty until experts make paths"])
+b15("Kids controls", "Grown-up chooses games per child")
+b15("Kids guide", "Animated sprout character")
+b15("Onboarding detail", "Climate, existing plants, photos of the space", ["Not yet used by recommendations"])
+b15("Home sections", "Group posts, projects, courses, links by persona", ["Nearby is a place-name match"])
+b15("Themes", "System, light, dark and high contrast")
+b15("Plant drawings", "A line drawing per plant category", ["Not species photographs"])
+b15("Sensor alert rules", "Notify above or below a value")
+b15("Manual watering requests", "A device may fetch a time-limited request", ["No hardware has been tried"])
+b15("Device health", "Silent-device warning and daily reading count")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

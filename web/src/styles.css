@@ -5,6 +5,9 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] { --bg: #101713; --surface: #18211c; --ink: #e9ede6; --muted: #a2b0a6; --line: #2b372f; --green: #9fcf9a; --on-green: #0d1f14; --leaf: #213428; --clay: #e2a07f; --danger: #f08a7e; color-scheme: dark; }
+:root[data-theme='contrast'] { --bg: #fff; --surface: #fff; --ink: #000; --muted: #222; --line: #000; --green: #0b3d20; --on-green: #fff; --leaf: #fff; --clay: #7a2e10; --danger: #8b0000; }
+.sprout { animation: sway 3s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] { --bg: #101713; --surface: #18211c; --ink: #e9ede6; --muted: #a2b0a6; --line: #2b372f; --green: #9fcf9a; --on-green: #0d1f14; --leaf: #213428; --clay: #e2a07f; --danger: #f08a7e; color-scheme: dark; }
 }

@@ -1,3 +1,4 @@
+import { DeviceControl } from './Extras';
 import { useState } from 'react';
 import { api } from '../api';
 import { Field, Form, State, num, useLoad } from '../ui';
@@ -49,13 +50,14 @@ export function SensorsSection({ gardenId, owner }: { gardenId: string; owner: b
                 {d.lastSeenAt ? ` · last heard ${new Date(d.lastSeenAt).toLocaleString()}` : ' · no readings yet'}{d.simulated && ' · SIMULATED'}</small>
               <button className="link" onClick={() => setShown(shown === d.id ? '' : d.id)}>{t('History')}</button>
               {owner && d.simulated && <button className="link" onClick={async () => { await api(`/gardens/${gardenId}/devices/${d.id}/simulate`, 'POST'); setRuns(runs + 1); devices.reload(); insights.reload(); }}>{t('Make up a day of readings')}</button>}
+              <DeviceControl base={`/gardens/${gardenId}/devices/${d.id}`} owner={owner} />
               {shown === d.id && <Chart key={runs} base={`/gardens/${gardenId}/devices/${d.id}`} />}</div>
               {owner && <button className="ghost" onClick={async () => { if (confirm(`Remove ${d.name} and its readings?`)) { await api(`/gardens/${gardenId}/devices/${d.id}`, 'DELETE'); devices.reload(); } }}>{t('Remove')}</button>}</li>
           ))}</ul>
         )}</State>
         {owner && (
           <details><summary>{t('Add a sensor')}</summary>
-            <p className="muted">{t('For a device you build or configure yourself that can send HTTPS requests. Greenviya only receives readings.')}</p>
+            <p className="muted">{t('For a device you build or configure yourself that can send HTTPS requests. Devices send readings. One you mark as able to water may also fetch your requests from GET /api/v1/iot/commands.')}</p>
             <Form submit="Create device key" onSubmit={async (v) => { setKey((await api<{ key: string }>(`/gardens/${gardenId}/devices`, 'POST', { name: v.name, minSoilMoisture: num(v.min), simulated: v.simulated === 'on' })).key); devices.reload(); }}>
               <Field label={t('Name')}><input name="name" required maxLength={60} /></Field>
               <Field label={t('Warn below soil moisture (%)')}><input name="min" type="number" min="0" max="100" /></Field>

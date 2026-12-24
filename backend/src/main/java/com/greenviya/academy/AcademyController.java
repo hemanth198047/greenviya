@@ -20,7 +20,7 @@ public class AcademyController {
 
     public record Course(UUID id, String title, String level, String summary, String reviewStatus, int lessons,
             int completed, Integer bestScore, int questions) {}
-    public record Lesson(UUID id, String title, String body, boolean completed) {}
+    public record Lesson(UUID id, String title, String body, String videoUrl, boolean completed) {}
     public record Question(UUID id, String question, List<String> options) {}
     public record Certificate(String learner, String course, OffsetDateTime passedAt) {}
     public record Detail(Course course, List<Lesson> lessons, List<Question> quiz, Certificate certificate) {}
@@ -43,14 +43,14 @@ public class AcademyController {
 
     @GetMapping("/courses")
     List<Course> courses(@AuthenticationPrincipal Jwt jwt) {
-        return db.sql(COURSE + " order by c.title").param("u", Current.id(jwt)).query(Course.class).list();
+        return db.sql(COURSE + " where c.published or c.author_id = :u order by c.title").param("u", Current.id(jwt)).query(Course.class).list();
     }
 
     @GetMapping("/courses/{id}")
     Detail course(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         UUID me = Current.id(jwt);
         Course course = find(me, id);
-        List<Lesson> lessons = db.sql("select l.id, l.title, l.body, p.user_id is not null as completed from lessons l "
+        List<Lesson> lessons = db.sql("select l.id, l.title, l.body, l.video_url, p.user_id is not null as completed from lessons l "
                 + "left join lesson_progress p on p.lesson_id = l.id and p.user_id = ? where l.course_id = ? "
                 + "order by l.position").params(me, id).query(Lesson.class).list();
         // Correct answers stay on the server.
@@ -92,7 +92,7 @@ public class AcademyController {
     }
 
     private Course find(UUID me, UUID id) {
-        return db.sql(COURSE + " where c.id = :id").param("u", me).param("id", id).query(Course.class).optional()
+        return db.sql(COURSE + " where c.id = :id and (c.published or c.author_id = :u)").param("u", me).param("id", id).query(Course.class).optional()
                 .orElseThrow(() -> ApiException.notFound("Course"));
     }
 }

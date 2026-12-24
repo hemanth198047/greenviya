@@ -19,7 +19,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/kids")
 public class KidsController {
-    public record Kid(UUID id, String nickname, String ageBand, int activities, int days) {}
+    public record Kid(UUID id, String nickname, String ageBand, int activities, int days, String activitiesAllowed) {}
+    record Allowed(@NotNull List<@Pattern(regexp = "MEMORY|QUIZ|HUNT|SEED") String> activities) {}
     record NewKid(@NotBlank @Size(max = 30) String nickname, @NotNull @Pattern(regexp = "UNDER_6|6_TO_9|10_TO_12") String ageBand) {}
     record Done(@NotNull @Pattern(regexp = "MEMORY|QUIZ|HUNT|SEED") String activity) {}
 
@@ -30,7 +31,7 @@ public class KidsController {
     @GetMapping
     List<Kid> list(@AuthenticationPrincipal Jwt jwt) {
         return db.sql("select k.id, k.nickname, k.age_band, count(a.kid_id)::int as activities, "
-                + "count(distinct a.completed_on)::int as days from kid_profiles k left join kid_activities a on a.kid_id = k.id "
+                + "count(distinct a.completed_on)::int as days, k.activities_allowed from kid_profiles k left join kid_activities a on a.kid_id = k.id "
                 + "where k.user_id = ? group by k.id order by k.nickname").param(Current.id(jwt)).query(Kid.class).list();
     }
 
@@ -46,6 +47,16 @@ public class KidsController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void delete(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         db.sql("delete from kid_profiles where id = ? and user_id = ?").params(id, Current.id(jwt)).update();
+    }
+
+    /** The grown-up chooses which games a child profile offers. */
+    @PutMapping("/{id}/allowed")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void allowed(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody Allowed in) {
+        if (db.sql("update kid_profiles set activities_allowed = ? where id = ? and user_id = ?")
+                .params(String.join(",", in.activities().stream().distinct().toList()), id, Current.id(jwt)).update() == 0) {
+            throw ApiException.notFound("Profile");
+        }
     }
 
     @PostMapping("/{id}/activities")

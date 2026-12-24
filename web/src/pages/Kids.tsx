@@ -1,10 +1,12 @@
+import { Sprout } from '../art';
 import { useState } from 'react';
 import { api } from '../api';
 import { Story } from './Story';
 import { Field, Form, Options, State, useLoad } from '../ui';
 import { t } from '../i18n';
 
-interface Kid { id: string; nickname: string; ageBand: string; activities: number; days: number }
+interface Kid { id: string; nickname: string; ageBand: string; activities: number; days: number; activitiesAllowed: string }
+const GAMES: [string, string][] = [['MEMORY', 'Find the pairs'], ['QUIZ', 'Nature quiz'], ['HUNT', 'Scavenger hunt'], ['SEED', 'Grow a seed']];
 
 // The games run on the device with no child accounts, social features, timers or streaks. A grown-up may
 // create nickname-only profiles, and then finished activities are saved to the grown-up's account.
@@ -50,7 +52,12 @@ function Profiles({ kids, reload, onStartKidsMode }: { kids: Kid[]; reload: () =
     <section><h2>{t('For grown-ups')}</h2>
       <p className="muted">{t('Optional profiles hold only a nickname, an age band and which activities were finished.')}</p>
       <ul className="list">{kids.map((k) => (
-        <li key={k.id}><div><strong>{k.nickname}</strong><small>{k.activities}{' '}{t('activities on')}{' '}{k.days}{' '}{t('day(s)')}</small></div>
+        <li key={k.id}><div><strong>{k.nickname}</strong><small>{k.activities}{' '}{t('activities on')}{' '}{k.days}{' '}{t('day(s)')}</small>
+          <div className="actions">{GAMES.map(([code, name]) => { const on = k.activitiesAllowed.split(',').includes(code); return <label key={code} className="check"><input type="checkbox" checked={on} onChange={async () => {
+            const next = on ? k.activitiesAllowed.split(',').filter((x) => x && x !== code) : [...k.activitiesAllowed.split(',').filter(Boolean), code];
+            await api(`/kids/${k.id}/allowed`, 'PUT', { activities: next });
+            reload();
+          }} /> {t(name)}</label>; })}</div></div>
           <button className="ghost" onClick={async () => { if (confirm(`Delete ${k.nickname}'s profile and record?`)) { await api(`/kids/${k.id}`, 'DELETE'); reload(); } }}>{t('Delete')}</button></li>
       ))}</ul>
       <Form submit="Add profile" onSubmit={async (v) => { await api('/kids', 'POST', v); reload(); }}>
@@ -79,6 +86,8 @@ export function KidsPage({ onStartKidsMode }: { onStartKidsMode?: () => void }) 
   const [who, setWho] = useState('');
   const [note, setNote] = useState('');
   const kids = useLoad(() => api<Kid[]>('/kids'));
+  const chosen = kids.data?.find((k) => k.id === who);
+  const allowed = (code: string) => !chosen || chosen.activitiesAllowed.split(',').includes(code);
   async function record(activity: string) {
     if (!who) return;
     try {
@@ -92,12 +101,12 @@ export function KidsPage({ onStartKidsMode }: { onStartKidsMode?: () => void }) 
   return (
     <>
       <h1>{t('Green Kids')}</h1>
+      <div className="actions"><Sprout /><p role="status">{note || (chosen ? `${t('Hello')} ${chosen.nickname}!` : t('Hello! I am Sprout. Pick a game.'))}</p></div>
       <p className="muted">{t('For grown-ups: stay with young children outdoors, and remind them not to taste any plant.')}</p>
       {!!kids.data?.length && <Field label={t('Who is playing?')}><select value={who} onChange={(e) => setWho(e.target.value)}><option value="">{t('Just playing')}</option>
         {kids.data.map((k) => <option key={k.id} value={k.id}>{k.nickname}</option>)}</select></Field>}
-      {note && <p role="status">{note}</p>}
-      <Memory onDone={() => record('MEMORY')} />
-      <section><h2>{t('Nature quiz')}</h2>{QUIZ.map((q, i) => (
+      {allowed('MEMORY') && <Memory onDone={() => record('MEMORY')} />}
+      {allowed('QUIZ') && <section><h2>{t('Nature quiz')}</h2>{QUIZ.map((q, i) => (
         <fieldset key={q.q}><legend>{q.q}</legend>
           {q.options.map((o, j) => <label key={o} className="check"><input type="radio" name={`k${i}`} onChange={() => {
             const next = { ...answers, [i]: j };
@@ -106,17 +115,17 @@ export function KidsPage({ onStartKidsMode }: { onStartKidsMode?: () => void }) 
           }} /> {o}</label>)}
           {answers[i] !== undefined && <p role="status">{answers[i] === q.answer ? 'Yes, well done!' : 'Good try. Pick again.'}</p>}
         </fieldset>
-      ))}</section>
-      <section><h2>{t('Scavenger hunt')}</h2>{HUNT.map((h) => <label key={h} className="check"><input type="checkbox" onChange={(e) => {
+      ))}</section>}
+      {allowed('HUNT') && <section><h2>{t('Scavenger hunt')}</h2>{HUNT.map((h) => <label key={h} className="check"><input type="checkbox" onChange={(e) => {
         const next = e.target.checked ? [...hunted, h] : hunted.filter((x) => x !== h);
         setHunted(next);
         if (next.length === HUNT.length) record('HUNT');
-      }} /> {h}</label>)}</section>
+      }} /> {h}</label>)}</section>}
       <Story />
-      <section><h2>{t('Grow a seed')}</h2>
+      {allowed('SEED') && <section><h2>{t('Grow a seed')}</h2>
         <ol><li>{t('Put damp cotton in a clear jar.')}</li><li>{t('Press a green gram seed against the glass.')}</li><li>{t('Keep it near a window and keep the cotton damp.')}</li><li>{t('Draw what you see each day. Which comes first, the root or the shoot?')}</li></ol>
         {who && <button className="ghost" onClick={() => record('SEED')}>{t('I planted my seed')}</button>}
-      </section>
+      </section>}
       {onStartKidsMode && <State data={kids.data} error={kids.error}>{() => <Profiles kids={kids.data!} reload={kids.reload} onStartKidsMode={onStartKidsMode} />}</State>}
     </>
   );

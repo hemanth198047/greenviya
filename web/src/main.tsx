@@ -1,4 +1,6 @@
+import { setTheme, theme } from './theme';
 import { StrictMode } from 'react';
+setTheme(theme());
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';

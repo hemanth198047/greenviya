@@ -1,3 +1,4 @@
+import { HomeExtras, SpaceSection } from './Extras';
 import { WeeklyBriefing } from './Knowledge';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
@@ -15,6 +16,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       <h1>{t('Tell us about your space')}</h1>
       <p className="muted">{t('This shapes your starting plan. You can change it later.')}</p>
       <State data={data} error={error}>{() => <ProfileForm profile={data!} submit="Create my plan" onSaved={onDone} />}</State>
+      <SpaceSection />
     </>
   );
 }
@@ -39,6 +41,7 @@ export function HomePage() {
             <div><b>{d.due.length}</b><span>{t('Due today')}</span></div>
           </div>
           <WeeklyBriefing />
+          <HomeExtras />
           <section><h2>{t('Today')}</h2><DueList items={d.due} onChange={reload} /></section>
           <section>
             <h2>{t('Weather')}</h2>
