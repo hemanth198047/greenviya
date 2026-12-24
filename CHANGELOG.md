@@ -1,4 +1,8 @@
 # Changelog
+## 0.6.0 (24 Dec 2026)
+Batch 6: web offline care queue, phone push (needs configuration), garden designer with a simple 3D view, plant
+encyclopedia, Free/Plus plans without billing, garden sensors, care insights, planning agent (needs AI), browser voice
+input and read-aloud, partial Hindi and Kannada, iOS configuration, and Green Kids profiles and children's mode.
 ## 0.5.0 (24 Dec 2026)
 Batch 5: nursery and service-provider portal, marketplace orders and bookings, reviews, payment links (needs
 configuration), refund tracking, CSR programmes, admin approvals, moderation, suspension, audit log and analytics.

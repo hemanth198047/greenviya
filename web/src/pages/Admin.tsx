@@ -5,6 +5,20 @@ import { Empty, Field, Form, State, date, label, text, useLoad } from '../ui';
 
 const act = (p: Promise<unknown>, then: () => void) => p.then(then).catch((e: Error) => alert(e.message));
 
+function Plans() {
+  const [done, setDone] = useState('');
+  return (
+    <section>
+      <h2>Account plan</h2>
+      <Form submit="Set plan" onSubmit={async (v) => { await api(`/admin/users/${v.id.trim()}/plan`, 'PUT', { plan: v.plan }); setDone('Plan updated.'); }}>
+        <div className="grid2"><Field label="Account ID"><input name="id" required /></Field>
+          <Field label="Plan"><select name="plan"><option value="FREE">Free</option><option value="PLUS">Plus</option></select></Field></div>
+      </Form>
+      {done && <p role="status">{done}</p>}
+    </section>
+  );
+}
+
 function Approvals() {
   const [status, setStatus] = useState('PENDING');
   const list = useLoad(() => api<{ id: string; kind: string; name: string; description: string; locality: string | null; owner: string }[]>(`/admin/businesses?status=${status}`), [status]);
@@ -104,5 +118,5 @@ function AuditLog() {
 }
 
 export function AdminPage() {
-  return <><h1>Administration</h1><Approvals /><Reports /><Refunds /><Users /><Analytics /><AuditLog /></>;
+  return <><h1>Administration</h1><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><AuditLog /></>;
 }

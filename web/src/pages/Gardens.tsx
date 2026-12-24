@@ -4,6 +4,7 @@ import { api } from '../api';
 import type { Garden, Plant, Species } from '../types';
 import { Empty, Field, Form, Options, State, label, num, text, useLoad } from '../ui';
 import { GrowingSection } from './Growing';
+import { SensorsSection } from './Sensors';
 
 const TYPES = ['BALCONY', 'INDOOR', 'TERRACE', 'KITCHEN', 'FLOWER', 'HERBAL', 'FRUIT', 'VEGETABLE', 'VERTICAL', 'HYDROPONIC', 'AQUAPONIC', 'COMMUNITY', 'SCHOOL', 'FARM', 'RESTORATION'];
 
@@ -118,7 +119,9 @@ export function GardenPage() {
             </details>
           )}
         </section>
+        <p><Link to={`/gardens/${g!.id}/designer`}>Design this garden (plan and 3D view) →</Link></p>
         <GrowingSection gardenId={g!.id} canEdit={!!canEdit} />
+        <SensorsSection gardenId={g!.id} owner={g!.role === 'OWNER'} />
         <section>
           <h2>People</h2>
           <ul className="list">{members.data?.map((m) => <li key={m.userId}><div><strong>{m.displayName}</strong><small>{label(m.role)}</small></div>

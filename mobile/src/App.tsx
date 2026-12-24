@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, TextInput, View, useColorScheme } from 'react-native';
 import { api, login, logout, restore } from './api';
+import { disablePush, enablePush } from './push';
 
 interface Due { scheduleId: string; plantName: string; gardenName: string; careType: string; dueOn: string; advice: string | null }
 
@@ -17,7 +18,7 @@ export default function App() {
       <StatusBar style="auto" />
       {state === 'checking' && <ActivityIndicator color={c.green} />}
       {state === 'out' && <SignIn c={c} onDone={() => setState('in')} />}
-      {state === 'in' && <Today c={c} onSignOut={async () => { await logout(); setState('out'); }} />}
+      {state === 'in' && <Today c={c} onSignOut={async () => { await disablePush(); await logout(); setState('out'); }} />}
     </View>
   );
 }
@@ -56,6 +57,7 @@ function Today({ c, onSignOut }: { c: typeof light; onSignOut: () => void }) {
   const [items, setItems] = useState<Due[]>([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [pushNote, setPushNote] = useState('');
   const load = useCallback(() => {
     setLoading(true);
     api<Due[]>('/care/due').then((d) => { setItems(d); setError(''); }).catch((e: Error) => setError(e.message)).finally(() => setLoading(false));
@@ -68,7 +70,11 @@ function Today({ c, onSignOut }: { c: typeof light; onSignOut: () => void }) {
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}
       ListHeaderComponent={<View style={s.gap}><Text style={[s.title, { color: c.green }]}>Today</Text>{!!error && <Text style={s.error}>{error}</Text>}</View>}
       ListEmptyComponent={loading || error ? undefined : <Text style={{ color: c.muted }}>Nothing due. Your plants are up to date.</Text>}
-      ListFooterComponent={<Pressable accessibilityRole="button" onPress={onSignOut} style={s.button}><Text style={{ color: c.green }}>Sign out</Text></Pressable>}
+      ListFooterComponent={<View>
+        <Pressable accessibilityRole="button" onPress={() => { enablePush().then(setPushNote).catch((e: Error) => setPushNote(e.message)); }} style={s.button}><Text style={{ color: c.green }}>Turn on reminders</Text></Pressable>
+        {!!pushNote && <Text style={{ color: c.muted }}>{pushNote}</Text>}
+        <Pressable accessibilityRole="button" onPress={onSignOut} style={s.button}><Text style={{ color: c.green }}>Sign out</Text></Pressable>
+      </View>}
       renderItem={({ item }) => (
         <View style={[s.card, { backgroundColor: c.card }]}>
           <Text style={{ color: c.ink, fontWeight: '600', fontSize: 16 }}>{item.careType.toLowerCase()} · {item.plantName}</Text>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import { DueList } from '../DueList';
-import type { Due, Profile, Species } from '../types';
+import type { Due, Profile } from '../types';
 import { Empty, Field, Form, State, date, label, text, today, useLoad } from '../ui';
 import { AccountSection } from './Account';
 import { ProfileForm } from './ProfileForm';
@@ -34,29 +34,6 @@ export function TasksPage() {
         <p className="muted">Dates after the next one are estimates and move with what you record.</p>
         <State data={cal.data} error={cal.error}>{() => <ul className="list">{cal.data!.slice(0, 200).map((d, i) => <li key={i}><strong>{date(d.dueOn)}</strong><small>{label(d.careType)} {d.plantName} · {d.gardenName}</small></li>)}</ul>}</State>
       </section>
-    </>
-  );
-}
-
-export function SpeciesPage() {
-  const [q, setQ] = useState('');
-  const { data, error } = useLoad(() => api<Species[]>(`/species?q=${encodeURIComponent(q)}`), [q]);
-  return (
-    <>
-      <h1>Explore plants</h1>
-      <p className="muted">Starter catalogue. Entries are not yet expert reviewed.</p>
-      <input type="search" aria-label="Search plants" placeholder="Search by common, scientific or regional name" value={q} onChange={(e) => setQ(e.target.value)} />
-      <State data={data} error={error}>{() => data!.length ? (
-        <div className="cards">{data!.map((s) => (
-          <article key={s.id} className="card">
-            <h3>{s.commonName}</h3><p><i>{s.scientificName}</i> · {s.family}</p>
-            <p>{s.description}</p>
-            <small>{label(s.sunlight)} sun · water about every {s.waterIntervalDays} days · {label(s.difficulty)}<br />Native range: {s.nativeRange}
-              {s.regionalNames && <><br />Also: {s.regionalNames}</>}</small>
-            {(s.toxicToPets || s.toxicToHumans) && <small className="advice">Toxic: {s.toxicityNote}</small>}
-          </article>
-        ))}</div>
-      ) : <Empty title="No matches" />}</State>
     </>
   );
 }
@@ -112,6 +89,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
   const { data, error, reload } = useLoad(() => api<Profile>('/me'));
   const [theme, setTheme] = useState(localStorage.getItem('gv-theme') ?? 'system');
   const me = useLoad(() => api<{ id: string }>('/me/id'));
+  const plan = useLoad(() => api<{ plan: string; aiRequestsPerDay: number }>('/me/plan'));
   return (
     <>
       <h1>Settings</h1>
@@ -120,6 +98,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
       }}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Field>
       <State data={data} error={error}>{() => <><p className="muted">{data!.email}</p><ProfileForm profile={data!} submit="Save profile" onSaved={reload} /></>}</State>
       {me.data && <p className="muted">Account ID: <code>{me.data.id}</code></p>}
+      {plan.data && <p className="muted">Plan: {label(plan.data.plan)} · {plan.data.aiRequestsPerDay} AI requests a day. Paid subscriptions are not on sale.</p>}
       <AccountSection onDeleted={onSignOut} />
       <button className="ghost" onClick={onSignOut}>Sign out</button>
     </>

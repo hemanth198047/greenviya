@@ -85,6 +85,10 @@ public class AccountController {
         sections.put("orders", "select id, business_name, status, payment_status, total_minor, address, phone, note, created_at from orders where buyer_id = :u");
         sections.put("reviews", "select business_id, rating, body, created_at from reviews where author_id = :u");
 
+        sections.put("gardenDesigns", "select * from garden_designs where garden_id in (" + MY_GARDENS + ")");
+        sections.put("childProfiles", "select nickname, age_band from kid_profiles where user_id = :u");
+        sections.put("sensorDevices", "select name, garden_id from iot_devices where garden_id in (" + MY_GARDENS + ")");
+
         UUID me = Current.id(jwt);
         StringBuilder out = new StringBuilder("{");
         sections.forEach((name, query) -> {
@@ -97,6 +101,25 @@ public class AccountController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=greenviya-data.json")
                 .body(out.append('}').toString());
+    }
+
+    private final java.util.Map<UUID, java.util.ArrayDeque<Long>> attempts = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Used to leave the children's mode on a shared device. Limited to five tries a minute. */
+    @PostMapping("/verify-password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void verifyPassword(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Delete d) {
+        UUID me = Current.id(jwt);
+        var tries = attempts.computeIfAbsent(me, k -> new java.util.ArrayDeque<>());
+        synchronized (tries) {
+            long now = System.currentTimeMillis();
+            while (!tries.isEmpty() && now - tries.peekFirst() > 60_000) tries.pollFirst();
+            if (tries.size() >= 5) throw new com.greenviya.common.ApiException(HttpStatus.TOO_MANY_REQUESTS, "Wait a minute and try again");
+            tries.add(now);
+        }
+        AuthService.requireBcryptSafe(d.password());
+        String hash = db.sql("select password_hash from users where id = ?").param(me).query(String.class).single();
+        if (!passwords.matches(d.password(), hash)) throw ApiException.bad("Password is incorrect");
     }
 
     /** Permanently deletes the account, owned gardens and their contents. */

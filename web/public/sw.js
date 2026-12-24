@@ -1,5 +1,6 @@
 // Caches the app shell and static assets only. API responses are never cached here, so one
-// account's data cannot be served to another. Offline data sync is not implemented yet.
+// account's data cannot be served to another. Offline care records are
+// handled by the app itself (src/offline.ts).
 const CACHE = 'greenviya-shell-v1';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.add('/'))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

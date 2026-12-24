@@ -40,6 +40,10 @@ app:
     key-id: ${RAZORPAY_KEY_ID:}
     key-secret: ${RAZORPAY_KEY_SECRET:}
     webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  push:
+    # expo | none
+    provider: ${PUSH_PROVIDER:none}
+    base-url: ${PUSH_BASE_URL:https://exp.host}
   storage-dir: ${STORAGE_DIR:data/uploads}
   ai:
     # anthropic | openai (any OpenAI-compatible server, including Ollama) | none

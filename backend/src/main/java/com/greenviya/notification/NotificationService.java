@@ -27,8 +27,11 @@ public class NotificationService {
     private final CareService care;
     private final WeatherService weather;
     private final UserClock clock;
+    private final PushSender push;
 
-    public NotificationService(JdbcClient db, CareService care, WeatherService weather, UserClock clock) {
+    public NotificationService(JdbcClient db, CareService care, WeatherService weather, UserClock clock,
+                               PushSender push) {
+        this.push = push;
         this.db = db;
         this.care = care;
         this.weather = weather;
@@ -79,10 +82,17 @@ public class NotificationService {
         return start < end ? hour >= start && hour < end : hour >= start || hour < end;
     }
 
-    private void add(UUID userId, String category, String title, String body, String key) {
-        db.sql("insert into notifications(user_id, category, title, body, dedupe_key) values (?,?,?,?,?) "
+    /** Adds a notice once per key and, when configured, pushes it outside quiet hours. */
+    public void add(UUID userId, String category, String title, String body, String key) {
+        int added = db.sql("insert into notifications(user_id, category, title, body, dedupe_key) values (?,?,?,?,?) "
                 + "on conflict (user_id, dedupe_key) do nothing")
                 .params(userId, category, title, body, key).update();
+        if (added == 1) {
+            Preferences prefs = preferences(userId);
+            if (!quiet(LocalTime.now(clock.zone(userId)).getHour(), prefs.quietStart(), prefs.quietEnd())) {
+                push.send(userId, title, body);
+            }
+        }
     }
 
     @Scheduled(cron = "0 5 * * * *")

@@ -4,11 +4,16 @@ import { api, refreshSession, setSignedOutHandler, signOut } from './api';
 import { AuthPage } from './pages/Auth';
 import { GardenPage, GardensPage } from './pages/Gardens';
 import { HomePage, Onboarding } from './pages/Home';
-import { JournalPage, NotificationsPage, SettingsPage, SpeciesPage, TasksPage } from './pages/More';
+import { JournalPage, NotificationsPage, SettingsPage, TasksPage } from './pages/More';
 import { PlantPage } from './pages/PlantPassport';
 import { CompanionPage, IdentifyPage, ImpactPage, RecommendPage } from './pages/Smart';
 import { CommunityPage, GroupPage } from './pages/Community';
-import { KidsPage } from './pages/Kids';
+import { ExitKids, KidsPage } from './pages/Kids';
+import { DesignerPage } from './pages/Designer';
+import { EncyclopediaPage, SpeciesDetailPage } from './pages/Encyclopedia';
+import { OfflinePage } from './OfflinePage';
+import { clearOffline, hasOfflineData, sync } from './offline';
+import { t } from './i18n';
 import { AcademyPage, CoursePage } from './pages/Learn';
 import { AdultGate } from './pages/AdultGate';
 import { OrganizationPage, OrganizationsPage } from './pages/Organizations';
@@ -35,6 +40,15 @@ export function App() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out'>('checking');
   const nav = useNavigate();
   const [admin, setAdmin] = useState(false);
+  const [kids, setKids] = useState(() => localStorage.getItem('gv-kids') === '1');
+  const childMode = (on: boolean) => { if (on) localStorage.setItem('gv-kids', '1'); else localStorage.removeItem('gv-kids'); setKids(on); };
+  useEffect(() => {
+    if (auth !== 'in') return;
+    const run = () => { sync().catch(() => {}); };
+    run();
+    window.addEventListener('online', run);
+    return () => window.removeEventListener('online', run);
+  }, [auth]);
   useEffect(() => {
     if (auth !== 'in') { setAdmin(false); return; }
     api<{ admin: boolean }>('/me/id').then((m) => setAdmin(m.admin)).catch(() => {});
@@ -44,12 +58,17 @@ export function App() {
     refreshSession().then((ok) => setAuth(ok ? 'in' : 'out'));
   }, []);
   if (auth === 'checking') return <p className="muted center" role="status">Loading…</p>;
-  if (auth === 'out') return <AuthPage onDone={() => setAuth('in')} />;
+  if (auth === 'out') {
+    if (!navigator.onLine && hasOfflineData() && !kids) return <OfflinePage />;
+    // Signing in with the password also ends children's mode.
+    return <AuthPage onDone={() => { childMode(false); setAuth('in'); }} />;
+  }
+  if (kids) return <main className="auth"><KidsPage /><ExitKids onExit={() => childMode(false)} /></main>;
   return (
     <div className="shell">
       <nav aria-label="Main">
         <span className="brand">Greenviya</span>
-        {NAV.map(([to, name]) => <NavLink key={to} to={to} end={to === '/'}>{name}</NavLink>)}
+        {NAV.map(([to, name]) => <NavLink key={to} to={to} end={to === '/'}>{t(name)}</NavLink>)}
         {admin && <NavLink to="/admin">Admin</NavLink>}
       </nav>
       <main>
@@ -61,7 +80,9 @@ export function App() {
           <Route path="/gardens/:id" element={<GardenPage />} />
           <Route path="/plants/:id" element={<PlantPage />} />
           <Route path="/tasks" element={<TasksPage />} />
-          <Route path="/explore" element={<SpeciesPage />} />
+          <Route path="/explore" element={<EncyclopediaPage />} />
+          <Route path="/explore/:id" element={<SpeciesDetailPage />} />
+          <Route path="/gardens/:id/designer" element={<DesignerPage />} />
           <Route path="/identify" element={<IdentifyPage />} />
           <Route path="/grow" element={<RecommendPage />} />
           <Route path="/companion" element={<CompanionPage />} />
@@ -82,10 +103,10 @@ export function App() {
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/learn" element={<AcademyPage />} />
           <Route path="/learn/:id" element={<CoursePage />} />
-          <Route path="/kids" element={<KidsPage />} />
+          <Route path="/kids" element={<KidsPage onStartKidsMode={() => childMode(true)} />} />
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
-          <Route path="/settings" element={<SettingsPage onSignOut={async () => { await signOut(); nav('/'); setAuth('out'); }} />} />
+          <Route path="/settings" element={<SettingsPage onSignOut={async () => { clearOffline(); await signOut(); nav('/'); setAuth('out'); }} />} />
           <Route path="*" element={<Empty title="Page not found" />} />
         </Routes>
         </Suspense>

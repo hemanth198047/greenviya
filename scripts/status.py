@@ -27,9 +27,9 @@ f("care", "Adaptive care engine", "Intervals adjust for pot, light, weather and 
 f("care", "Tasks and calendar", "Due care, personal tasks, week to year calendar")
 f("weather", "Weather awareness", "Forecast, alerts, rain advice, cache", status="Requires external configuration", integ="Requires external configuration", deps=["Open-Meteo (commercial use needs a paid plan)"])
 f("journal", "Nature journal", "Private searchable entries with tags", phase=2)
-f("notifications", "In-app notifications", "Care and weather notices, preferences, quiet hours", issues=["No push or email"])
+f("notifications", "In-app notifications", "Care and weather notices, preferences, quiet hours", issues=["No email"])
 f("dashboard", "Home dashboard", "Today's care, counts, weather, starting plan")
-f("web", "Design system and PWA shell", "Light and dark themes, responsive navigation", be="Not required", db="Not required", issues=["No offline data sync"])
+f("web", "Design system and PWA shell", "Light and dark themes, responsive navigation", be="Not required", db="Not required")
 
 # ---- Batch 2
 ai = dict(integ="Requires external configuration", deps=["AI provider key or self-hosted model"], issues=["Not verified against a real provider"])
@@ -44,7 +44,7 @@ f("growing", "Soil and composting", "Soil tests with pH guidance, compost batche
 f("impact", "Impact dashboard", "Personal user-reported totals, printable", phase=4, issues=["Community view not built"])
 f("account", "Data export and account deletion", "JSON export; permanent deletion", issues=["Photo files are not in the export", "Shared gardens you own are deleted with the account"])
 f("plants", "Plant QR labels", "QR code opening the authorised profile", db="Not required", be="Not required")
-f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Type-checked only; never run on a device", "No camera, offline or push"])
+f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Never run on a device", "No camera or offline"])
 
 # ---- Batch 3
 def b3(module, feature, desc, issues=(), **kw):
@@ -64,7 +64,7 @@ b3("biodiversity", "Biodiversity observations", "Private or shared records with 
 b3("biodiversity", "Community identification", "Suggestions and agreement counts", ["No expert verification"])
 b3("biodiversity", "Checklist and seasonal trends", "Personal checklist and monthly counts", [])
 b3("academy", "Nature Academy", "Courses, lessons, quizzes, progress and certificates", ["Three short unreviewed courses", "No video or authoring tool"])
-b3("kids", "Green Kids", "Memory game, quiz, scavenger hunt, seed activity", ["No child profiles or parent/teacher controls; the rest of the app stays reachable"], status="In progress", be="Not started", db="Not started", remaining="Child profiles, parental controls, more activities")
+b3("kids", "Green Kids", "Games and activities, nickname profiles, records, children's mode", ["Children's mode is a convenience, not a security boundary", "No teacher controls; four activities", "Parental-consent law not assessed"])
 
 # ---- Batch 4
 def b4(module, feature, desc, issues=(), **kw):
@@ -97,6 +97,24 @@ b5("admin", "Admin portal", "Business approvals and site-wide moderation", ["Adm
 b5("admin", "Account suspension", "Suspend and restore accounts, ending sessions", ["No appeal process"])
 b5("admin", "Audit log viewer", "Latest 200 entries", ["No search or export"])
 b5("admin", "Product analytics", "Aggregate counts and weekly new accounts, no tracking scripts", ["No funnels or retention"])
+
+# ---- Batch 6
+def b6(module, feature, desc, phase, issues=(), **kw):
+    f(module, feature, desc, phase=phase, issues=issues, **kw)
+
+ext = dict(status="Requires external configuration", integ="Requires external configuration")
+b6("offline", "Offline sync", "Web: saved due list and queued care completions, replayed once", 1, ["Care completions only; nothing else works offline", "A replayed completion is dated when it is sent", "Not in the mobile app", "Never exercised in a browser"], be="Not required", db="Not required")
+b6("push", "Push notifications", "Phone registration and delivery through Expo's push service", 1, ["Needs an EAS project ID and PUSH_PROVIDER=expo", "Never sent to the live service; delivery receipts are not checked"], deps=["Expo project and push credentials"], **ext)
+b6("design", "Garden designer", "To-scale 2D plan, saved designs, sun and toxicity warnings", 2, ["No drag to move; remove and place again", "No spacing or companion-planting rules"])
+b6("encyclopedia", "Nature encyclopedia", "Browse by category, detail pages, related plants", 2, ["Plants only; 28 unreviewed species"], be="Implemented")
+b6("plan", "Subscription foundation", "Free and Plus plans, higher AI quota, assigned by an administrator", 2, ["No billing or purchase flow"])
+b6("iot", "Smart Garden IoT", "Device keys, sensor readings, dry-soil notice", 6, ["No hardware tested", "Readings are never pruned", "No device control"])
+b6("agent", "Advanced AI agents", "Goal to dated plan; tasks added only on confirmation", 6, ["Single planning agent", "Not verified against a real provider"], deps=["AI provider"], **ext)
+b6("voice", "Voice companion", "Dictate questions and read answers aloud with browser speech support", 6, ["Depends on browser support; audio may go to the browser maker", "No hands-free conversation"], be="Not required", db="Not required")
+b6("3d", "3D visualization", "Rotatable projection of a saved plan", 6, ["Indicative shapes only; no terrain, shade or AR"], be="Not required", db="Not required")
+b6("insights", "Predictive intelligence", "Soil dry-out estimate and observed care intervals", 6, ["Simple statistics, not a trained model", "Accuracy never measured"])
+b6("i18n", "Localization", "Hindi and Kannada navigation and sign-in", 6, ["Partial: all other text is English", "Not reviewed by native speakers", "Web only"], status="In progress", be="Not required", db="Not required", remaining="Translate remaining screens, review, localise server messages")
+b6("ios", "iOS application", "Shared Expo app with iOS configuration", 6, ["JavaScript bundle exports; native app never built or run", "Needs macOS or EAS build and an Apple developer account"], status="In progress", be="Not required", db="Not required", integ="Requires external configuration", remaining="Native build, device run, store setup")
 
 # ---- Not built yet
 def todo(module, feature, phase):

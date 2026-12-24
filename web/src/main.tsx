@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import './styles.css';
 
+document.documentElement.lang = localStorage.getItem('gv-lang') ?? 'en';
 document.documentElement.dataset.theme = localStorage.getItem('gv-theme') ?? 'system';
 if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js');
 

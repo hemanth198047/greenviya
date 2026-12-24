@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import type { Profile } from '../types';
 import { Field, Form, Options, num, text } from '../ui';
+import { LANGUAGES, language, setLanguage } from '../i18n';
 
 /** Used both for onboarding and later edits. Location is only read when the person asks. */
 export function ProfileForm({ profile, onSaved, submit }: { profile: Profile; onSaved: () => void; submit: string }) {
@@ -25,6 +26,7 @@ export function ProfileForm({ profile, onSaved, submit }: { profile: Profile; on
         minutesPerWeek: num(v.minutesPerWeek), interests: v.interests, goals: v.goals,
         hasChildren: v.hasChildren === 'on', hasPets: v.hasPets === 'on',
       });
+      if (v.language !== language()) { setLanguage(v.language); location.reload(); }
       onSaved();
     }}>
       <div className="grid2">
@@ -41,7 +43,7 @@ export function ProfileForm({ profile, onSaved, submit }: { profile: Profile; on
         <Field label="City or area"><input name="locationName" defaultValue={profile.locationName ?? ''} /></Field>
         <Field label="Time zone"><input name="timeZone" defaultValue={zone} required /></Field>
         <Field label="Units"><select name="units" defaultValue={profile.units}><Options values={['METRIC', 'IMPERIAL']} /></select></Field>
-        <Field label="Language"><select name="language" defaultValue={profile.language}><option value="en">English</option></select></Field>
+        <Field label="Language"><select name="language" defaultValue={profile.language}>{LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></Field>
       </div>
       <Field label="Interests"><input name="interests" defaultValue={profile.interests} placeholder="Herbs, butterflies" /></Field>
       <Field label="Environmental goals"><input name="goals" defaultValue={profile.goals} placeholder="Grow food, support pollinators" /></Field>

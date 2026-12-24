@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/api/v1/auth/**", "/api/v1/config/public", "/api/v1/payments/razorpay/webhook",
+                        .requestMatchers("/api/v1/auth/**", "/api/v1/config/public", "/api/v1/payments/razorpay/webhook", "/api/v1/iot/readings",
                                 "/actuator/health",
                                 "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                         .anyRequest().authenticated())

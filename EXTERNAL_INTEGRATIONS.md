@@ -13,3 +13,7 @@ Verify current terms before commercial launch.
 Off by default. Set `PAYMENT_PROVIDER=razorpay`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and
 `RAZORPAY_WEBHOOK_SECRET`, and point a webhook for `payment_link.paid` at `/api/v1/payments/razorpay/webhook`.
 Built from the public documentation and checked only against a local stand-in. Use test keys first.
+
+## Expo push (not verified)
+Set `PUSH_PROVIDER=expo`. The mobile app also needs an EAS project ID in `app.json` (`expo.extra.eas.projectId`) and
+FCM/APNs credentials in EAS. Notification titles and text pass through Expo, Google and Apple.

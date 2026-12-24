@@ -16,6 +16,7 @@ services:
     environment:
       DB_URL: jdbc:postgresql://db:5432/greenviya
       STORAGE_DIR: /app/data/uploads
+      PUSH_PROVIDER: ${PUSH_PROVIDER:-none}
       ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
       PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-none}
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}

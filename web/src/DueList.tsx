@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from './api';
+import { ApiError, api } from './api';
+import { enqueue, type Pending } from './offline';
 import type { Due } from './types';
 import { Empty, date, label } from './ui';
 
@@ -14,6 +15,12 @@ export function DueList({ items, onChange }: { items: Due[]; onChange: () => voi
       await api(`/care/schedules/${d.scheduleId}/${path}`, 'POST', body);
       onChange();
     } catch (e) {
+      // A network failure (not a server refusal) is queued and sent later.
+      if (path === 'complete' && !(e instanceof ApiError)) {
+        enqueue({ scheduleId: d.scheduleId, body: body as Pending['body'] });
+        setError('No connection. Saved on this device; it will be sent when you are back online.');
+        return;
+      }
       setError((e as Error).message);
     } finally {
       setBusy('');
