@@ -1,3 +1,4 @@
+import { Operations, PlanOptions } from './Social';
 import { useState } from 'react';
 import { api } from '../api';
 import { inr } from '../money';
@@ -14,7 +15,7 @@ function Plans() {
       <h2>{t('Account plan')}</h2>
       <Form submit="Set plan" onSubmit={async (v) => { await api(`/admin/users/${v.id.trim()}/plan`, 'PUT', { plan: v.plan }); setDone('Plan updated.'); }}>
         <div className="grid2"><Field label={t('Account ID')}><input name="id" required /></Field>
-          <Field label={t('Plan')}><select name="plan"><option value="FREE">{t('Free')}</option><option value="PLUS">Plus</option></select></Field></div>
+          <Field label={t('Plan')}><select name="plan"><PlanOptions /></select></Field></div>
       </Form>
       {done && <p role="status">{done}</p>}
     </section>
@@ -122,5 +123,5 @@ function AuditLog() {
 import { Experts } from './Restoration';
 
 export function AdminPage() {
-  return <><h1>{t('Administration')}</h1><SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><AuditLog /></>;
+  return <><h1>{t('Administration')}</h1><SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><Operations /><AuditLog /></>;
 }

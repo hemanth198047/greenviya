@@ -1,3 +1,4 @@
+import { NearbySellers, Qualification, SellerTools, Slots } from './Social';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
@@ -66,6 +67,7 @@ export function MarketPage() {
   return (
     <>
       <h1>{t('Marketplace')}</h1>
+      <NearbySellers />
       <div className="actions"><Link className="button" to="/cart">{t('Basket')}</Link><Link className="button" to="/orders">{t('My orders')}</Link><Link className="button" to="/quotes">{t('Quotations')}</Link><Link className="button" to="/selling">{t('Sell or offer services')}</Link></div>
       <div className="grid2">
         <Field label={t('Search')}><input value={q} onChange={(e) => setQ(e.target.value)} /></Field>
@@ -92,6 +94,8 @@ export function BusinessPage() {
           <small>{b.kind === 'NURSERY' ? 'Nursery' : 'Service provider'}{b.locality ? ` · ${b.locality}` : ''}{b.rating ? ` · ★ ${b.rating.toFixed(1)} from ${b.reviews}` : ''}</small>
           <p className="pre">{b.description}</p>
           {b.contactPhone && <p>{t('Phone:')}{' '}{b.contactPhone}</p>}
+          <Qualification businessId={id} />
+          {b.status === 'APPROVED' && <Slots businessId={id} />}
           <State data={listings.data} error={listings.error}>{() => <div className="cards">{listings.data!.filter((l) => l.active).map((l) => <ListingCard key={l.id} l={l} orderable={b.status === 'APPROVED'} />)}</div>}</State>
           {b.status === 'APPROVED' && <details><summary>{t('Ask for a quotation')}</summary>
             <Form submit="Send request" onSubmit={async (v) => { await api(`/market/businesses/${id}/quotes`, 'POST', { details: v.details }); alert('Sent. See Quotations for the reply.'); }}>
@@ -204,6 +208,7 @@ export function SellingPage() {
           {b.status === 'PENDING' && <p className="muted">{t('Listings become public once an administrator approves this business.')}</p>}
           {b.kind === 'NURSERY' && <DeliveryFee businessId={b.id} />}
           <Inventory business={b} />
+          <SellerTools businessId={b.id} />
         </article>
       ))}</>}</State>
       <section>

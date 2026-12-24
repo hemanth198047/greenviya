@@ -42,7 +42,7 @@ public class AiGateway {
                 .params(userId, feature, provider.id(), config.model()).query(Long.class).single();
         long used = db.sql("select count(*) from ai_usage where user_id = ? and created_at > now() - interval '1 day'")
                 .param(userId).query(Long.class).single();
-        boolean plus = db.sql("select plan = 'PLUS' and (plan_expires_at is null or plan_expires_at > now()) from users where id = ?").param(userId).query(Boolean.class).single();
+        boolean plus = db.sql("select plan <> 'FREE' and (plan_expires_at is null or plan_expires_at > now()) from users where id = ?").param(userId).query(Boolean.class).single();
         if (used > (long) config.dailyLimit() * (plus ? com.greenviya.plan.PlanController.PLUS_AI_MULTIPLIER : 1)) {
             db.sql("delete from ai_usage where id = ?").param(usageId).update();
             throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "You have reached today's AI limit");

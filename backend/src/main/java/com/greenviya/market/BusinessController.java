@@ -134,6 +134,9 @@ public class BusinessController {
             boolean listed = db.sql("select exists(select 1 from sensitive_taxa where position(term in lower(?)) > 0)")
                     .param(in.title() + " " + in.description()).query(Boolean.class).single();
             if (listed) throw ApiException.bad("This names a protected or sensitive species and cannot be listed");
+            String reason = db.sql("select reason from restricted_taxa where position(term in lower(?)) > 0 limit 1")
+                    .param(in.title() + " " + in.description()).query(String.class).optional().orElse(null);
+            if (reason != null) throw ApiException.bad("This species is restricted: " + reason);
         }
     }
 

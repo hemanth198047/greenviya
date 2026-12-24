@@ -1,3 +1,4 @@
+import { Attachment } from './Social';
 import { api } from '../api';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 import { t as tr } from '../i18n';
@@ -27,6 +28,7 @@ export function Workspace({ groupId, canDecide }: { groupId: string; canDecide: 
                 <h3>{p.title}</h3>
                 <small>{label(p.status)}{p.estimatedBudget != null && ` · about ${p.currency} ${p.estimatedBudget}`}{p.approvedByName && ` · approval recorded from ${p.approvedByName} on ${p.approvedOn}`}</small>
                 <p className="pre">{p.details}</p>
+                <Attachment path={`/groups/${groupId}/proposals/${p.id}/photo`} canAdd />
                 {p.spaceDescription && <small>{tr('Space:')}{' '}{p.spaceDescription}</small>}
                 <div className="actions">
                   <span>{p.inFavour}{' '}{tr('for,')}{' '}{p.against}{' '}{tr('against')}</span>

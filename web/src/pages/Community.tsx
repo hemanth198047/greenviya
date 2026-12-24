@@ -1,3 +1,4 @@
+import { Attachment, Exchanges } from './Social';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
@@ -32,6 +33,7 @@ function Comments({ postId, canReply }: { postId: string; canReply: boolean }) {
 }
 
 function PostList({ posts, canAct, canModerate, reload }: { posts: Post[]; canAct: boolean; canModerate: boolean; reload: () => void }) {
+  const me = useLoad(() => api<{ id: string }>('/me/id'), []).data?.id;
   const [open, setOpen] = useState('');
   const act = (path: string, method: string) => api(path, method).then(reload).catch((e: Error) => alert(e.message));
   if (!posts.length) return <Empty title={tr('No posts yet')} />;
@@ -40,6 +42,8 @@ function PostList({ posts, canAct, canModerate, reload }: { posts: Post[]; canAc
       <article key={p.id} className="card post">
         <small><strong>{p.authorName}</strong> · <Link to={`/community/${p.groupId}`}>{p.groupName}</Link> · {label(p.kind)} · {date(p.createdAt)}</small>
         <p className="pre">{p.body}</p>
+        <Attachment path={`/posts/${p.id}/photo`} canAdd={p.authorId === me} />
+        {p.kind === 'EXCHANGE' && canAct && <Exchanges postId={p.id} />}
         <div className="actions">
           {canAct && <button className="ghost" aria-pressed={p.liked} onClick={() => act(`/posts/${p.id}/like`, p.liked ? 'DELETE' : 'PUT')}>{p.liked ? '♥' : '♡'}{' '}{tr('Helpful')}{' '}{p.likes || ''}</button>}
           <button className="ghost" onClick={() => setOpen(open === p.id ? '' : p.id)}>{tr('Replies')}{' '}{p.commentCount || ''}</button>

@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1")
 public class PlanController {
     public static final int PLUS_AI_MULTIPLIER = 5;
-    record Change(@NotNull @Pattern(regexp = "FREE|PLUS") String plan) {}
+    record Change(@NotNull @Pattern(regexp = "FREE|PLUS|FAMILY|PROFESSIONAL|COMMUNITY|ENTERPRISE") String plan) {}
 
     private final JdbcClient db;
     private final Audit audit;
@@ -36,7 +36,7 @@ public class PlanController {
     @GetMapping("/me/plan")
     Map<String, Object> mine(@AuthenticationPrincipal Jwt jwt) {
         String plan = db.sql("select case when plan_expires_at < now() then 'FREE' else plan end from users where id = ?").param(Current.id(jwt)).query(String.class).single();
-        return Map.of("plan", plan, "aiRequestsPerDay", "PLUS".equals(plan) ? aiLimit * PLUS_AI_MULTIPLIER : aiLimit);
+        return Map.of("plan", plan, "aiRequestsPerDay", "FREE".equals(plan) ? aiLimit : aiLimit * PLUS_AI_MULTIPLIER);
     }
 
     @AdminOnly

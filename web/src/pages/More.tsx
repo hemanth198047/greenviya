@@ -1,3 +1,4 @@
+import { AnalyticsChoice } from './Social';
 import { JournalSummary } from './Knowledge';
 import { useState } from 'react';
 import { api } from '../api';
@@ -71,7 +72,7 @@ export function JournalPage() {
 
 export function NotificationsPage() {
   const list = useLoad(() => api<{ id: string; title: string; body: string; readAt: string | null; createdAt: string }[]>('/notifications'));
-  const prefs = useLoad(() => api<{ plantCare: boolean; weather: boolean; activityReminders: boolean; quietStart: number; quietEnd: number; emailDigest: string }>('/notifications/preferences'));
+  const prefs = useLoad(() => api<{ plantCare: boolean; weather: boolean; activityReminders: boolean; quietStart: number; quietEnd: number; emailDigest: string; projectTasks: boolean; learning: boolean; orders: boolean; appointments: boolean }>('/notifications/preferences'));
   return (
     <>
       <h1>{tr('Notifications')}</h1>
@@ -81,10 +82,11 @@ export function NotificationsPage() {
       ))}</ul> : <Empty title={tr('All quiet')} />}</State>
       <section><h2>{tr('Preferences')}</h2>
         <State data={prefs.data} error={prefs.error}>{() => (
-          <Form submit="Save preferences" reset={false} onSubmit={async (v) => api('/notifications/preferences', 'PUT', { plantCare: v.plantCare === 'on', weather: v.weather === 'on', activityReminders: v.activityReminders === 'on', quietStart: Number(v.quietStart), quietEnd: Number(v.quietEnd), emailDigest: v.emailDigest })}>
+          <Form submit="Save preferences" reset={false} onSubmit={async (v) => api('/notifications/preferences', 'PUT', { plantCare: v.plantCare === 'on', weather: v.weather === 'on', activityReminders: v.activityReminders === 'on', projectTasks: v.projectTasks === 'on', learning: v.learning === 'on', orders: v.orders === 'on', appointments: v.appointments === 'on', quietStart: Number(v.quietStart), quietEnd: Number(v.quietEnd), emailDigest: v.emailDigest })}>
             <label className="check"><input type="checkbox" name="plantCare" defaultChecked={prefs.data!.plantCare} />{' '}{tr('Plant care')}</label>
             <label className="check"><input type="checkbox" name="weather" defaultChecked={prefs.data!.weather} />{' '}{tr('Weather alerts')}</label>
             <label className="check"><input type="checkbox" name="activityReminders" defaultChecked={prefs.data!.activityReminders} />{' '}{tr('Volunteer activity reminders')}</label>
+            {([['projectTasks', 'Project tasks'], ['learning', 'Learning'], ['orders', 'Orders'], ['appointments', 'Appointments']] as const).map(([k, n]) => <label key={k} className="check"><input type="checkbox" name={k} defaultChecked={prefs.data![k]} />{' '}{tr(n)}</label>)}
             <Field label={tr('Email summary (needs a confirmed address)')}><select name="emailDigest" defaultValue={prefs.data!.emailDigest}><option value="NONE">{tr('Off')}</option><option value="DAILY">{tr('Daily')}</option><option value="WEEKLY">{tr('Weekly')}</option></select></Field>
             <div className="grid2"><Field label={tr('Quiet from (hour)')}><input name="quietStart" type="number" min="0" max="23" defaultValue={prefs.data!.quietStart} /></Field>
               <Field label={tr('Quiet until (hour)')}><input name="quietEnd" type="number" min="0" max="23" defaultValue={prefs.data!.quietEnd} /></Field></div>
@@ -103,6 +105,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
   return (
     <>
       <h1>{tr('Settings')}</h1>
+      <AnalyticsChoice />
       <Field label={tr('Appearance')}><select value={theme} onChange={(e) => {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;
       }}><option value="system">{tr('Match device')}</option><option value="light">{tr('Light')}</option><option value="dark">{tr('Dark')}</option></select></Field>

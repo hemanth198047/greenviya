@@ -17,7 +17,8 @@ import org.springframework.stereotype.Service;
 /** In-app notifications. Deduplication keys keep the volume to one per topic per day. */
 @Service
 public class NotificationService {
-    public record Preferences(boolean plantCare, boolean weather, boolean activityReminders, int quietStart, int quietEnd, String emailDigest) {}
+    public record Preferences(boolean plantCare, boolean weather, boolean activityReminders, int quietStart, int quietEnd,
+            String emailDigest, boolean projectTasks, boolean learning, boolean orders, boolean appointments) {}
     private record Upcoming(UUID id, String title, OffsetDateTime startsAt, String meetingPoint) {}
     private record Location(Double latitude, Double longitude) {}
 
@@ -39,7 +40,7 @@ public class NotificationService {
     }
 
     public Preferences preferences(UUID userId) {
-        return db.sql("select plant_care, weather, activity_reminders, quiet_start, quiet_end, email_digest from notification_preferences where user_id = ?")
+        return db.sql("select plant_care, weather, activity_reminders, quiet_start, quiet_end, email_digest, project_tasks, learning, orders, appointments from notification_preferences where user_id = ?")
                 .param(userId).query(Preferences.class).single();
     }
 
@@ -55,6 +56,9 @@ public class NotificationService {
             }
         }
         if (prefs.activityReminders()) remindActivities(userId);
+        if (prefs.projectTasks()) remindMilestones(userId, today);
+        if (prefs.learning()) remindCourses(userId);
+        if (prefs.appointments()) remindAppointments(userId);
         if (prefs.weather()) {
             warnGardens(userId);
             db.sql("select latitude, longitude from profiles where user_id = ? and latitude is not null "
@@ -74,6 +78,30 @@ public class NotificationService {
                 .forEach(g -> weather.report(g.latitude(), g.longitude()).alerts()
                         .forEach(a -> add(userId, "WEATHER", "Weather alert for " + g.name(),
                                 a.date() + ": " + a.message(), "weather:" + g.id() + ":" + a.type() + ":" + a.date())));
+    }
+
+    private void remindMilestones(UUID userId, String today) {
+        long late = db.sql("select count(*) from milestones m join project_members p on p.project_id = m.project_id "
+                + "where p.user_id = ? and m.completed_on is null and m.due_on <= cast(? as date) + 2")
+                .params(userId, today).query(Long.class).single();
+        if (late > 0) add(userId, "PROJECT", "Project milestones due", late + " milestone(s) need attention.", "milestones:" + today);
+    }
+
+    /** One nudge a week for a course that was started and not yet quizzed. */
+    private void remindCourses(UUID userId) {
+        db.sql("select c.id, c.title from lesson_progress lp join lessons l on l.id = lp.lesson_id join courses c on c.id = l.course_id "
+                + "where lp.user_id = ? and not exists(select 1 from quiz_attempts q where q.user_id = lp.user_id and q.course_id = c.id) "
+                + "and lp.completed_at < now() - interval '7 days' limit 1").param(userId)
+                .query((rs, n) -> new String[] {rs.getString("id"), rs.getString("title")}).list()
+                .forEach(c -> add(userId, "LEARNING", "Carry on learning", c[1],
+                        "course:" + c[0] + ":" + clock.today(userId).get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR)));
+    }
+
+    private void remindAppointments(UUID userId) {
+        db.sql("select s.id, b.name from service_slots s join businesses b on b.id = s.business_id where s.booked_by = ? "
+                + "and s.starts_at > now() and s.starts_at <= now() + interval '24 hours'").param(userId)
+                .query((rs, n) -> new String[] {rs.getString("id"), rs.getString("name")}).list()
+                .forEach(a -> add(userId, "APPOINTMENT", "Appointment tomorrow", a[1], "appointment:" + a[0]));
     }
 
     /** One reminder for each activity the person has a place on that starts within two days. */
@@ -96,6 +124,10 @@ public class NotificationService {
 
     /** Adds a notice once per key and, when configured, pushes it outside quiet hours. */
     public void add(UUID userId, String category, String title, String body, String key) {
+        if (("ORDER".equals(category) && !preferences(userId).orders())
+                || ("APPOINTMENT".equals(category) && !preferences(userId).appointments())) {
+            return;
+        }
         int added = db.sql("insert into notifications(user_id, category, title, body, dedupe_key) values (?,?,?,?,?) "
                 + "on conflict (user_id, dedupe_key) do nothing")
                 .params(userId, category, title, body, key).update();

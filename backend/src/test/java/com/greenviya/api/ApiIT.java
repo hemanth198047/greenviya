@@ -116,6 +116,17 @@ class ApiIT {
     }
 
     @Test
+    void communityAndMarketAdditionsAreGuarded() throws Exception {
+        String me = register();
+        for (String path : new String[] {"/messages", "/companion-planting", "/notifications", "/notifications/preferences",
+                "/market/nearby?lat=12.9&lon=77.6", "/me/analytics-consent", "/me/plan"}) {
+            assertEquals(200, call(me, "GET", path, null).status(), path);
+        }
+        assertEquals(404, call(me, "GET", "/admin/system", null).status());
+        assertEquals(404, call(me, "GET", "/messages/" + java.util.UUID.randomUUID(), null).status());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

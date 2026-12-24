@@ -1,3 +1,4 @@
+import { GardenGoals } from './Social';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { api } from '../api';
@@ -134,6 +135,7 @@ export function GardenPage() {
         </section>
         <p><Link to={`/gardens/${g!.id}/designer`}>{t('Design this garden (plan and 3D view) →')}</Link></p>
         <GrowingSection gardenId={g!.id} canEdit={!!canEdit} />
+        <GardenGoals gardenId={g!.id} canEdit={!!canEdit} />
         <FoodGrowing gardenId={g!.id} canEdit={!!canEdit} />
         <GardenInventory gardenId={g!.id} canEdit={!!canEdit} />
         <SensorsSection gardenId={g!.id} owner={g!.role === 'OWNER'} />

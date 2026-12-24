@@ -60,6 +60,9 @@ public class AccountController {
         sections.put("siteReviews", "select * from site_reviews where requested_by = :u or reviewer_id = :u");
         sections.put("placePhotos", "select id, place_id, created_at from place_photos where user_id = :u");
         sections.put("topicsWritten", "select * from topics where author_id = :u");
+        sections.put("messagesSent", "select recipient_id, body, created_at from direct_messages where sender_id = :u");
+        sections.put("exchangeRequests", "select * from exchange_requests where requester_id = :u");
+        sections.put("appointments", "select * from service_slots where booked_by = :u");
         sections.put("consultations", "select * from expert_consultations where user_id = :u");
         sections.put("tasks", "select * from tasks where user_id = :u");
         sections.put("journal", "select * from journal_entries where user_id = :u");

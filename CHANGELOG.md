@@ -1,4 +1,8 @@
 # Changelog
+## 0.14.0 (24 Dec 2026)
+Batch 14: designer elements, floor plan tracing, AI layout, companion planting, shared goals, direct messages, post
+and proposal photos, seed exchange, seller checks, location, figures, commission and appointments, restricted
+species, more plans, notification categories, operations screens, analytics consent.
 ## 0.13.0 (24 Dec 2026)
 Batch 13: further plant facts, expert corrections, topics beyond plants, multi-photo and wildlife identification,
 expert verification, place distance search and photos, citizen science export, GBIF check, companion with cited

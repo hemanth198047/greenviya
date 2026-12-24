@@ -124,4 +124,18 @@ public class ProfileController {
         }
         return Map.of("steps", steps);
     }
+
+    record AnalyticsConsent(boolean granted) {}
+
+    @GetMapping("/analytics-consent")
+    Map<String, Boolean> analytics(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("granted", db.sql("select analytics_consent from profiles where user_id = ?").param(Current.id(jwt))
+                .query(Boolean.class).single());
+    }
+
+    @org.springframework.web.bind.annotation.PutMapping("/analytics-consent")
+    Map<String, Boolean> analytics(@AuthenticationPrincipal Jwt jwt, @org.springframework.web.bind.annotation.RequestBody AnalyticsConsent c) {
+        db.sql("update profiles set analytics_consent = ? where user_id = ?").params(c.granted(), Current.id(jwt)).update();
+        return analytics(jwt);
+    }
 }

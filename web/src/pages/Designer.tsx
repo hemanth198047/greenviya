@@ -1,8 +1,8 @@
 import { useState, type MouseEvent, type PointerEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api } from '../api';
+import { api, fetchBlob } from '../api';
 import type { Species } from '../types';
-import { Field, State, useLoad } from '../ui';
+import { Field, Form, Options, State, label, useLoad } from '../ui';
 import { arrange, crowded, shoppingList, type Item } from '../planning';
 import { inr } from '../money';
 import { t } from '../i18n';
@@ -29,7 +29,8 @@ function Shopping({ items, species }: { items: Item[]; species: Species[] }) {
   );
 }
 
-interface Design { id?: string; name: string; widthM: number; depthM: number; items: Item[]; warnings?: string[] }
+interface Design { id?: string; name: string; widthM: number; depthM: number; items: Item[]; warnings?: string[]; backgroundPhotoId?: string | null }
+const ELEMENTS: Record<string, string> = { PLANT: 'var(--leaf)', PATH: '#b9a37e', LAWN: '#8fbf6a', SEATING: '#7a5b3a', WATER: '#4a90c2', IRRIGATION: '#666666' };
 const BLANK: Design = { name: 'My plan', widthM: 3, depthM: 2, items: [] };
 
 /** A simple rotatable projection of the plan. Shapes and heights are indicative, not botanical. */
@@ -63,6 +64,24 @@ function View3D({ design, category }: { design: Design; category: (id: string | 
   );
 }
 
+function CompanionNotes({ species }: { species: Species[] }) {
+  const pairs = useLoad(() => api<{ plantA: string; plantB: string; relation: string; reason: string; author: string | null }[]>('/companion-planting'), []);
+  const expert = useLoad(() => api<{ expert: boolean }>('/me/id'), []).data?.expert;
+  return (
+    <details><summary>{t('Companion planting')}</summary>
+      {pairs.data && !pairs.data.length && <p className="muted">{t('No entries yet. Listed experts write them.')}</p>}
+      <ul className="list">{pairs.data?.map((p) => <li key={p.plantA + p.plantB}><small>{p.plantA} + {p.plantB}: {label(p.relation)}. {p.reason} ({p.author})</small></li>)}</ul>
+      {expert && <Form submit={t('Save pair')} onSubmit={async (v) => { await api('/companion-planting', 'POST', v); pairs.reload(); }}>
+        <div className="grid2">
+          {['plantA', 'plantB'].map((n) => <Field key={n} label={t('Plant')}><select name={n}>{species.map((s) => <option key={s.id} value={s.id}>{s.commonName}</option>)}</select></Field>)}
+          <Field label={t('Relation')}><select name="relation"><Options values={['GOOD', 'AVOID']} /></select></Field>
+          <Field label={t('Reason')}><input name="reason" required maxLength={500} /></Field>
+        </div>
+      </Form>}
+    </details>
+  );
+}
+
 export function DesignerPage() {
   const { id } = useParams();
   const saved = useLoad(() => api<Design[]>(`/gardens/${id}/designs`), [id]);
@@ -73,6 +92,9 @@ export function DesignerPage() {
   const [message, setMessage] = useState('');
   const [drag, setDrag] = useState<number | null>(null);
   const [wanted, setWanted] = useState<string[]>([]);
+  const [kind, setKind] = useState('PLANT');
+  const photos = useLoad(() => api<{ id: string; takenOn: string; caption: string | null }[]>(`/gardens/${id}/photos`), [id]);
+  const trace = useLoad(() => design.backgroundPhotoId ? fetchBlob(`/gardens/${id}/photos/${design.backgroundPhotoId}/content`).then((b) => URL.createObjectURL(b)) : Promise.resolve(''), [id, design.backgroundPhotoId]);
   const at = (e: MouseEvent | PointerEvent, svg: SVGSVGElement) => {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
     return { x: Math.round(Math.min(design.widthM, Math.max(0, p.x)) * 100) / 100, y: Math.round(Math.min(design.depthM, Math.max(0, p.y)) * 100) / 100 };
@@ -84,7 +106,8 @@ export function DesignerPage() {
     // A click that ends a drag lands on a circle and must not add another plant.
     if ((e.target as Element).tagName === 'circle') return;
     const s = species.data?.find((x) => x.id === pick);
-    set({ items: [...design.items, { label: s?.commonName ?? 'Pot', speciesId: s?.id ?? null, ...at(e, e.currentTarget) }] });
+    const plant = kind === 'PLANT';
+    set({ items: [...design.items, { label: plant ? s?.commonName ?? 'Pot' : label(kind), speciesId: plant ? s?.id ?? null : null, kind, ...at(e, e.currentTarget) }] });
   }
   const move = (e: PointerEvent<SVGSVGElement>) => {
     if (drag === null) return;
@@ -123,6 +146,14 @@ export function DesignerPage() {
         <Field label={t('Width (m)')}><input type="number" min="0.5" max="200" step="0.5" value={design.widthM} onChange={(e) => set({ widthM: size(e.target.value) })} /></Field>
         <Field label={t('Depth (m)')}><input type="number" min="0.5" max="200" step="0.5" value={design.depthM} onChange={(e) => set({ depthM: size(e.target.value) })} /></Field>
       </div>
+      <div className="grid2">
+        <Field label={t('What a click places')}><select value={kind} onChange={(e) => setKind(e.target.value)}><Options values={Object.keys(ELEMENTS)} /></select></Field>
+        {design.id && <Field label={t('Trace over a photo or floor plan')}><select value={design.backgroundPhotoId ?? ''} onChange={(e) => {
+          const photoId = e.target.value || null;
+          api(`/gardens/${id}/designs/${design.id}/background`, 'PUT', { photoId }).then(() => setDesign({ ...design, backgroundPhotoId: photoId })).catch((x: Error) => setMessage(x.message));
+        }}><option value="">{t('None')}</option>{photos.data?.map((p) => <option key={p.id} value={p.id}>{p.caption ?? p.takenOn}</option>)}</select></Field>}
+      </div>
+      <p className="muted">{t('To trace a floor plan, upload its picture on the garden page first.')}</p>
       <div className="actions">
         <button className={three ? 'ghost' : ''} onClick={() => setThree(false)}>{t('Plan')}</button>
         <button className={three ? '' : 'ghost'} onClick={() => setThree(true)}>{t('3D view')}</button>
@@ -130,8 +161,9 @@ export function DesignerPage() {
       {three ? <View3D design={design} category={(s) => species.data?.find((x) => x.id === s)?.category} /> : (
         <svg className="plan" viewBox={`0 0 ${design.widthM} ${design.depthM}`} onClick={place} onPointerMove={move} onPointerUp={() => setDrag(null)} onPointerLeave={() => setDrag(null)} style={{ touchAction: 'none' }} role="img" aria-label={t('Garden plan. Select to place a plant, or drag one to move it.')}>
           <rect width={design.widthM} height={design.depthM} fill="var(--card)" stroke="var(--green)" strokeWidth="0.03" />
+          {trace.data && <image href={trace.data} width={design.widthM} height={design.depthM} preserveAspectRatio="none" opacity="0.45" />}
           {design.items.map((i, n) => (
-            <circle key={n} cx={i.x} cy={i.y} r={Math.max(design.widthM, design.depthM) / 45} fill="var(--leaf)" style={{ cursor: 'grab' }} onPointerDown={() => setDrag(n)}><title>{i.label}</title></circle>
+            <circle key={n} cx={i.x} cy={i.y} r={Math.max(design.widthM, design.depthM) / 45} fill={ELEMENTS[i.kind ?? 'PLANT']} style={{ cursor: 'grab' }} onPointerDown={() => setDrag(n)}><title>{i.label}</title></circle>
           ))}
         </svg>
       )}
@@ -150,6 +182,16 @@ export function DesignerPage() {
           if (result.left) setMessage(`${result.left} plant(s) did not fit.`);
         }}>{t('Arrange')}</button>
       </details>
+      <details><summary>{t('Ask AI for a layout')}</summary>
+        <Form submit={t('Propose')} onSubmit={async (v) => {
+          const r = await api<{ items: Item[]; note: string }>(`/gardens/${id}/layout-suggestion`, 'POST', { widthM: design.widthM, depthM: design.depthM, wishes: v.wishes });
+          set({ items: r.items });
+          setMessage(r.note);
+        }}>
+          <Field label={t('What would you like? This replaces what is on the plan.')}><textarea name="wishes" required maxLength={500} /></Field>
+        </Form>
+      </details>
+      <CompanionNotes species={species.data ?? []} />
       <Shopping items={design.items} species={species.data ?? []} />
       <div className="actions">
         <button onClick={save}>{t('Save plan')}</button>

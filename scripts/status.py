@@ -236,6 +236,26 @@ b13("Companion with sources", "Looks up the library and care list, cites entries
 b13("Journal summaries and timeline", "Monthly and yearly, optional AI write-up")
 b13("Weekly briefing", "Care, overdue and tasks for the week")
 
+# ---- Batch 14 (community, designer, market, plans, notifications, admin)
+def b14(feature, desc, issues=()):
+    f("platform", feature, desc, phase=6, issues=list(issues), fe="Implemented", be="Implemented", db="Implemented")
+
+b14("Designer elements and tracing", "Paths, lawn, seating, water, irrigation; trace over a floor plan photo")
+b14("AI layout", "Proposed layout from wishes", ["Needs an AI service; never verified live"])
+b14("Companion planting", "Expert-written pairs and design warnings", ["Empty until experts write pairs"])
+b14("Shared garden goals", "Goals and progress for a household")
+b14("Direct messages", "Between group members, with block and report")
+b14("Post and proposal photos", "One photo each")
+b14("Seed exchange", "Request, accept, hand over")
+b14("Seller qualification and location", "Administrator-checked mark and nearby search", ["Checked by hand by the administrator"])
+b14("Seller figures and commission", "Orders, revenue, top items, commission", ["Commission is recorded, not collected"])
+b14("Appointments", "Offer, book and cancel times")
+b14("Restricted species", "Administrator list blocks listings", ["Text match only"])
+b14("More plans", "Family, professional, community, enterprise", ["No billing for these; no app store billing"])
+b14("Notification categories", "Project, learning, order and appointment notices")
+b14("Operations screens", "System, AI tokens, subscriptions, adoption, announcements")
+b14("Analytics consent", "Adoption figures count only those who agreed")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

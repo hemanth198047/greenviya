@@ -1,3 +1,4 @@
+import { MessagesPage } from './pages/Social';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { api, refreshSession, setSignedOutHandler, signOut } from './api';
@@ -44,8 +45,8 @@ const SellingPage = lazy(() => market().then((m) => ({ default: m.SellingPage })
 const AdminPage = lazy(() => import('./pages/Admin').then((m) => ({ default: m.AdminPage })));
 
 // Menu entries an administrator can switch off. The server refuses their requests as well.
-const FEATURE: Record<string, string> = { '/community': 'community', '/market': 'market', '/projects': 'projects', '/organizations': 'organizations', '/places': 'places', '/biodiversity': 'biodiversity', '/companion': 'ai', '/identify': 'ai' };
-const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/explore', 'Explore'], ['/identify', 'Identify'], ['/grow', 'What to grow'], ['/companion', 'Companion'], ['/community', 'Community'], ['/projects', 'Projects'], ['/organizations', 'Organisations'], ['/market', 'Market'], ['/places', 'Places'], ['/biodiversity', 'Biodiversity'], ['/learn', 'Learn'], ['/impact', 'My Impact'], ['/journal', 'Journal'], ['/goals', 'Badges'], ['/help', 'Help'], ['/notifications', 'Alerts'], ['/settings', 'Settings']];
+const FEATURE: Record<string, string> = { '/community': 'community', '/messages': 'community', '/market': 'market', '/projects': 'projects', '/organizations': 'organizations', '/places': 'places', '/biodiversity': 'biodiversity', '/companion': 'ai', '/identify': 'ai' };
+const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/explore', 'Explore'], ['/identify', 'Identify'], ['/grow', 'What to grow'], ['/companion', 'Companion'], ['/community', 'Community'], ['/messages', 'Messages'], ['/projects', 'Projects'], ['/organizations', 'Organisations'], ['/market', 'Market'], ['/places', 'Places'], ['/biodiversity', 'Biodiversity'], ['/learn', 'Learn'], ['/impact', 'My Impact'], ['/journal', 'Journal'], ['/goals', 'Badges'], ['/help', 'Help'], ['/notifications', 'Alerts'], ['/settings', 'Settings']];
 
 export function App() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out'>('checking');
@@ -120,6 +121,7 @@ export function App() {
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/community" element={<AdultGate><CommunityPage /></AdultGate>} />
           <Route path="/community/:id" element={<AdultGate><GroupPage /></AdultGate>} />
+          <Route path="/messages" element={<AdultGate><MessagesPage /></AdultGate>} />
           <Route path="/places" element={<AdultGate><PlacesPage /></AdultGate>} />
           <Route path="/biodiversity" element={<AdultGate><ObservationsPage /></AdultGate>} />
           <Route path="/projects" element={<AdultGate><ProjectsPage /></AdultGate>} />

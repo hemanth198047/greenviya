@@ -48,6 +48,12 @@ public class OrderController {
     private final Safety safety;
     private final Audit audit;
 
+    @org.springframework.beans.factory.annotation.Value("${greenviya.market.commission-percent:0}")
+    private double commissionPercent;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.greenviya.notification.NotificationService notifications;
+
     public OrderController(JdbcClient db, Safety safety, Audit audit) {
         this.db = db;
         this.safety = safety;
@@ -142,6 +148,10 @@ public class OrderController {
         boolean seller = me.equals(o.ownerId()), buyer = me.equals(o.buyerId());
         if (!seller && !buyer) throw ApiException.notFound("Order");
         boolean open = "PLACED".equals(o.status()) || "ACCEPTED".equals(o.status());
+        UUID other = seller ? o.buyerId() : o.ownerId();
+        if (other != null) {
+            notifications.add(other, "ORDER", "Order updated", "Open Orders to see the change.", "order:" + id + ":" + in.action());
+        }
         switch (in.action()) {
             case "ACCEPT" -> {
                 if (!seller || !"PLACED".equals(o.status())) throw ApiException.forbidden();
@@ -150,7 +160,8 @@ public class OrderController {
             case "COMPLETE" -> {
                 if (!seller || !"ACCEPTED".equals(o.status())) throw ApiException.forbidden();
                 set(id, "status", "COMPLETED");
-                db.sql("update orders set completed_at = now() where id = ?").param(id).update();
+                db.sql("update orders set completed_at = now(), commission_minor = round(total_minor * ? / 100.0) where id = ?")
+                        .params(commissionPercent, id).update();
             }
             case "MARK_PAID" -> {
                 if (!seller || "CANCELLED".equals(o.status()) || !"UNPAID".equals(o.paymentStatus())) throw ApiException.forbidden();
