@@ -38,7 +38,7 @@ public class OrderController {
     record ReviewInput(@Min(1) @Max(5) int rating, @Size(max = 1000) String body) {}
     record Row(UUID id, UUID businessId, String businessName, boolean selling, String buyer, String status,
             String paymentStatus, long totalMinor, String fulfilment, String address, String phone,
-            LocalDate preferredDate, String note, OffsetDateTime createdAt, boolean reviewed) {}
+            LocalDate preferredDate, String note, OffsetDateTime createdAt, boolean reviewed, String currency) {}
     public record Item(String title, long unitPriceMinor, int quantity) {}
     public record Order(Row order, List<Item> items) {}
     private record Stocked(UUID businessId, String businessName, UUID ownerId, String kind, String title,
@@ -65,7 +65,7 @@ public class OrderController {
     List<Order> list(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue = "false") boolean selling) {
         return db.sql("select o.id, o.business_id, o.business_name, :selling as selling, u.display_name as buyer, "
                 + "o.status, o.payment_status, o.total_minor, o.fulfilment, o.address, o.phone, o.preferred_date, "
-                + "o.note, o.created_at, exists(select 1 from reviews r where r.order_id = o.id) as reviewed "
+                + "o.note, o.created_at, exists(select 1 from reviews r where r.order_id = o.id) as reviewed, o.currency "
                 + "from orders o left join users u on u.id = o.buyer_id left join businesses b on b.id = o.business_id "
                 + "where case when :selling then b.owner_id = :u else o.buyer_id = :u end "
                 + "order by o.created_at desc limit 100")

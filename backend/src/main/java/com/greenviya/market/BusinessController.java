@@ -25,10 +25,29 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/market")
 public class BusinessController {
     public record Business(UUID id, String kind, String name, String description, String locality, String contactPhone,
-            String status, String reviewNote, Double rating, int reviews) {}
+            String status, String reviewNote, Double rating, int reviews, String currency) {}
     public record Listing(UUID id, UUID businessId, String businessName, String locality, String kind, String title,
-            String description, long priceMinor, Integer stock, boolean active, Double rating) {}
+            String description, long priceMinor, Integer stock, boolean active, Double rating, String currency) {}
     public record Review(UUID id, String author, int rating, String body) {}
+    record Currency(@NotNull @Pattern(regexp = "INR|USD|EUR|GBP|AED|SGD|AUD|CAD|LKR|NPR|BDT") String currency) {}
+
+    /** Fixed once the business has listings or orders, so no price silently changes meaning. */
+    @PutMapping("/businesses/{id}/currency")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void currency(@AuthenticationPrincipal org.springframework.security.oauth2.jwt.Jwt jwt, @PathVariable UUID id,
+            @jakarta.validation.Valid @RequestBody Currency in) {
+        if (!db.sql("select exists(select 1 from businesses where id = ? and owner_id = ?)")
+                .params(id, com.greenviya.common.Current.id(jwt)).query(Boolean.class).single()) {
+            throw com.greenviya.common.ApiException.notFound("Business");
+        }
+        if (db.sql("update businesses set currency = ? where id = ? "
+                + "and not exists(select 1 from listings l where l.business_id = businesses.id) "
+                + "and not exists(select 1 from orders o where o.business_id = businesses.id)")
+                .params(in.currency(), id).update() == 0) {
+            throw com.greenviya.common.ApiException.bad("Choose the currency before adding listings or taking orders");
+        }
+    }
+
     record BusinessInput(@NotNull @Pattern(regexp = "NURSERY|SERVICE") String kind, @NotBlank @Size(max = 120) String name,
             @NotBlank @Size(max = 2000) String description, @Size(max = 120) String locality,
             @Size(max = 30) String contactPhone) {}
@@ -39,9 +58,9 @@ public class BusinessController {
     private static final String RATING = "(select avg(r.rating)::float8 from reviews r where r.business_id = b.id and not r.hidden)";
     private static final String BUSINESS = "select b.id, b.kind, b.name, b.description, b.locality, b.contact_phone, "
             + "b.status, b.review_note, " + RATING + " as rating, "
-            + "(select count(*) from reviews r where r.business_id = b.id and not r.hidden) as reviews from businesses b";
+            + "(select count(*) from reviews r where r.business_id = b.id and not r.hidden) as reviews, b.currency from businesses b";
     private static final String LISTING = "select l.id, l.business_id, b.name as business_name, b.locality, l.kind, "
-            + "l.title, l.description, l.price_minor, l.stock, l.active, " + RATING + " as rating "
+            + "l.title, l.description, l.price_minor, l.stock, l.active, " + RATING + " as rating, b.currency "
             + "from listings l join businesses b on b.id = l.business_id";
 
     private final JdbcClient db;
@@ -73,7 +92,7 @@ public class BusinessController {
                 .params(id, Current.id(jwt)).query(Business.class).optional()
                 .orElseThrow(() -> ApiException.notFound("Business"));
         return owns(Current.id(jwt), id) ? b : new Business(b.id(), b.kind(), b.name(), b.description(), b.locality(),
-                b.contactPhone(), b.status(), null, b.rating(), b.reviews());
+                b.contactPhone(), b.status(), null, b.rating(), b.reviews(), b.currency());
     }
 
     @GetMapping("/businesses/{id}/reviews")

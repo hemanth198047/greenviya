@@ -41,13 +41,14 @@ public class PaymentController {
         if (!provider.configured()) {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Online payment is not configured. Pay the seller directly.");
         }
-        record Payable(long totalMinor, String status, String paymentStatus, String businessName) {}
-        Payable o = db.sql("select total_minor, status, payment_status, business_name from orders "
+        record Payable(long totalMinor, String status, String paymentStatus, String businessName, String currency) {}
+        Payable o = db.sql("select total_minor, status, payment_status, business_name, currency from orders "
                 + "where id = ? and buyer_id = ? for update").params(id, Current.id(jwt)).query(Payable.class).optional()
                 .orElseThrow(() -> ApiException.notFound("Order"));
         if (!"ACCEPTED".equals(o.status()) || !"UNPAID".equals(o.paymentStatus())) {
             throw ApiException.bad("This order is not awaiting payment");
         }
+        if (!"INR".equals(o.currency())) throw ApiException.bad("Online payment is for rupee orders only. Pay the seller directly.");
         var existing = db.sql("select url from payments where order_id = ? and status = 'CREATED' "
                 + "order by created_at desc limit 1").param(id).query(String.class).optional();
         if (existing.isPresent()) return Map.of("url", existing.get());

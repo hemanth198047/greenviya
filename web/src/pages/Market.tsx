@@ -8,9 +8,9 @@ import { DeliveryFee, Fulfilment, SalesSummary } from './Trade';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 import { t } from '../i18n';
 
-interface Business { id: string; kind: 'NURSERY' | 'SERVICE'; name: string; description: string; locality: string | null; contactPhone: string | null; status: string; reviewNote: string | null; rating: number | null; reviews: number }
-interface Listing { id: string; businessId: string; businessName: string; locality: string | null; kind: string; title: string; description: string; priceMinor: number; stock: number | null; active: boolean; rating: number | null }
-interface Order { order: { id: string; businessName: string; selling: boolean; buyer: string | null; status: string; paymentStatus: string; totalMinor: number; fulfilment: string; address: string | null; phone: string | null; preferredDate: string | null; note: string | null; createdAt: string; reviewed: boolean }; items: { title: string; unitPriceMinor: number; quantity: number }[] }
+interface Business { currency?: string; id: string; kind: 'NURSERY' | 'SERVICE'; name: string; description: string; locality: string | null; contactPhone: string | null; status: string; reviewNote: string | null; rating: number | null; reviews: number }
+interface Listing { id: string; businessId: string; businessName: string; locality: string | null; kind: string; title: string; description: string; priceMinor: number; currency: string; stock: number | null; active: boolean; rating: number | null }
+interface Order { order: { id: string; businessName: string; selling: boolean; buyer: string | null; status: string; paymentStatus: string; totalMinor: number; currency: string; fulfilment: string; address: string | null; phone: string | null; preferredDate: string | null; note: string | null; createdAt: string; reviewed: boolean }; items: { title: string; unitPriceMinor: number; quantity: number }[] }
 const KINDS = ['PLANT', 'SEED', 'SOIL', 'POT', 'TOOL', 'OTHER', 'SERVICE'];
 
 export async function report(targetType: string, targetId: string) {
@@ -49,12 +49,12 @@ function ListingCard({ l, orderable }: { l: Listing; orderable: boolean }) {
       <h3>{l.title}</h3>
       <small>{label(l.kind)} · <Link to={`/market/${l.businessId}`}>{l.businessName}</Link>{l.locality ? ` · ${l.locality}` : ''}{l.rating ? ` · ★ ${l.rating.toFixed(1)}` : ''}</small>
       <p>{l.description}</p>
-      <p><strong>{inr(l.priceMinor)}</strong>{l.stock != null && <span className="muted"> · {l.stock ? `${l.stock} in stock` : 'out of stock'}</span>}</p>
+      <p><strong>{inr(l.priceMinor, l.currency)}</strong>{l.stock != null && <span className="muted"> · {l.stock ? `${l.stock} in stock` : 'out of stock'}</span>}</p>
       <div className="actions">
         {orderable && l.stock !== 0 && <button aria-expanded={open} onClick={() => setOpen(!open)}>{l.kind === 'SERVICE' ? 'Book' : 'Order'}</button>}
         <button className="link" onClick={() => report('LISTING', l.id)}>{t('Report')}</button>
       </div>
-      {orderable && l.kind !== 'SERVICE' && l.stock !== 0 && <button className="ghost" onClick={() => { addToCart({ listingId: l.id, businessId: l.businessId, businessName: l.businessName, title: l.title, priceMinor: l.priceMinor, quantity: 1 }); setAdded(true); }}>{added ? 'In basket ✓' : 'Add to basket'}</button>}
+      {orderable && l.kind !== 'SERVICE' && l.stock !== 0 && <button className="ghost" onClick={() => { addToCart({ currency: l.currency, listingId: l.id, businessId: l.businessId, businessName: l.businessName, title: l.title, priceMinor: l.priceMinor, quantity: 1 }); setAdded(true); }}>{added ? 'In basket ✓' : 'Add to basket'}</button>}
       {open && <OrderForm listing={l} />}
     </article>
   );
@@ -121,9 +121,9 @@ function OrderCard({ o, payments, reload }: { o: Order; payments: boolean; reloa
   const pay = () => api<{ url: string }>(`/market/orders/${r.id}/payment-link`, 'POST').then((x) => location.assign(x.url)).catch((e: Error) => alert(e.message));
   return (
     <article className="card">
-      <h3>{r.selling ? r.buyer ?? 'Former member' : r.businessName} · {inr(r.totalMinor)}</h3>
+      <h3>{r.selling ? r.buyer ?? 'Former member' : r.businessName} · {inr(r.totalMinor, r.currency)}</h3>
       <small>{date(r.createdAt)} · {label(r.status)}{' '}{t('· payment:')}{' '}{label(r.paymentStatus)}</small>
-      <ul>{o.items.map((i, n) => <li key={n}>{i.quantity} × {i.title}{' '}{t('at')}{' '}{inr(i.unitPriceMinor)}</li>)}</ul>
+      <ul>{o.items.map((i, n) => <li key={n}>{i.quantity} × {i.title}{' '}{t('at')}{' '}{inr(i.unitPriceMinor, r.currency)}</li>)}</ul>
       <p>{label(r.fulfilment)}{r.preferredDate ? ` on ${date(r.preferredDate)}` : ''}{r.address ? ` · ${r.address}` : ''}{r.phone ? ` · ${r.phone}` : ''}</p>
       {r.note && <p>{t('Note:')}{' '}{r.note}</p>}
       <Fulfilment orderId={r.id} selling={r.selling} status={r.status} fulfilment={r.fulfilment} />
@@ -131,7 +131,7 @@ function OrderCard({ o, payments, reload }: { o: Order; payments: boolean; reloa
         {r.selling && r.status === 'PLACED' && <button onClick={() => act('ACCEPT')}>{t('Accept')}</button>}
         {r.selling && r.status === 'ACCEPTED' && <button onClick={() => act('COMPLETE')}>{t('Mark completed')}</button>}
         {r.selling && r.status !== 'CANCELLED' && r.paymentStatus === 'UNPAID' && <button className="ghost" onClick={() => { if (confirm('Record that you received the money directly?')) act('MARK_PAID'); }}>{t('Payment received')}</button>}
-        {!r.selling && r.status === 'ACCEPTED' && r.paymentStatus === 'UNPAID' && (payments ? <button onClick={pay}>{t('Pay online')}</button> : <span className="muted">{t('Pay the seller directly.')}</span>)}
+        {!r.selling && r.status === 'ACCEPTED' && r.paymentStatus === 'UNPAID' && (payments && r.currency === 'INR' ? <button onClick={pay}>{t('Pay online')}</button> : <span className="muted">{t('Pay the seller directly.')}</span>)}
         {open && (r.selling || (r.status === 'PLACED' && r.paymentStatus === 'UNPAID')) && <button className="link" onClick={() => { if (confirm('Cancel this order?')) act('CANCEL'); }}>{t('Cancel')}</button>}
       </div>
       {!r.selling && r.status === 'COMPLETED' && !r.reviewed && <Form submit="Post review" onSubmit={async (v) => { await api(`/market/orders/${r.id}/review`, 'POST', { rating: Number(v.rating), body: text(v.body) }); reload(); }}>
@@ -171,7 +171,7 @@ function ListingForm({ business, listing, onSaved }: { business: Business; listi
       <div className="grid2">
         <Field label={t('Title')}><input name="title" required maxLength={120} defaultValue={listing?.title} /></Field>
         {!service && <Field label={t('Type')}><select name="kind" defaultValue={listing?.kind}><Options values={KINDS.filter((k) => k !== 'SERVICE')} /></select></Field>}
-        <Field label={t('Price (₹)')}><input name="price" type="number" min={1} step="0.01" required defaultValue={listing ? listing.priceMinor / 100 : undefined} /></Field>
+        <Field label={`${t('Price')} (${listing?.currency ?? business.currency})`}><input name="price" type="number" min={1} step="0.01" required defaultValue={listing ? listing.priceMinor / 100 : undefined} /></Field>
         {!service && <Field label={t('Stock')}><input name="stock" type="number" min={0} required defaultValue={listing?.stock ?? undefined} /></Field>}
       </div>
       <Field label={t('Description')}><textarea name="description" required maxLength={2000} defaultValue={listing?.description} /></Field>
@@ -185,7 +185,7 @@ function Inventory({ business }: { business: Business }) {
   return (
     <>
       <State data={list.data} error={list.error}>{() => <>{list.data!.map((l) => (
-        <details key={l.id}><summary>{l.title} · {inr(l.priceMinor)}{l.stock != null ? ` · ${l.stock} in stock` : ''}{l.active ? '' : ' · hidden by you'}</summary>
+        <details key={l.id}><summary>{l.title} · {inr(l.priceMinor, l.currency)}{l.stock != null ? ` · ${l.stock} in stock` : ''}{l.active ? '' : ' · hidden by you'}</summary>
           <ListingForm business={business} listing={l} onSaved={list.reload} />
         </details>
       ))}</>}</State>
@@ -206,7 +206,9 @@ export function SellingPage() {
           <h3><Link to={`/market/${b.id}`}>{b.name}</Link></h3>
           <small>{label(b.status)}{b.reviewNote ? ` · ${b.reviewNote}` : ''}</small>
           {b.status === 'PENDING' && <p className="muted">{t('Listings become public once an administrator approves this business.')}</p>}
-          {b.kind === 'NURSERY' && <DeliveryFee businessId={b.id} />}
+          {b.kind === 'NURSERY' && <DeliveryFee businessId={b.id} currency={b.currency} />}
+          <Field label={t('Currency (fixed after the first listing)')}><select value={b.currency} onChange={(e) => api(`/market/businesses/${b.id}/currency`, 'PUT', { currency: e.target.value }).then(list.reload).catch((x: Error) => alert(x.message))}>
+            {['INR', 'USD', 'EUR', 'GBP', 'AED', 'SGD', 'AUD', 'CAD', 'LKR', 'NPR', 'BDT'].map((c) => <option key={c}>{c}</option>)}</select></Field>
           <Inventory business={b} />
           <SellerTools businessId={b.id} />
         </article>

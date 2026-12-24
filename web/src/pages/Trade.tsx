@@ -16,13 +16,13 @@ function SellerBasket({ lines, onChange }: { lines: CartLine[]; onChange: () => 
     <article className="card">
       <h3>{lines[0].businessName}</h3>
       <ul className="list">{lines.map((l) => (
-        <li key={l.listingId}><div><strong>{l.title}</strong><small>{inr(l.priceMinor)}{' '}{tr('each')}</small></div>
+        <li key={l.listingId}><div><strong>{l.title}</strong><small>{inr(l.priceMinor, l.currency)}{' '}{tr('each')}</small></div>
           <div className="actions">
             <input aria-label={`Quantity of ${l.title}`} type="number" min={1} max={1000} value={l.quantity} onChange={(e) => { setQuantity(l.listingId, Math.max(1, Number(e.target.value) || 1)); onChange(); }} />
             <button className="link" onClick={() => { removeFromCart([l.listingId]); onChange(); }}>{tr('Remove')}</button>
           </div></li>
       ))}</ul>
-      <p>{tr('Total:')}{' '}<strong>{inr(goods + extra)}</strong>{extra > 0 && ` including ${inr(extra)} delivery`}</p>
+      <p>{tr('Total:')}{' '}<strong>{inr(goods + extra, lines[0].currency)}</strong>{extra > 0 && ` including ${inr(extra, lines[0].currency)} delivery`}</p>
       <Form submit="Place order" onSubmit={async (v) => {
         await api('/market/orders', 'POST', { items: lines.map((l) => ({ listingId: l.listingId, quantity: l.quantity })), fulfilment, address: text(v.address), phone: text(v.phone), preferredDate: null, note: text(v.note) });
         removeFromCart(lines.map((l) => l.listingId));
@@ -80,7 +80,7 @@ export function Fulfilment({ orderId, selling, status, fulfilment }: { orderId: 
   );
 }
 
-interface Quote { id: string; businessName: string; buyer: string; details: string; status: string; priceMinor: number | null; quoteNote: string | null; validUntil: string | null }
+interface Quote { id: string; businessName: string; buyer: string; details: string; status: string; priceMinor: number | null; quoteNote: string | null; validUntil: string | null; currency: string }
 
 export function QuotesPage() {
   const [selling, setSelling] = useState(false);
@@ -96,7 +96,7 @@ export function QuotesPage() {
       <State data={list.data} error={list.error}>{() => list.data!.length ? <>{list.data!.map((q) => (
         <article key={q.id} className="card">
           <h3>{selling ? q.buyer : q.businessName}</h3><small>{label(q.status)}</small><p className="pre">{q.details}</p>
-          {q.priceMinor && <p><strong>{inr(q.priceMinor)}</strong>{' '}{tr('valid until')}{' '}{date(q.validUntil!)}{q.quoteNote && ` · ${q.quoteNote}`}</p>}
+          {q.priceMinor && <p><strong>{inr(q.priceMinor, q.currency)}</strong>{' '}{tr('valid until')}{' '}{date(q.validUntil!)}{q.quoteNote && ` · ${q.quoteNote}`}</p>}
           {!selling && q.status === 'QUOTED' && <button onClick={async () => { if (confirm('Accept this price and create a booking?')) { await api(`/market/quotes/${q.id}/accept`, 'POST'); nav('/orders'); } }}>{tr('Accept')}</button>}
           {(q.status === 'REQUESTED' || q.status === 'QUOTED') && <button className="link" onClick={async () => { await api(`/market/quotes/${q.id}/decline`, 'POST'); list.reload(); }}>{tr('Decline')}</button>}
           {selling && (q.status === 'REQUESTED' || q.status === 'QUOTED') && (
@@ -113,22 +113,22 @@ export function QuotesPage() {
 }
 
 export function SalesSummary() {
-  const s = useLoad(() => api<{ totals: { orders: number; completed: number; paid_minor: number }; top: { title: string; quantity: number }[] }>('/market/sales'));
+  const s = useLoad(() => api<{ totals: { orders: number; completed: number; paid_minor: number }; top: { title: string; quantity: number }[]; otherCurrencies: { currency: string; paid_minor: number }[] }>('/market/sales'));
   if (!s.data?.totals.orders) return null;
   return (
     <section><h2>{tr('Last 90 days')}</h2>
-      <p>{s.data.totals.orders}{' '}{tr('orders ·')}{' '}{s.data.totals.completed}{' '}{tr('completed ·')}{' '}{inr(s.data.totals.paid_minor)}{' '}{tr('paid')}</p>
+      <p>{s.data.totals.orders}{' '}{tr('orders ·')}{' '}{s.data.totals.completed}{' '}{tr('completed ·')}{' '}{inr(s.data.totals.paid_minor)}{s.data.otherCurrencies.map((c) => ` + ${inr(c.paid_minor, c.currency)}`).join('')}{' '}{tr('paid')}</p>
       <ul className="list">{s.data.top.map((t) => <li key={t.title}><strong>{t.title}</strong><small>{t.quantity}{' '}{tr('ordered')}</small></li>)}</ul>
     </section>
   );
 }
 
-export function DeliveryFee({ businessId }: { businessId: string }) {
+export function DeliveryFee({ businessId, currency = 'INR' }: { businessId: string; currency?: string }) {
   const fee = useLoad(() => api<{ deliveryFeeMinor: number }>(`/market/businesses/${businessId}/delivery-fee`), [businessId]);
   if (!fee.data) return null;
   return (
     <Form submit="Save delivery charge" reset={false} onSubmit={(v) => api(`/market/businesses/${businessId}/delivery-fee`, 'PUT', { deliveryFeeMinor: toMinor(v.fee) })}>
-      <Field label={tr('Delivery charge per order (₹)')}><input name="fee" type="number" min={0} step="0.01" defaultValue={fee.data.deliveryFeeMinor / 100} required /></Field>
+      <Field label={`${tr('Delivery charge per order')} (${currency})`}><input name="fee" type="number" min={0} step="0.01" defaultValue={fee.data.deliveryFeeMinor / 100} required /></Field>
     </Form>
   );
 }

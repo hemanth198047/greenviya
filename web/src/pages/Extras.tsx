@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
@@ -53,9 +54,11 @@ export function HomeExtras() {
     <>
       {FOR_YOU.filter(([test]) => test.test(personas)).map(([, title, links]) => <section key={title}><h2>{t(title)}</h2>
         <div className="actions">{links.map(([to, name]) => <Link key={to} className="button" to={to}>{t(name)}</Link>)}</div></section>)}
-      {block(t('From your groups'), '/community', feed.data?.community)}
-      {block(t('Projects to join'), '/projects', feed.data?.projects)}
-      {block(t('Carry on learning'), '/learn', feed.data?.learning)}
+      {[
+        { key: 'community', weight: 2, node: block(t('From your groups'), '/community', feed.data?.community) },
+        { key: 'projects', weight: /organi|company|csr|school|society|apartment/i.test(personas) ? 0 : 3, node: block(t('Projects to join'), '/projects', feed.data?.projects) },
+        { key: 'learning', weight: /child|kid|parent|teacher/i.test(personas) ? 0 : 4, node: block(t('Carry on learning'), '/learn', feed.data?.learning) },
+      ].sort((a, b) => a.weight - b.weight).map((x) => <Fragment key={x.key}>{x.node}</Fragment>)}
     </>
   );
 }

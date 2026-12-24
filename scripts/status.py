@@ -313,6 +313,16 @@ f("mobile", 'Mobile: garden goals', "Screen in the Expo app; typechecked, not ru
 f("mobile", 'Mobile: sensor readings', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
 f("mobile", 'Mobile: two-step sign-in settings', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
 f("mobile", 'Mobile: add proposed tasks and see plan', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'PostGIS when available', 'Spatial index for nearby sellers; plain SQL otherwise', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'pgvector search by meaning', 'Library search by embeddings when configured', status='Requires external configuration', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Library indexing', 'Administrators rebuild the meaning index', status='Requires external configuration', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Seller currencies', 'A business lists in one of 11 currencies, fixed after first listing', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Currency-safe totals', 'Orders, quotes, commission and sales keep currencies apart; online payment INR only', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Google Play purchase check', 'Server verifies subscriptions before applying a plan', status='Requires external configuration', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'App Store purchase check', 'Server verifies transactions before applying a plan', status='Requires external configuration', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Store purchase reuse protection', 'A purchase applies to one account', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Home layout by persona', 'Families, organisations and professionals see their sections first', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Search index screen', 'Administrator control for the meaning index', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

@@ -1,4 +1,4 @@
-import { CommissionStatements, Retention } from './Security';
+import { CommissionStatements, Retention, SearchIndex } from './Security';
 import { useState } from 'react';
 import { api } from '../api';
 import { prepareImage } from '../image';
@@ -166,6 +166,7 @@ export function Operations() {
         </Form></details>
       <CommissionStatements path="/admin/commission" admin />
       <Retention />
+      <SearchIndex />
       <details><summary>{t('Send an announcement')}</summary>
         <Form submit={t('Send to everyone')} onSubmit={async (v) => { if (confirm(t('Send this to every account?'))) await api('/admin/announcements', 'POST', v); }}>
           <Field label={t('Title')}><input name="title" required maxLength={100} /></Field>

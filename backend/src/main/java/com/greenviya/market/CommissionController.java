@@ -20,14 +20,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1")
 public class CommissionController {
     public record Statement(UUID businessId, String business, LocalDate month, int orders, long salesMinor,
-            long commissionMinor, long settledMinor) {}
+            long commissionMinor, long settledMinor, String currency) {}
     record Settle(@Size(max = 200) String reference) {}
 
     private static final String STATEMENTS = """
             select b.id as business_id, b.name as business, date_trunc('month', o.completed_at)::date as month,
               count(*)::int as orders, sum(o.total_minor)::bigint as sales_minor,
               coalesce(sum(o.commission_minor), 0)::bigint as commission_minor,
-              coalesce(max(s.amount_minor), 0)::bigint as settled_minor
+              coalesce(max(s.amount_minor), 0)::bigint as settled_minor, max(o.currency) as currency
             from orders o join businesses b on b.id = o.business_id
             left join commission_settlements s on s.business_id = b.id and s.month = date_trunc('month', o.completed_at)::date
             where o.status = 'COMPLETED' and o.completed_at is not null

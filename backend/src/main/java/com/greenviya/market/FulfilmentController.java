@@ -34,7 +34,7 @@ public class FulfilmentController {
     public record Return(String status, String reason, String sellerNote) {}
     public record Tracking(String deliveryStatus, String tracking, long deliveryFeeMinor, Return returnRequest) {}
     public record Quote(UUID id, UUID businessId, String businessName, String buyer, String details, String status,
-            Long priceMinor, String quoteNote, LocalDate validUntil, OffsetDateTime createdAt) {}
+            Long priceMinor, String quoteNote, LocalDate validUntil, OffsetDateTime createdAt, String currency) {}
     record Delivery(@NotNull @Pattern(regexp = "PREPARING|DISPATCHED|DELIVERED") String status, @Size(max = 200) String tracking) {}
     record ReturnInput(@NotBlank @Size(max = 500) String reason) {}
     record ReturnDecision(@NotNull @Pattern(regexp = "APPROVED|REJECTED|RECEIVED") String status, @Size(max = 500) String note) {}
@@ -152,7 +152,7 @@ public class FulfilmentController {
     @GetMapping("/quotes")
     List<Quote> quotes(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue = "false") boolean selling) {
         return db.sql("select q.id, q.business_id, b.name as business_name, u.display_name as buyer, q.details, q.status, "
-                + "q.price_minor, q.quote_note, q.valid_until, q.created_at from quote_requests q "
+                + "q.price_minor, q.quote_note, q.valid_until, q.created_at, b.currency from quote_requests q "
                 + "join businesses b on b.id = q.business_id join users u on u.id = q.buyer_id "
                 + "where case when :selling then b.owner_id = :u else q.buyer_id = :u end order by q.created_at desc limit 100")
                 .param("selling", selling).param("u", Current.id(jwt)).query(Quote.class).list();
@@ -204,13 +204,17 @@ public class FulfilmentController {
     Map<String, Object> sales(@AuthenticationPrincipal Jwt jwt) {
         UUID me = Current.id(jwt);
         var totals = db.sql("select count(*) as orders, count(*) filter (where o.status = 'COMPLETED') as completed, "
-                + "coalesce(sum(o.total_minor) filter (where o.status = 'COMPLETED' and o.payment_status like 'PAID%'), 0) as paid_minor "
+                + "coalesce(sum(o.total_minor) filter (where o.status = 'COMPLETED' and o.payment_status like 'PAID%' and o.currency = 'INR'), 0) as paid_minor "
                 + "from orders o join businesses b on b.id = o.business_id where b.owner_id = ? "
                 + "and o.created_at > now() - interval '90 days'").param(me).query().singleRow();
         var top = db.sql("select i.title, sum(i.quantity) as quantity from order_items i join orders o on o.id = i.order_id "
                 + "join businesses b on b.id = o.business_id where b.owner_id = ? and o.status <> 'CANCELLED' "
                 + "and o.created_at > now() - interval '90 days' group by i.title order by 2 desc limit 5")
                 .param(me).query().listOfRows();
-        return Map.of("totals", totals, "top", top);
+        // Amounts in different currencies are never added together.
+        var other = db.sql("select o.currency, sum(o.total_minor) as paid_minor from orders o join businesses b on b.id = o.business_id "
+                + "where b.owner_id = ? and o.currency <> 'INR' and o.status = 'COMPLETED' and o.payment_status like 'PAID%' "
+                + "and o.created_at > now() - interval '90 days' group by o.currency").param(me).query().listOfRows();
+        return Map.of("totals", totals, "top", top, "otherCurrencies", other);
     }
 }

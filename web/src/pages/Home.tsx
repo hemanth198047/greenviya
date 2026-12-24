@@ -24,6 +24,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
 export function HomePage() {
   const { data, error, reload } = useLoad(() => api<Dashboard>('/dashboard'));
   const plan = useLoad(() => api<{ steps: string[] }>('/me/starting-plan'));
+  // Families, organisations and professionals see their own things before the daily care list.
+  const me = useLoad(() => api<{ personas: string }>('/me'), []);
+  const leads = /child|kid|parent|teacher|organi|company|csr|school|society|apartment|nursery|landscap|professional|consult|farmer/i.test(me.data?.personas ?? '');
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   return (
@@ -40,9 +43,9 @@ export function HomePage() {
             <div><b>{d.stats.careLast30Days}</b><span>{t('Care actions, 30 days')}</span></div>
             <div><b>{d.due.length}</b><span>{t('Due today')}</span></div>
           </div>
-          <WeeklyBriefing />
-          <HomeExtras />
+          {leads && <HomeExtras />}
           <section><h2>{t('Today')}</h2><DueList items={d.due} onChange={reload} /></section>
+          <WeeklyBriefing />
           <section>
             <h2>{t('Weather')}</h2>
             {w.alerts.map((a) => <p key={a.type + a.date} className="banner warn">{date(a.date)}: {a.message}</p>)}
@@ -57,6 +60,7 @@ export function HomePage() {
             )}
             {w.attribution && <small className="muted">{w.attribution}{w.status === 'STALE' && ' · showing an older forecast'}</small>}
           </section>
+          {!leads && <HomeExtras />}
           {plan.data && d.stats.plants === 0 && (
             <section><h2>{t('Your starting plan')}</h2><ol>{plan.data.steps.map((s) => <li key={s}>{s}</li>)}</ol><Link className="button" to="/gardens">{t('Create a garden')}</Link></section>
           )}

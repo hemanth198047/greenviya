@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0 (24 Dec 2026)
+- PostGIS and pgvector used when the database allows; search by meaning with a configured embeddings service.
+- Seller currencies; online payment stays rupee-only.
+- Server-side Google Play and App Store purchase checks. The mobile app has no purchase button yet.
+- Home page order follows the person's role.
+Not formally tested. Store checks have never been run against Apple or Google.
+
 ## 0.18.0 (24 Dec 2026)
 - Mobile app: around you, plant suggestions, specialist assistants, messages, courses, volunteering record, garden goals, sensors, two-step sign-in.
 Typechecked only; not run on a device.

@@ -1,5 +1,5 @@
 // The basket lives in this browser until an order is placed. Prices and stock are checked by the server then.
-export interface CartLine { listingId: string; businessId: string; businessName: string; title: string; priceMinor: number; quantity: number }
+export interface CartLine { listingId: string; businessId: string; businessName: string; title: string; priceMinor: number; quantity: number; currency?: string }
 const KEY = 'gv-cart';
 
 export function cart(): CartLine[] {

@@ -55,14 +55,14 @@ export function Specialists() {
   );
 }
 
-interface Statement { businessId: string; business: string; month: string; orders: number; salesMinor: number; commissionMinor: number; settledMinor: number }
+interface Statement { businessId: string; business: string; month: string; orders: number; salesMinor: number; commissionMinor: number; settledMinor: number; currency: string }
 
 export function CommissionStatements({ path, admin }: { path: string; admin?: boolean }) {
   const list = useLoad(() => api<Statement[]>(path), [path]);
   return (
     <details><summary>{t('Commission statements')}</summary>
       <ul className="list">{list.data?.map((s) => { const due = s.commissionMinor - s.settledMinor; return <li key={s.businessId + s.month}>
-        <div><strong>{s.month.slice(0, 7)}{admin ? ` · ${s.business}` : ''}</strong><small>{t('Orders')}: {s.orders} · {inr(s.salesMinor)} · {t('Commission')}: {inr(s.commissionMinor)} · {t('Due')}: {inr(due)}</small></div>
+        <div><strong>{s.month.slice(0, 7)}{admin ? ` · ${s.business}` : ''}</strong><small>{t('Orders')}: {s.orders} · {inr(s.salesMinor, s.currency)} · {t('Commission')}: {inr(s.commissionMinor, s.currency)} · {t('Due')}: {inr(due, s.currency)}</small></div>
         {admin && due > 0 && <button className="ghost" onClick={() => { const reference = prompt(t('Payment reference')); if (reference !== null) api(`/admin/commission/${s.businessId}/${s.month}`, 'POST', { reference }).then(list.reload).catch(fail); }}>{t('Mark received')}</button>}
       </li>; })}</ul>
     </details>
@@ -75,6 +75,18 @@ export function Retention() {
     <details><summary>{t('Retention')}</summary>
       <table><thead><tr><th>{t('Week joined')}</th><th>{t('Joined')}</th><th>{t('Active in week 2')}</th><th>{t('Active in week 5')}</th></tr></thead>
         <tbody>{list.data?.map((r) => <tr key={r.week}><td>{r.week}</td><td>{r.joined}</td><td>{r.week1}</td><td>{r.week4}</td></tr>)}</tbody></table>
+    </details>
+  );
+}
+
+export function SearchIndex() {
+  const s = useLoad(() => api<{ semantic: boolean }>('/admin/library'), []);
+  const [done, setDone] = useState<number>();
+  if (!s.data) return null;
+  return (
+    <details><summary>{t('Search by meaning')}</summary>
+      {s.data.semantic ? <><button onClick={() => api<{ entries: number }>('/admin/library/index', 'POST').then((r) => setDone(r.entries)).catch(fail)}>{t('Rebuild the index')}</button>{done !== undefined && <p role="status">{t('Entries indexed')}: {done}</p>}</>
+        : <p className="muted">{t('Not configured on this server.')}</p>}
     </details>
   );
 }

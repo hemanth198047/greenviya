@@ -179,6 +179,20 @@ class ApiIT {
     }
 
     @Test
+    void currenciesAndStorePurchasesAreGuarded() throws Exception {
+        String seller = register();
+        var made = call(seller, "POST", "/market/businesses", "{\"kind\":\"NURSERY\",\"name\":\"Currency nursery\",\"description\":\"d\"}");
+        String id = made.body().get("id").asString();
+        assertEquals(204, call(seller, "PUT", "/market/businesses/" + id + "/currency", "{\"currency\":\"USD\"}").status());
+        assertEquals(404, call(register(), "PUT", "/market/businesses/" + id + "/currency", "{\"currency\":\"EUR\"}").status());
+        assertEquals(400, call(seller, "PUT", "/market/businesses/" + id + "/currency", "{\"currency\":\"JPY\"}").status());
+        assertEquals("USD", call(seller, "GET", "/market/businesses/mine", null).body().get(0).get("currency").asString());
+        assertEquals(200, call(seller, "GET", "/market/sales", null).status());
+        assertEquals(200, call(seller, "GET", "/market/nearby?lat=12.9&lon=77.6", null).status());
+        assertEquals(503, call(seller, "POST", "/me/billing/store", "{\"store\":\"APPLE\",\"token\":\"1\"}").status());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

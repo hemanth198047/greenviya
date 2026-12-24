@@ -57,7 +57,10 @@ public class SellerController {
     private final Audit audit;
     private final NotificationService notifications;
 
-    public SellerController(JdbcClient db, Audit audit, NotificationService notifications) {
+    private final com.greenviya.common.Extensions extensions;
+
+    public SellerController(JdbcClient db, Audit audit, NotificationService notifications, com.greenviya.common.Extensions extensions) {
+        this.extensions = extensions;
         this.db = db;
         this.audit = audit;
         this.notifications = notifications;
@@ -105,6 +108,17 @@ public class SellerController {
     @GetMapping("/market/nearby")
     List<Nearby> nearby(@RequestParam double lat, @RequestParam double lon,
             @RequestParam(defaultValue = "25") double radiusKm) {
+        if (extensions.postgis()) {
+            // Same answer as below, using the spatial index.
+            return db.sql("""
+                    with here as (select st_setsrid(st_makepoint(:lon, :lat), 4326)::geography as g)
+                    select id, name, kind, locality,
+                      st_distance(st_setsrid(st_makepoint(longitude, latitude), 4326)::geography, here.g) / 1000 as distance_km
+                    from businesses, here where status = 'APPROVED' and latitude is not null and longitude is not null
+                      and st_dwithin(st_setsrid(st_makepoint(longitude, latitude), 4326)::geography, here.g, :r * 1000)
+                    order by distance_km limit 50""")
+                    .param("lat", lat).param("lon", lon).param("r", radiusKm).query(Nearby.class).list();
+        }
         return db.sql("""
                 select * from (select id, name, kind, locality, 12742 * asin(least(1, sqrt(
                     power(sin(radians(latitude - :lat) / 2), 2) + cos(radians(:lat)) * cos(radians(latitude))
