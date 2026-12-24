@@ -1,6 +1,6 @@
 {
   "product": "Greenviya",
-  "lastUpdated": "2026-12-24T16:48:30+00:00",
+  "lastUpdated": "2026-12-24T16:50:21+00:00",
   "features": [
     {
       "module": "auth",
@@ -17,12 +17,11 @@
       "securityReviewStatus": "Not started",
       "dependencies": [],
       "knownIssues": [
-        "No email verification or password reset (needs an email provider)",
-        "No OAuth sign-in"
+        "Password reset, email verification and Google sign-in need provider setup"
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "onboarding",
@@ -38,12 +37,10 @@
       "testStatus": "Not started",
       "securityReviewStatus": "Not started",
       "dependencies": [],
-      "knownIssues": [
-        "No space photo upload in onboarding"
-      ],
+      "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "profile",
@@ -62,7 +59,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "gardens",
@@ -78,12 +75,10 @@
       "testStatus": "Not started",
       "securityReviewStatus": "Not started",
       "dependencies": [],
-      "knownIssues": [
-        "Editing a garden is available in the API only"
-      ],
+      "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "gardens",
@@ -99,12 +94,10 @@
       "testStatus": "Not started",
       "securityReviewStatus": "Not started",
       "dependencies": [],
-      "knownIssues": [
-        "Removing a member is available in the API only"
-      ],
+      "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "species",
@@ -125,7 +118,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "plants",
@@ -141,12 +134,10 @@
       "testStatus": "Not started",
       "securityReviewStatus": "Not started",
       "dependencies": [],
-      "knownIssues": [
-        "Editing a plant is available in the API only"
-      ],
+      "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "plants",
@@ -165,7 +156,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "care",
@@ -184,7 +175,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "care",
@@ -203,7 +194,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "weather",
@@ -224,7 +215,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "journal",
@@ -243,7 +234,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "notifications",
@@ -260,11 +251,11 @@
       "securityReviewStatus": "Not started",
       "dependencies": [],
       "knownIssues": [
-        "No email"
+        "Email needs a provider"
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "dashboard",
@@ -283,7 +274,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "web",
@@ -302,7 +293,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "photos",
@@ -325,7 +316,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "ai",
@@ -348,7 +339,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "ai",
@@ -371,7 +362,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "ai",
@@ -395,7 +386,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "health",
@@ -417,7 +408,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "recommend",
@@ -438,7 +429,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "growing",
@@ -459,7 +450,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "growing",
@@ -480,7 +471,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "impact",
@@ -501,7 +492,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "account",
@@ -523,7 +514,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "plants",
@@ -542,7 +533,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -563,7 +554,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -584,7 +575,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -605,7 +596,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -626,7 +617,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -647,7 +638,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -668,7 +659,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -689,7 +680,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -710,7 +701,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "community",
@@ -729,7 +720,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "explore",
@@ -751,7 +742,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "explore",
@@ -774,7 +765,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "biodiversity",
@@ -796,7 +787,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "biodiversity",
@@ -817,7 +808,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "biodiversity",
@@ -836,7 +827,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "academy",
@@ -858,7 +849,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "kids",
@@ -881,7 +872,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "auth",
@@ -902,7 +893,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -923,7 +914,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -945,7 +936,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -967,7 +958,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -989,7 +980,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -1010,7 +1001,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "notification",
@@ -1031,7 +1022,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -1052,7 +1043,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restore",
@@ -1073,7 +1064,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "org",
@@ -1095,7 +1086,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "org",
@@ -1116,7 +1107,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1137,7 +1128,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1159,7 +1150,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1180,7 +1171,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1201,7 +1192,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "payments",
@@ -1226,7 +1217,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "payments",
@@ -1247,7 +1238,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "csr",
@@ -1269,7 +1260,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "admin",
@@ -1291,7 +1282,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "admin",
@@ -1312,7 +1303,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "admin",
@@ -1333,7 +1324,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "admin",
@@ -1354,7 +1345,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "offline",
@@ -1377,7 +1368,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "push",
@@ -1401,7 +1392,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "design",
@@ -1423,7 +1414,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "encyclopedia",
@@ -1444,7 +1435,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "plan",
@@ -1465,7 +1456,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "iot",
@@ -1488,7 +1479,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "agent",
@@ -1512,7 +1503,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "voice",
@@ -1534,7 +1525,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "3d",
@@ -1555,7 +1546,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "insights",
@@ -1577,7 +1568,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "i18n",
@@ -1600,7 +1591,7 @@
       ],
       "remainingWork": "Translate remaining screens, review, localise server messages",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "ios",
@@ -1622,7 +1613,7 @@
       ],
       "remainingWork": "Native build, device run, store setup",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "auth",
@@ -1646,7 +1637,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "auth",
@@ -1670,7 +1661,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "auth",
@@ -1695,7 +1686,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "notifications",
@@ -1718,7 +1709,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "billing",
@@ -1744,7 +1735,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "engage",
@@ -1763,7 +1754,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "engage",
@@ -1784,7 +1775,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "learn",
@@ -1805,7 +1796,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "kids",
@@ -1826,7 +1817,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "support",
@@ -1847,7 +1838,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "admin",
@@ -1868,7 +1859,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "admin",
@@ -1890,7 +1881,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1911,7 +1902,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1932,7 +1923,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1954,7 +1945,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "services",
@@ -1976,7 +1967,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "market",
@@ -1995,7 +1986,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "design",
@@ -2016,7 +2007,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "design",
@@ -2038,7 +2029,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "design",
@@ -2059,7 +2050,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "iot",
@@ -2078,7 +2069,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "iot",
@@ -2097,7 +2088,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2118,7 +2109,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2140,7 +2131,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2161,7 +2152,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2183,7 +2174,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2204,7 +2195,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2225,7 +2216,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2247,7 +2238,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2268,7 +2259,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2289,7 +2280,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2310,7 +2301,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -2333,7 +2324,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2356,7 +2347,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2377,7 +2368,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2398,7 +2389,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2419,7 +2410,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2440,7 +2431,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2461,7 +2452,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2480,7 +2471,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2501,7 +2492,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2522,7 +2513,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2543,7 +2534,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "quality",
@@ -2562,7 +2553,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2581,7 +2572,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2602,7 +2593,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2623,7 +2614,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2644,7 +2635,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2663,7 +2654,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2682,7 +2673,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2701,7 +2692,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2720,7 +2711,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2739,7 +2730,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2758,7 +2749,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2777,7 +2768,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2796,7 +2787,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2815,7 +2806,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "restoration",
@@ -2834,7 +2825,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2855,7 +2846,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2874,7 +2865,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2893,7 +2884,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2914,7 +2905,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2935,7 +2926,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2954,7 +2945,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2973,7 +2964,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -2992,7 +2983,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -3011,7 +3002,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -3032,7 +3023,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -3051,7 +3042,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -3072,7 +3063,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -3093,7 +3084,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "garden",
@@ -3114,7 +3105,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3135,7 +3126,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3154,7 +3145,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3175,7 +3166,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3196,7 +3187,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3217,7 +3208,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3236,7 +3227,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3255,7 +3246,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3276,7 +3267,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3297,7 +3288,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3318,7 +3309,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3337,7 +3328,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "knowledge",
@@ -3356,7 +3347,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3375,7 +3366,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3396,7 +3387,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3417,7 +3408,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3436,7 +3427,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3455,7 +3446,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3474,7 +3465,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3493,7 +3484,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3514,7 +3505,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3535,7 +3526,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3554,7 +3545,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3575,7 +3566,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3596,7 +3587,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3615,7 +3606,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3634,7 +3625,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3653,7 +3644,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3674,7 +3665,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3695,7 +3686,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3714,7 +3705,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3735,7 +3726,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3754,7 +3745,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3773,7 +3764,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3794,7 +3785,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3815,7 +3806,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3834,7 +3825,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3855,7 +3846,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3874,7 +3865,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3895,7 +3886,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3914,7 +3905,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3935,7 +3926,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3956,7 +3947,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3977,7 +3968,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -3996,7 +3987,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4017,7 +4008,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4038,7 +4029,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4059,7 +4050,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4080,7 +4071,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4099,7 +4090,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4118,7 +4109,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4139,7 +4130,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4160,7 +4151,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4181,7 +4172,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4200,7 +4191,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4219,7 +4210,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4238,7 +4229,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4257,7 +4248,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4276,7 +4267,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4295,7 +4286,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4314,7 +4305,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4333,7 +4324,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4352,7 +4343,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4371,7 +4362,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4390,7 +4381,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4409,7 +4400,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4428,7 +4419,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4447,7 +4438,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4466,7 +4457,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4485,7 +4476,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4504,7 +4495,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4523,7 +4514,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4542,7 +4533,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4561,7 +4552,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4580,7 +4571,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4599,7 +4590,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4618,7 +4609,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4637,7 +4628,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4656,7 +4647,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4675,7 +4666,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4694,7 +4685,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4713,7 +4704,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4732,7 +4723,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4751,7 +4742,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4770,7 +4761,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "web",
@@ -4789,7 +4780,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "web",
@@ -4808,7 +4799,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4827,7 +4818,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "mobile",
@@ -4846,7 +4837,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4865,7 +4856,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4884,7 +4875,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "web",
@@ -4903,7 +4894,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4922,7 +4913,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4941,7 +4932,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4960,7 +4951,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     },
     {
       "module": "platform",
@@ -4979,7 +4970,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T16:48:30+00:00"
+      "lastUpdated": "2026-12-24T16:50:21+00:00"
     }
   ]
 }
