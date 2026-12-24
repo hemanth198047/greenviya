@@ -45,7 +45,12 @@ public class ProfileController {
 
     private final JdbcClient db;
 
-    public ProfileController(JdbcClient db) { this.db = db; }
+    private final com.greenviya.common.Admins admins;
+
+    public ProfileController(JdbcClient db, com.greenviya.common.Admins admins) {
+        this.db = db;
+        this.admins = admins;
+    }
 
     @GetMapping
     Profile get(@AuthenticationPrincipal Jwt jwt) {
@@ -58,7 +63,7 @@ public class ProfileController {
     Map<String, Object> id(@AuthenticationPrincipal Jwt jwt) {
         boolean adult = db.sql("select adult_confirmed_at is not null from users where id = ?")
                 .param(Current.id(jwt)).query(Boolean.class).single();
-        return Map.of("id", Current.id(jwt), "adultConfirmed", adult);
+        return Map.of("id", Current.id(jwt), "adultConfirmed", adult, "admin", admins.is(Current.id(jwt)));
     }
 
     record AdultConfirmation(@NotNull @jakarta.validation.constraints.AssertTrue Boolean adultConfirmed) {}

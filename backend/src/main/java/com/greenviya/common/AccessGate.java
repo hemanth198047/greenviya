@@ -1,0 +1,58 @@
+package com.greenviya.common;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.lang.annotation.Annotation;
+import java.security.Principal;
+import java.util.UUID;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.HandlerInterceptor;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+/**
+ * Account-level checks for every signed-in request: suspension, {@link AdminOnly} and {@link AdultOnly}.
+ * The age check is a self-declaration, not age verification.
+ */
+@Configuration
+public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
+    private record Flags(boolean adult, boolean suspended) {}
+
+    private final JdbcClient db;
+    private final Admins admins;
+
+    public AccessGate(JdbcClient db, Admins admins) {
+        this.db = db;
+        this.admins = admins;
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) { registry.addInterceptor(this); }
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+        if (!(handler instanceof HandlerMethod method)) return true;
+        Principal principal = request.getUserPrincipal();
+        if (principal == null) return true; // public endpoints; everything else was rejected by security
+        UUID user = UUID.fromString(principal.getName());
+        Flags flags = db.sql("select adult_confirmed_at is not null as adult, suspended_at is not null as suspended "
+                + "from users where id = ?").param(user).query(Flags.class).optional()
+                .orElseThrow(() -> ApiException.unauthorized("This account no longer exists"));
+        // A suspended person can still export or delete their data.
+        if (flags.suspended() && !request.getRequestURI().startsWith("/api/v1/account/")) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "This account is suspended");
+        }
+        if (has(method, AdminOnly.class) && !admins.is(user)) throw ApiException.notFound("Page");
+        if (has(method, AdultOnly.class) && !flags.adult()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Confirm that you are 18 or older to use this");
+        }
+        return true;
+    }
+
+    private static boolean has(HandlerMethod method, Class<? extends Annotation> annotation) {
+        return method.hasMethodAnnotation(annotation) || method.getBeanType().isAnnotationPresent(annotation);
+    }
+}

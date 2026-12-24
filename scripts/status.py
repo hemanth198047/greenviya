@@ -53,7 +53,7 @@ def b3(module, feature, desc, issues=(), **kw):
 b3("community", "Green Community", "Public and private groups, roles and join codes", ["No group photos or challenges"])
 b3("community", "Posts and replies", "Updates, questions, announcements, exchange posts, helpful marks", ["Text only; no photos; no editing"])
 b3("community", "Following and feed", "Follow members and filter the feed", ["No public profiles or expert verification"])
-b3("community", "Moderation and safety", "Report, block, ban, auto-hide, anti-spam limits", ["No site-wide moderator screen yet", "Age is self-declared (18+), not verified"])
+b3("community", "Moderation and safety", "Report, block, ban, auto-hide, anti-spam limits", ["Age is self-declared (18+), not verified"])
 b3("community", "Apartment gardening", "Proposals, votes and recorded approvals", ["No proposal photos or plans"])
 b3("community", "Collaborative garden management", "Task board and gardening days with RSVP", ["No group announcements by notification"])
 b3("community", "Shared expenses", "Record who paid what", ["No split or settlement calculation"])
@@ -81,6 +81,22 @@ b4("restore", "Volunteer management", "Activities with capacity and waitlist, at
 b4("restore", "Impact verification", "Reported figures with evidence photo and second-person review", ["Not third-party certification; the project lead chooses the checker"])
 b4("org", "Organization dashboards", "Members, roles, join codes and totals across projects", ["Organizations are not verified", "No reports or exports"])
 b4("org", "School modules", "Classes, teams, activities and completion with no pupil accounts", ["No curriculum content or parent view"])
+
+# ---- Batch 5
+def b5(module, feature, desc, issues=(), **kw):
+    f(module, feature, desc, phase=5, issues=issues, **kw)
+
+b5("market", "Nursery portal", "Business registration, approval, listings and stock", ["No business editing, photos or staff accounts"])
+b5("market", "Marketplace", "Search, orders, stock reservation, pickup or delivery", ["No product photos, cart, delivery charges, taxes or invoices", "One item per order in the web app"])
+b5("market", "Ratings and reviews", "One review per completed order", ["No seller replies"])
+b5("market", "Professional services", "Service listings and booking requests with preferred date", ["No availability calendar or quotes"])
+b5("payments", "Payments", "Hosted Razorpay payment links with signed webhook", ["Never run against Razorpay", "No seller payouts: collecting for other sellers needs split settlement and legal review", "Refunds are made outside the app"], status="Requires external configuration", integ="Requires external configuration", deps=["Razorpay account and keys"])
+b5("payments", "Refund tracking", "Refund-due list recorded by an administrator", ["Moves no money"])
+b5("csr", "Corporate CSR and NGO", "Programmes, project invitations with consent, totals and CSV report", ["Allocations are records only", "No statutory CSR filing format"])
+b5("admin", "Admin portal", "Business approvals and site-wide moderation", ["Administrators are set by configuration", "No multi-factor sign-in for administrators"])
+b5("admin", "Account suspension", "Suspend and restore accounts, ending sessions", ["No appeal process"])
+b5("admin", "Audit log viewer", "Latest 200 entries", ["No search or export"])
+b5("admin", "Product analytics", "Aggregate counts and weekly new accounts, no tracking scripts", ["No funnels or retention"])
 
 # ---- Not built yet
 def todo(module, feature, phase):

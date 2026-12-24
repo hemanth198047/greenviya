@@ -8,3 +8,8 @@ Verify current terms before commercial launch.
 | Anthropic / OpenAI-compatible / Ollama | AI | Adapters written, not verified | Paid or self-hosted |
 | Map tiles (e.g. OpenStreetMap) | Maps | Opt-in via VITE_MAP_TILE_URL, not verified | Public OSM tiles are for light use only |
 | iNaturalist, GBIF, eBird, WFO, POWO | Species data | Not integrated | Licences to verify |
+
+## Payments (Razorpay Payment Links)
+Off by default. Set `PAYMENT_PROVIDER=razorpay`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and
+`RAZORPAY_WEBHOOK_SECRET`, and point a webhook for `payment_link.paid` at `/api/v1/payments/razorpay/webhook`.
+Built from the public documentation and checked only against a local stand-in. Use test keys first.

@@ -31,6 +31,15 @@ app:
     base-url: ${WEATHER_BASE_URL:https://api.open-meteo.com}
     api-key: ${WEATHER_API_KEY:}
     cache-minutes: 60
+  # Account ids of site administrators, comma separated. Shown in Settings in the web app.
+  admin-user-ids: ${ADMIN_USER_IDS:}
+  payments:
+    # razorpay | none. All three values are needed. See SECURITY.md before enabling for third-party sellers.
+    provider: ${PAYMENT_PROVIDER:none}
+    base-url: ${PAYMENT_BASE_URL:https://api.razorpay.com}
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
   storage-dir: ${STORAGE_DIR:data/uploads}
   ai:
     # anthropic | openai (any OpenAI-compatible server, including Ollama) | none

@@ -6,6 +6,8 @@
 - See the notes column in IMPLEMENTATION_STATUS.md for per-feature gaps.
 - Age is self-declared (18 or older); nothing verifies it and there is no parental-consent path. Get legal advice before a public launch.
 - Project impact figures are reported by the project; a "checked" review is by a second person the lead chose.
+- Payments have never run against Razorpay, and no seller payout exists. Do not enable them for third-party sellers without split settlement and legal review.
+- Administrators have no multi-factor sign-in.
 - Site areas are estimates and self-intersecting boundaries are not rejected.
 - When a project lead deletes their account and no manager remains, another team member (possibly the checker) becomes lead.
 - Removing content by auto-hide needs a site moderator screen (batch 5) to review places and observations.

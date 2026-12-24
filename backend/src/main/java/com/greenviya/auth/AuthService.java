@@ -69,6 +69,10 @@ public class AuthService {
         // Always run one hash comparison so response time does not reveal whether the account exists.
         boolean ok = passwords.matches(password, user.map(UserRow::passwordHash).orElse(dummyHash));
         if (user.isEmpty() || !ok) throw ApiException.unauthorized("Email or password is incorrect");
+        if (db.sql("select suspended_at is not null from users where id = ?").param(user.get().id())
+                .query(Boolean.class).single()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "This account is suspended");
+        }
         audit.log(user.get().id(), "LOGIN", null);
         return issue(user.get().id(), UUID.randomUUID());
     }

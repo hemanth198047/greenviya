@@ -1,4 +1,7 @@
 # Changelog
+## 0.5.0 (24 Dec 2026)
+Batch 5: nursery and service-provider portal, marketplace orders and bookings, reviews, payment links (needs
+configuration), refund tracking, CSR programmes, admin approvals, moderation, suspension, audit log and analytics.
 ## 0.4.0 (24 Dec 2026)
 Sign-up now requires confirming you are 18 or older (API field `adultConfirmed`). Batch 4: restoration projects, site
 boundaries, Forest Builder, tree lifecycle, volunteering, impact reporting with second-person review, organizations and

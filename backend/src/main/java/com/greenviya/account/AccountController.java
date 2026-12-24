@@ -80,6 +80,11 @@ public class AccountController {
         sections.put("treeChecks", "select * from tree_checks where checked_by = :u");
         sections.put("impactClaims", "select project_id, claim_type, amount, period_end, method, status from impact_claims where submitted_by = :u");
 
+        sections.put("businesses", "select * from businesses where owner_id = :u");
+        sections.put("listings", "select l.* from listings l join businesses b on b.id = l.business_id where b.owner_id = :u");
+        sections.put("orders", "select id, business_name, status, payment_status, total_minor, address, phone, note, created_at from orders where buyer_id = :u");
+        sections.put("reviews", "select business_id, rating, body, created_at from reviews where author_id = :u");
+
         UUID me = Current.id(jwt);
         StringBuilder out = new StringBuilder("{");
         sections.forEach((name, query) -> {
@@ -104,6 +109,18 @@ public class AccountController {
         String hash = db.sql("select password_hash from users where id = ?").param(me).query(String.class)
                 .optional().orElseThrow(() -> ApiException.notFound("Account"));
         if (!passwords.matches(d.password(), hash)) throw ApiException.bad("Password is incorrect");
+        // Money and goods still in flight must be settled before either side disappears.
+        boolean unsettled = db.sql("select exists(select 1 from orders o left join businesses b on b.id = o.business_id "
+                + "where (b.owner_id = :u or o.buyer_id = :u) and (o.payment_status = 'REFUND_DUE' "
+                + "or (o.status in ('PLACED','ACCEPTED') and (b.owner_id = :u or o.payment_status <> 'UNPAID'))))")
+                .param("u", me).query(Boolean.class).single();
+        if (unsettled) throw ApiException.bad("Finish or cancel your open orders and refunds first");
+        db.sql("update listings l set stock = l.stock + i.quantity from order_items i join orders o on o.id = i.order_id "
+                + "where o.buyer_id = ? and o.status in ('PLACED','ACCEPTED') and i.listing_id = l.id and l.stock is not null")
+                .param(me).update();
+        db.sql("update orders set status = 'CANCELLED' where buyer_id = ? and status in ('PLACED','ACCEPTED')").param(me).update();
+        db.sql("update orders set address = null, phone = null, note = null, preferred_date = null where buyer_id = ?")
+                .param(me).update();
         List<UUID> owned = db.sql(MY_GARDENS).param("u", me).query(UUID.class).list();
         owned.forEach(g -> db.sql("delete from gardens where id = ?").param(g).update());
         // Hand owned groups to the longest-standing moderator or member; delete groups left empty.

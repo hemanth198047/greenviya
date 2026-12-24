@@ -111,6 +111,7 @@ export function NotificationsPage() {
 export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
   const { data, error, reload } = useLoad(() => api<Profile>('/me'));
   const [theme, setTheme] = useState(localStorage.getItem('gv-theme') ?? 'system');
+  const me = useLoad(() => api<{ id: string }>('/me/id'));
   return (
     <>
       <h1>Settings</h1>
@@ -118,6 +119,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;
       }}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Field>
       <State data={data} error={error}>{() => <><p className="muted">{data!.email}</p><ProfileForm profile={data!} submit="Save profile" onSaved={reload} /></>}</State>
+      {me.data && <p className="muted">Account ID: <code>{me.data.id}</code></p>}
       <AccountSection onDeleted={onSignOut} />
       <button className="ghost" onClick={onSignOut}>Sign out</button>
     </>

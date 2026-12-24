@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
+import { Programmes } from './Csr';
 import { Empty, Field, Form, Options, State, date, label, text, useLoad } from '../ui';
 
 interface Org { id: string; name: string; orgType: string; locality: string | null; description: string | null; role: 'OWNER' | 'ADMIN' | 'MEMBER' }
@@ -144,6 +145,7 @@ export function OrganizationPage() {
           }}</State>
           {o.role !== 'MEMBER' && <Members org={o} />}
           {o.role !== 'MEMBER' && (o.orgType === 'SCHOOL' || o.orgType === 'COLLEGE') && <Classes orgId={id} />}
+          {o.role !== 'MEMBER' && (o.orgType === 'COMPANY' || o.orgType === 'NGO') && <Programmes orgId={id} />}
           {o.role !== 'OWNER' && <button className="danger" onClick={() => leave().catch((e: Error) => alert(e.message))}>Leave organisation</button>}
         </>
       );

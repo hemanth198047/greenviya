@@ -16,6 +16,11 @@ services:
     environment:
       DB_URL: jdbc:postgresql://db:5432/greenviya
       STORAGE_DIR: /app/data/uploads
+      ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-none}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
     volumes: [uploads:/app/data]
     ports: ["8080:8080"]
     depends_on:

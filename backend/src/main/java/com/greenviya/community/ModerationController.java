@@ -25,9 +25,10 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1")
 public class ModerationController {
     private static final Map<String, String> TABLES =
-            Map.of("POST", "posts", "COMMENT", "comments", "PLACE", "places", "OBSERVATION", "observations");
+            Map.of("POST", "posts", "COMMENT", "comments",
+            "PLACE", "places", "OBSERVATION", "observations", "LISTING", "listings", "REVIEW", "reviews");
 
-    record Report(@NotNull @Pattern(regexp = "POST|COMMENT|PLACE|OBSERVATION") String targetType,
+    record Report(@NotNull @Pattern(regexp = "POST|COMMENT|PLACE|OBSERVATION|LISTING|REVIEW") String targetType,
             @NotNull UUID targetId, @NotBlank @Size(max = 500) String reason) {}
     record Resolve(boolean hide) {}
     public record Reported(UUID id, String targetType, String content, String reason) {}
@@ -120,6 +121,9 @@ public class ModerationController {
             case "COMMENT" -> access.requireReadable(me, one(
                     "select p.group_id from comments c join posts p on p.id = c.post_id where c.id = ?", r.targetId()));
             case "PLACE" -> one("select id from places where id = ?", r.targetId());
+            case "LISTING" -> one("select l.id from listings l join businesses b on b.id = l.business_id "
+                    + "where l.id = ? and b.status = 'APPROVED'", r.targetId());
+            case "REVIEW" -> one("select id from reviews where id = ?", r.targetId());
             default -> one("select id from observations where id = ? and shared", r.targetId());
         }
     }

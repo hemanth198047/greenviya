@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { Empty, Field, Form, Options, State, date, label, num, text, useLoad } from '../ui';
+import { Sponsorships } from './Csr';
 import { Activities } from './Volunteering';
 import { Impact } from './ProjectImpact';
 import { Sites } from './Sites';
@@ -105,6 +106,7 @@ export function ProjectPage() {
           <Activities projectId={id} manage={manage} />
           <Impact projectId={id} manage={manage} checker={role === 'CHECKER'} participant={participant} />
           <Updates id={id} manage={manage} />
+          {manage && <Sponsorships projectId={id} />}
           {role === 'LEAD' && <Team id={id} />}
         </>
       );
