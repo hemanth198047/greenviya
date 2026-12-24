@@ -1,4 +1,7 @@
 # Changelog
+## 0.8.0 (24 Dec 2026)
+Batch 8: basket, delivery stages and charge, returns, quotations, seller figures, drag-and-drop plan, layout
+suggestions, shopping list, sensor simulator and history charts.
 ## 0.7.0 (24 Dec 2026)
 Batch 7: password reset, email confirmation, Google sign-in and email summaries (need configuration), Plus purchase and
 billing history, badges, challenges, flashcards, a story, support requests, feature switches, and administrator editing

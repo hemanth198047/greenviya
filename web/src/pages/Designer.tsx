@@ -1,10 +1,33 @@
-import { useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent, type PointerEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
 import type { Species } from '../types';
 import { Field, State, useLoad } from '../ui';
+import { arrange, crowded, shoppingList, type Item } from '../planning';
+import { inr } from '../money';
 
-interface Item { label: string; speciesId: string | null; x: number; y: number }
+/** Plants to buy, pots and soil they need, tools and upkeep. Prices are whatever the person enters. */
+function Shopping({ items, species }: { items: Item[]; species: Species[] }) {
+  const [prices, setPrices] = useState<Record<string, number>>({});
+  const rows = shoppingList(items, species);
+  if (!rows.length) return null;
+  const soil = rows.reduce((sum, r) => sum + r.count * (r.s?.minPotLitres ?? 0), 0);
+  const total = rows.reduce((sum, r) => sum + r.count * (prices[r.name] ?? 0), 0);
+  return (
+    <section><h2>Shopping list and upkeep</h2>
+      <ul className="list">{rows.map((r) => (
+        <li key={r.name}><div><strong>{r.count} × {r.name}</strong>
+          <small>{r.s?.minPotLitres ? `pots of at least ${r.s.minPotLitres} litres` : 'planting space to suit'}{r.s && ` · water about every ${r.s.waterIntervalDays} days`}{r.s?.fertilizeIntervalDays ? ` · feed every ${r.s.fertilizeIntervalDays} days` : ''}{r.s?.pruneIntervalDays ? ` · prune every ${r.s.pruneIntervalDays} days` : ''}</small></div>
+          <input aria-label={`Price of one ${r.name} in rupees`} type="number" min="0" placeholder="₹ each" onChange={(e) => setPrices({ ...prices, [r.name]: Number(e.target.value) })} /></li>
+      ))}</ul>
+      {soil > 0 && <p>Potting mix: about {soil} litres in total.</p>}
+      <p>Tools: watering can, hand trowel, pruning scissors, gloves.</p>
+      {total > 0 && <p>Plants, at your prices: <strong>{inr(Math.round(total * 100))}</strong></p>}
+      <ol><li>Check drainage and where the sun falls.</li><li>Set out pots as in the plan before filling them.</li><li>Fill, plant at the same depth as before, and water in.</li><li>Add the plants to your garden to get care reminders.</li></ol>
+    </section>
+  );
+}
+
 interface Design { id?: string; name: string; widthM: number; depthM: number; items: Item[]; warnings?: string[] }
 const BLANK: Design = { name: 'My plan', widthM: 3, depthM: 2, items: [] };
 
@@ -47,16 +70,26 @@ export function DesignerPage() {
   const [pick, setPick] = useState('');
   const [three, setThree] = useState(false);
   const [message, setMessage] = useState('');
+  const [drag, setDrag] = useState<number | null>(null);
+  const [wanted, setWanted] = useState<string[]>([]);
+  const at = (e: MouseEvent | PointerEvent, svg: SVGSVGElement) => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+    return { x: Math.round(Math.min(design.widthM, Math.max(0, p.x)) * 100) / 100, y: Math.round(Math.min(design.depthM, Math.max(0, p.y)) * 100) / 100 };
+  };
   const set = (change: Partial<Design>) => { setDesign({ ...design, ...change }); setMessage(''); };
   const size = (v: string) => Math.min(200, Math.max(0.5, Number(v) || 0.5));
 
   function place(e: MouseEvent<SVGSVGElement>) {
-    const svg = e.currentTarget;
-    const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
-    if (at.x < 0 || at.y < 0 || at.x > design.widthM || at.y > design.depthM) return;
+    // A click that ends a drag lands on a circle and must not add another plant.
+    if ((e.target as Element).tagName === 'circle') return;
     const s = species.data?.find((x) => x.id === pick);
-    set({ items: [...design.items, { label: s?.commonName ?? 'Pot', speciesId: s?.id ?? null, x: Math.round(at.x * 10) / 10, y: Math.round(at.y * 10) / 10 }] });
+    set({ items: [...design.items, { label: s?.commonName ?? 'Pot', speciesId: s?.id ?? null, ...at(e, e.currentTarget) }] });
   }
+  const move = (e: PointerEvent<SVGSVGElement>) => {
+    if (drag === null) return;
+    const to = at(e, e.currentTarget);
+    set({ items: design.items.map((i, n) => (n === drag ? { ...i, ...to } : i)) });
+  };
 
   async function save() {
     try {
@@ -94,10 +127,10 @@ export function DesignerPage() {
         <button className={three ? '' : 'ghost'} onClick={() => setThree(true)}>3D view</button>
       </div>
       {three ? <View3D design={design} category={(s) => species.data?.find((x) => x.id === s)?.category} /> : (
-        <svg className="plan" viewBox={`0 0 ${design.widthM} ${design.depthM}`} onClick={place} role="img" aria-label="Garden plan. Select to place a plant.">
+        <svg className="plan" viewBox={`0 0 ${design.widthM} ${design.depthM}`} onClick={place} onPointerMove={move} onPointerUp={() => setDrag(null)} onPointerLeave={() => setDrag(null)} style={{ touchAction: 'none' }} role="img" aria-label="Garden plan. Select to place a plant, or drag one to move it.">
           <rect width={design.widthM} height={design.depthM} fill="var(--card)" stroke="var(--green)" strokeWidth="0.03" />
           {design.items.map((i, n) => (
-            <circle key={n} cx={i.x} cy={i.y} r={Math.max(design.widthM, design.depthM) / 45} fill="var(--leaf)"><title>{i.label}</title></circle>
+            <circle key={n} cx={i.x} cy={i.y} r={Math.max(design.widthM, design.depthM) / 45} fill="var(--leaf)" style={{ cursor: 'grab' }} onPointerDown={() => setDrag(n)}><title>{i.label}</title></circle>
           ))}
         </svg>
       )}
@@ -106,6 +139,17 @@ export function DesignerPage() {
           <button className="ghost" onClick={() => set({ items: design.items.filter((_, k) => k !== n) })}>Remove</button></li>
       ))}</ul>
       {design.warnings?.map((w) => <p key={w} className="banner">{w}</p>)}
+      {crowded(design.items, species.data ?? []).map((w) => <p key={w} className="banner">{w}</p>)}
+      <details><summary>Suggest a layout</summary>
+        <p className="muted">Pick plants. They are set out by rough spacing, tallest along the top edge (north). This replaces what is on the plan.</p>
+        <div className="actions">{species.data?.map((x) => <label key={x.id} className="check"><input type="checkbox" checked={wanted.includes(x.id)} onChange={(e) => setWanted(e.target.checked ? [...wanted, x.id] : wanted.filter((w) => w !== x.id))} /> {x.commonName}</label>)}</div>
+        <button type="button" disabled={!wanted.length} onClick={() => {
+          const result = arrange(species.data!.filter((x) => wanted.includes(x.id)), design.widthM, design.depthM);
+          set({ items: result.items });
+          if (result.left) setMessage(`${result.left} plant(s) did not fit.`);
+        }}>Arrange</button>
+      </details>
+      <Shopping items={design.items} species={species.data ?? []} />
       <div className="actions">
         <button onClick={save}>Save plan</button>
         {design.id && <button className="danger" onClick={async () => { if (confirm('Delete this plan?')) { await api(`/gardens/${id}/designs/${design.id}`, 'DELETE'); setDesign(BLANK); saved.reload(); } }}>Delete</button>}

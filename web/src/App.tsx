@@ -17,6 +17,7 @@ import { ResetPage, VerifyPage } from './pages/Recovery';
 import { OfflinePage } from './OfflinePage';
 import { clearOffline, hasOfflineData, sync } from './offline';
 import { t } from './i18n';
+import { clearCart } from './cart';
 import { AcademyPage, CoursePage } from './pages/Learn';
 import { AdultGate } from './pages/AdultGate';
 import { OrganizationPage, OrganizationsPage } from './pages/Organizations';
@@ -31,6 +32,8 @@ const ProjectPage = lazy(() => import('./pages/Projects').then((m) => ({ default
 const VolunteeringPage = lazy(() => import('./pages/Volunteering').then((m) => ({ default: m.VolunteeringPage })));
 
 const market = () => import('./pages/Market');
+const CartPage = lazy(() => import('./pages/Trade').then((m) => ({ default: m.CartPage })));
+const QuotesPage = lazy(() => import('./pages/Trade').then((m) => ({ default: m.QuotesPage })));
 const MarketPage = lazy(() => market().then((m) => ({ default: m.MarketPage })));
 const BusinessPage = lazy(() => market().then((m) => ({ default: m.BusinessPage })));
 const OrdersPage = lazy(() => market().then((m) => ({ default: m.OrdersPage })));
@@ -107,6 +110,8 @@ export function App() {
           <Route path="/organizations/:id" element={<AdultGate><OrganizationPage /></AdultGate>} />
           <Route path="/market" element={<AdultGate><MarketPage /></AdultGate>} />
           <Route path="/market/:id" element={<AdultGate><BusinessPage /></AdultGate>} />
+          <Route path="/cart" element={<AdultGate><CartPage /></AdultGate>} />
+          <Route path="/quotes" element={<AdultGate><QuotesPage /></AdultGate>} />
           <Route path="/orders" element={<AdultGate><OrdersPage /></AdultGate>} />
           <Route path="/selling" element={<AdultGate><SellingPage /></AdultGate>} />
           <Route path="/admin" element={<AdminPage />} />
@@ -117,7 +122,7 @@ export function App() {
           <Route path="/help" element={<HelpPage />} />
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
-          <Route path="/settings" element={<SettingsPage onSignOut={async () => { clearOffline(); await signOut(); nav('/'); setAuth('out'); }} />} />
+          <Route path="/settings" element={<SettingsPage onSignOut={async () => { clearOffline(); clearCart(); await signOut(); nav('/'); setAuth('out'); }} />} />
           <Route path="*" element={<Empty title="Page not found" />} />
         </Routes>
         </Suspense>

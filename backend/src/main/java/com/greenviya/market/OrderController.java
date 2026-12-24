@@ -106,11 +106,15 @@ public class OrderController {
         if (!"PICKUP".equals(in.fulfilment()) && (blank(in.address()) || blank(in.phone()))) {
             throw ApiException.bad("An address and phone number are needed");
         }
+        long deliveryFee = "DELIVERY".equals(in.fulfilment())
+                ? db.sql("select delivery_fee_minor from businesses where id = ?").param(business).query(Long.class).single() : 0;
+        total += deliveryFee;
         UUID id = db.sql("insert into orders(business_id, business_name, buyer_id, total_minor, fulfilment, address, "
                 + "phone, preferred_date, note) values (?,?,?,?,?,?,?,?,?) returning id")
                 .params(business, businessName, me, total, in.fulfilment(),
                         "PICKUP".equals(in.fulfilment()) ? null : in.address(), in.phone(), in.preferredDate(), in.note())
                 .query(UUID.class).single();
+        db.sql("update orders set delivery_fee_minor = ? where id = ?").params(deliveryFee, id).update();
         for (int i = 0; i < lines.size(); i++) {
             Line line = lines.get(i);
             Stocked s = found.get(i);
@@ -146,6 +150,7 @@ public class OrderController {
             case "COMPLETE" -> {
                 if (!seller || !"ACCEPTED".equals(o.status())) throw ApiException.forbidden();
                 set(id, "status", "COMPLETED");
+                db.sql("update orders set completed_at = now() where id = ?").param(id).update();
             }
             case "MARK_PAID" -> {
                 if (!seller || "CANCELLED".equals(o.status()) || !"UNPAID".equals(o.paymentStatus())) throw ApiException.forbidden();

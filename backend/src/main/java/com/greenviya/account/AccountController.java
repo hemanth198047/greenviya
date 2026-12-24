@@ -93,6 +93,9 @@ public class AccountController {
         sections.put("challenges", "select c.title from challenge_members m join challenges c on c.id = m.challenge_id where m.user_id = :u");
         sections.put("supportRequests", "select t.subject, t.status, m.from_staff, m.body, m.created_at from support_tickets t join ticket_messages m on m.ticket_id = t.id where t.user_id = :u");
 
+        sections.put("returnRequests", "select r.* from return_requests r join orders o on o.id = r.order_id where o.buyer_id = :u");
+        sections.put("quotations", "select details, status, price_minor, quote_note, valid_until, created_at from quote_requests where buyer_id = :u");
+
         UUID me = Current.id(jwt);
         StringBuilder out = new StringBuilder("{");
         sections.forEach((name, query) -> {

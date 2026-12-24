@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { inr, toMinor } from '../money';
+import { addToCart } from '../cart';
+import { DeliveryFee, Fulfilment, SalesSummary } from './Trade';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 
 interface Business { id: string; kind: 'NURSERY' | 'SERVICE'; name: string; description: string; locality: string | null; contactPhone: string | null; status: string; reviewNote: string | null; rating: number | null; reviews: number }
@@ -39,6 +41,7 @@ function OrderForm({ listing }: { listing: Listing }) {
 
 function ListingCard({ l, orderable }: { l: Listing; orderable: boolean }) {
   const [open, setOpen] = useState(false);
+  const [added, setAdded] = useState(false);
   return (
     <article className="card">
       <h3>{l.title}</h3>
@@ -49,6 +52,7 @@ function ListingCard({ l, orderable }: { l: Listing; orderable: boolean }) {
         {orderable && l.stock !== 0 && <button aria-expanded={open} onClick={() => setOpen(!open)}>{l.kind === 'SERVICE' ? 'Book' : 'Order'}</button>}
         <button className="link" onClick={() => report('LISTING', l.id)}>Report</button>
       </div>
+      {orderable && l.kind !== 'SERVICE' && l.stock !== 0 && <button className="ghost" onClick={() => { addToCart({ listingId: l.id, businessId: l.businessId, businessName: l.businessName, title: l.title, priceMinor: l.priceMinor, quantity: 1 }); setAdded(true); }}>{added ? 'In basket ✓' : 'Add to basket'}</button>}
       {open && <OrderForm listing={l} />}
     </article>
   );
@@ -61,7 +65,7 @@ export function MarketPage() {
   return (
     <>
       <h1>Marketplace</h1>
-      <div className="actions"><Link className="button" to="/orders">My orders</Link><Link className="button" to="/selling">Sell or offer services</Link></div>
+      <div className="actions"><Link className="button" to="/cart">Basket</Link><Link className="button" to="/orders">My orders</Link><Link className="button" to="/quotes">Quotations</Link><Link className="button" to="/selling">Sell or offer services</Link></div>
       <div className="grid2">
         <Field label="Search"><input value={q} onChange={(e) => setQ(e.target.value)} /></Field>
         <Field label="Type"><select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">Everything</option><Options values={KINDS} /></select></Field>
@@ -88,6 +92,11 @@ export function BusinessPage() {
           <p className="pre">{b.description}</p>
           {b.contactPhone && <p>Phone: {b.contactPhone}</p>}
           <State data={listings.data} error={listings.error}>{() => <div className="cards">{listings.data!.filter((l) => l.active).map((l) => <ListingCard key={l.id} l={l} orderable={b.status === 'APPROVED'} />)}</div>}</State>
+          {b.status === 'APPROVED' && <details><summary>Ask for a quotation</summary>
+            <Form submit="Send request" onSubmit={async (v) => { await api(`/market/businesses/${id}/quotes`, 'POST', { details: v.details }); alert('Sent. See Quotations for the reply.'); }}>
+              <Field label="What do you need?"><textarea name="details" required maxLength={2000} /></Field>
+            </Form>
+          </details>}
           <section>
             <h2>Reviews</h2>
             <State data={reviews.data} error={reviews.error}>{() => reviews.data!.length ? <>{reviews.data!.map((r) => (
@@ -112,6 +121,7 @@ function OrderCard({ o, payments, reload }: { o: Order; payments: boolean; reloa
       <ul>{o.items.map((i, n) => <li key={n}>{i.quantity} × {i.title} at {inr(i.unitPriceMinor)}</li>)}</ul>
       <p>{label(r.fulfilment)}{r.preferredDate ? ` on ${date(r.preferredDate)}` : ''}{r.address ? ` · ${r.address}` : ''}{r.phone ? ` · ${r.phone}` : ''}</p>
       {r.note && <p>Note: {r.note}</p>}
+      <Fulfilment orderId={r.id} selling={r.selling} status={r.status} fulfilment={r.fulfilment} />
       <div className="actions">
         {r.selling && r.status === 'PLACED' && <button onClick={() => act('ACCEPT')}>Accept</button>}
         {r.selling && r.status === 'ACCEPTED' && <button onClick={() => act('COMPLETE')}>Mark completed</button>}
@@ -185,11 +195,13 @@ export function SellingPage() {
   return (
     <>
       <h1>Sell or offer services</h1>
+      <SalesSummary />
       <State data={list.data} error={list.error}>{() => <>{list.data!.map((b) => (
         <article key={b.id} className="card">
           <h3><Link to={`/market/${b.id}`}>{b.name}</Link></h3>
           <small>{label(b.status)}{b.reviewNote ? ` · ${b.reviewNote}` : ''}</small>
           {b.status === 'PENDING' && <p className="muted">Listings become public once an administrator approves this business.</p>}
+          {b.kind === 'NURSERY' && <DeliveryFee businessId={b.id} />}
           <Inventory business={b} />
         </article>
       ))}</>}</State>

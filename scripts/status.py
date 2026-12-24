@@ -134,6 +134,21 @@ b7("support", "Support requests", "Member requests and administrator replies", 5
 b7("admin", "Feature flags", "Switch eight areas off for everyone", 5, ["Menu updates on reload"])
 b7("admin", "Catalogue and article management", "Edit plants, publish sourced articles, add challenges", 5, ["Courses cannot be edited", "Articles are plain text; none are written yet"])
 
+# ---- Batch 8
+def b8(module, feature, desc, phase, issues=(), **kw):
+    f(module, feature, desc, phase=phase, issues=issues, **kw)
+
+b8("market", "Shopping basket", "Basket in the browser, ordered per seller", 5, ["Kept in one browser only"], db="Not required", be="Not required")
+b8("market", "Delivery management", "Flat delivery charge, stages and tracking reference", 5, ["No courier integration or distance pricing"])
+b8("market", "Returns", "Request within seven days, seller decision, refund marked due", 5, ["Refunds are made outside the app", "No photos or disputes"])
+b8("services", "Quotations", "Request, price, accept into a booking", 5, ["No attachments or negotiation thread", "Accepted quotes are paid like other orders"])
+b8("market", "Seller analytics", "Orders, completed, paid value and top items for 90 days", 5)
+b8("design", "Drag-and-drop layout", "Move plants on the plan by dragging", 2, ["Plants and pots only; no paths, beds or structures"], be="Not required", db="Not required")
+b8("design", "Layout suggestions", "Rule-based arrangement and crowding warnings", 2, ["Rough spacing rules, not expert reviewed", "Not AI; no photo or floor-plan upload"], be="Not required", db="Not required")
+b8("design", "Shopping list and upkeep", "Quantities, pot sizes, soil, tools, schedule and own prices", 2, ["Not linked to marketplace listings"], be="Not required", db="Not required")
+b8("iot", "Sensor simulator", "Made-up readings for devices marked as simulated", 6)
+b8("iot", "Sensor history charts", "Seven days of soil, temperature and light", 6)
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

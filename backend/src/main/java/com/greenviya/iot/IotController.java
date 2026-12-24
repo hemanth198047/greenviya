@@ -33,9 +33,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1")
 public class IotController {
     public record Device(UUID id, String name, Double minSoilMoisture, OffsetDateTime lastSeenAt, Double soilMoisture,
-            Double temperature, Double light) {}
+            Double temperature, Double light, boolean simulated) {}
     record NewDevice(@NotBlank @Size(max = 60) String name,
-            @DecimalMin("0") @DecimalMax("100") Double minSoilMoisture) {}
+            @DecimalMin("0") @DecimalMax("100") Double minSoilMoisture, boolean simulated) {}
     record Reading(@NotNull @Pattern(regexp = "SOIL_MOISTURE|TEMPERATURE|LIGHT") String metric,
             @NotNull @DecimalMin("-60") @DecimalMax("200000") Double value) {}
     record Point(double hour, double value) {}
@@ -60,7 +60,7 @@ public class IotController {
         access.require(Current.id(jwt), gardenId, Role.VIEWER);
         return db.sql("select d.id, d.name, d.min_soil_moisture, d.last_seen_at, " + latest("SOIL_MOISTURE")
                 + " as soil_moisture, " + latest("TEMPERATURE") + " as temperature, " + latest("LIGHT")
-                + " as light from iot_devices d where d.garden_id = ? order by d.name")
+                + " as light, d.simulated from iot_devices d where d.garden_id = ? order by d.name")
                 .param(gardenId).query(Device.class).list();
     }
 
@@ -70,8 +70,8 @@ public class IotController {
     Map<String, String> add(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID gardenId, @Valid @RequestBody NewDevice in) {
         access.require(Current.id(jwt), gardenId, Role.OWNER);
         String key = Tokens.random();
-        db.sql("insert into iot_devices(garden_id, name, key_hash, min_soil_moisture) values (?,?,?,?)")
-                .params(gardenId, in.name().trim(), Tokens.sha256(key), in.minSoilMoisture()).update();
+        db.sql("insert into iot_devices(garden_id, name, key_hash, min_soil_moisture, simulated) values (?,?,?,?,?)")
+                .params(gardenId, in.name().trim(), Tokens.sha256(key), in.minSoilMoisture(), in.simulated()).update();
         return Map.of("key", key);
     }
 
@@ -102,6 +102,34 @@ public class IotController {
                             d.name() + " reads " + Math.round(in.value()) + "% moisture. Check the soil before watering.",
                             "soil:" + d.id() + ":" + LocalDate.now()));
         }
+    }
+
+    public record Sample(OffsetDateTime at, String metric, double value) {}
+
+    @GetMapping("/gardens/{gardenId}/devices/{id}/readings")
+    List<Sample> readings(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID gardenId, @PathVariable UUID id) {
+        access.require(Current.id(jwt), gardenId, Role.VIEWER);
+        return db.sql("select r.recorded_at as at, r.metric, r.value from sensor_readings r join iot_devices d on d.id = r.device_id "
+                + "where d.id = ? and d.garden_id = ? and r.recorded_at > now() - interval '7 days' order by r.recorded_at limit 2000")
+                .params(id, gardenId).query(Sample.class).list();
+    }
+
+    /** Fills a device marked as simulated with a made-up day of drying soil, for trying the screens without hardware. */
+    @PostMapping("/gardens/{gardenId}/devices/{id}/simulate")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void simulate(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID gardenId, @PathVariable UUID id) {
+        access.require(Current.id(jwt), gardenId, Role.OWNER);
+        if (db.sql("select count(*) from iot_devices where id = ? and garden_id = ? and simulated").params(id, gardenId)
+                .query(Integer.class).single() == 0) throw ApiException.bad("Only a simulated sensor can be given made-up readings");
+        db.sql("delete from sensor_readings where device_id = ?").param(id).update();
+        db.sql("""
+                insert into sensor_readings(device_id, metric, value, recorded_at)
+                select ?, m.metric, case m.metric when 'SOIL_MOISTURE' then 70 - (24 - h) * 1.1 + random() * 2
+                    when 'TEMPERATURE' then 24 + 6 * sin(h / 4.0) else greatest(0, 20000 * sin(h / 7.6)) end,
+                  now() - (24 - h) * interval '1 hour'
+                from generate_series(0, 24) h cross join (values ('SOIL_MOISTURE'),('TEMPERATURE'),('LIGHT')) m(metric)""")
+                .param(id).update();
+        db.sql("update iot_devices set last_seen_at = now() where id = ?").param(id).update();
     }
 
     /** Dry-out estimates from sensor trends, and how actual care compares with the schedule. */

@@ -15,6 +15,7 @@ export interface Species {
   nativeRange: string; sunlight: string; waterIntervalDays: number; difficulty: string; edible: boolean;
   pollinatorFriendly: boolean; toxicToPets: boolean | null; toxicToHumans: boolean | null;
   toxicityNote: string | null; sowMonths: string; description: string; reviewStatus: string;
+  minPotLitres?: number | null; fertilizeIntervalDays?: number | null; pruneIntervalDays?: number | null;
 }
 export interface Plant {
   id: string; gardenId: string; gardenName: string; speciesId: string | null; commonName: string | null;
