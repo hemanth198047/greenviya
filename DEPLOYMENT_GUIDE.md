@@ -22,6 +22,21 @@ All are off when unset.
 
 These must be passed to the `api` service (they are read from `.env` through `env_file`).
 
+## Optional settings added in 0.17.0 to 0.20.0
+| Variable | Effect |
+|---|---|
+| `MFA_KEY` | Encrypts two-step secrets. Without it the key comes from `JWT_SECRET`. Set it before people enrol. |
+| `ADMIN_MFA_REQUIRED=true` | Administrator screens need two-step sign-in. |
+| `AI_MODEL_<TASK>` | Another model for one task, for example `AI_MODEL_AGENT_SOIL`. |
+| `PLAN_PRICE_<PLAN>_MINOR` | Price in paise for `FAMILY`, `PROFESSIONAL`, `COMMUNITY`, `ENTERPRISE`. |
+| `AI_EMBEDDING_MODEL`, `_BASE_URL`, `_API_KEY` | Search by meaning. Needs pgvector. |
+| `GOOGLE_PLAY_PACKAGE`, `_SERVICE_EMAIL`, `_PRIVATE_KEY` | Verify Play subscriptions. |
+| `APPLE_BUNDLE_ID`, `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Verify App Store transactions. |
+| `STORE_PRODUCT_<PLAN>` | Store product id that grants a plan. |
+
+PostGIS and pgvector are optional. The application enables them if its database user may; otherwise have an
+administrator run `create extension postgis; create extension vector;` and restart.
+
 ## Backups
 `scripts/backup.sh <dir>` then `scripts/restore-check.sh <dump>`. Run both on a schedule and copy the results elsewhere.
 

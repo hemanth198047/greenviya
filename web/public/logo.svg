@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="Greenviya">
+  <path d="M16 62C14 34 32 14 64 14c2 30-16 48-44 48z" fill="#1f4d36"/>
+  <path d="M18 66c8-18 20-30 34-38" fill="none" stroke="#f7f4ec" stroke-width="3" stroke-linecap="round"/>
+  <text x="82" y="53" font-family="Georgia, serif" font-size="42" fill="#1f4d36">Greenviya</text>
+</svg>

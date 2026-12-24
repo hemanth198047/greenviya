@@ -1,29 +1,28 @@
 # What the brief asks for that is not built
-Updated on 24 Dec 2026 after batch 16, against `docs/MASTER_PROMPT.md`. A review by reading, not testing, so treat it
-as a minimum: a section not listed here can still fall short in detail. Nothing has been formally tested.
+Updated on 24 Dec 2026 after batch 20, against `docs/MASTER_PROMPT.md`. A review by reading, not testing, so treat it
+as a minimum. Nothing has been formally tested.
 
-## Not built
+## Not built, or only partly
 | Brief section | Missing |
 |---|---|
-| 30, 31 Agents | Separate agents with their own tools. There is one companion with lookups, and a task planner |
-| 41 Architecture | PostGIS and pgvector. Distances are computed in the application and search is plain text matching |
-| 42 AI | Choosing a model by task (there is a fallback only) |
-| 45 Security | Multi-factor sign-in for administrators; database encryption (left to the host); no security review |
-| 46 Internationalisation | Market prices in rupees only; only English, Hindi and Kannada |
-| 47 Monetisation | App store billing; checkout for family, professional, community and enterprise plans; collecting commission |
-| 49 Analytics | Retention measures |
+| 46 Languages | Tamil and Telugu cover navigation, sign-in and daily screens only. Spanish, French and German are not started. The brief places these in later phases |
+| 47 Monetisation | No purchase button inside the mobile app (the server can verify a store purchase). Commission is stated and recorded, not collected automatically |
 | 51 Testing | Only a starter set; no browser, device, accessibility, performance or payment tests |
-| 52 Phase 7 | An actual deployment; marketing assets |
+| 52 Phase 7 | An actual deployment; store screenshots and artwork beyond a logo, social card and landing page |
+| Mobile | Marketplace, projects other than tree inspections, organisations, designer and Green Kids are web only |
+| 45 Security | A self-review only (`docs/SECURITY_REVIEW.md`); no independent review |
 
 ## Built in a narrower form than the brief describes
-- Mobile app: most features from batches 11 to 16 are on the web only. Offline editing covers plant name and notes.
-- Onboarding details (climate, existing plants, space photos) are stored but not used by recommendations.
-- Home adds sections by persona; it does not have separate layouts.
+- Specialist assistants each get a fixed set of records; they do not choose tools themselves. Some agents in the
+  brief's list are covered by one assistant or by identification and health checks.
+- Home changes the order of sections by persona; it is not a separate layout for each.
+- Offline on mobile: records, plant edits, goal progress, lesson completion. Not messages or new goals.
 - Lesson videos are links to other sites. Green Kids has one character.
 - Sensors and watering requests have never met real hardware.
-- The plant catalogue is small and not expert reviewed. Encyclopedia entries beyond plants are empty until experts write them.
+- The plant catalogue is small and not expert reviewed.
 - The AI evaluation set is four wording checks.
 
 ## Needs the owner, not code
-AI, weather, push, email, Google, Razorpay, Pl@ntNet and eBird accounts and keys; hosting; Apple and Google developer
-accounts; lawyer review; botanist and ecologist review of content; named experts; native review of Hindi and Kannada.
+AI, embeddings, weather, push, email, Google, Razorpay, Pl@ntNet and eBird accounts and keys; hosting; Apple and Google
+developer accounts and product ids; lawyer review; botanist and ecologist review of content; named experts; native
+review of translations; approval of the store listing.

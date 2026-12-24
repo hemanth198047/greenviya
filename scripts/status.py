@@ -323,6 +323,17 @@ f('platform', 'App Store purchase check', 'Server verifies transactions before a
 f('platform', 'Store purchase reuse protection', 'A purchase applies to one account', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
 f('platform', 'Home layout by persona', 'Families, organisations and professionals see their sections first', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
 f('platform', 'Search index screen', 'Administrator control for the meaning index', status='Implemented', phase=19, fe="Implemented", be="Implemented", db="Implemented")
+f('web', 'Space photo reading', 'AI describes a photo of the space', status='Requires external configuration', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('web', 'Use light level from photo', 'The person accepts the suggested light for recommendations', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('mobile', 'Offline lesson completion', 'Queued and safe to repeat', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('mobile', 'Offline goal progress', 'Queued as an absolute number', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Two-step code guess limit', 'Wrong codes limited when turning it on or off', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Logo and social card', 'SVG artwork', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('web', 'Public landing page', '/welcome.html', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Store listing draft', 'docs/marketing/STORE_LISTING.md, needs owner approval', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Security self-review', 'docs/SECURITY_REVIEW.md, not independent', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Hindi and Kannada for newest screens', 'Machine drafted', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f('platform', 'Tamil and Telugu core screens', 'Machine drafted; navigation, sign-in and daily screens only', status='In progress', phase=20, fe="Implemented", be="Implemented", db="Implemented")
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0 (24 Dec 2026)
+- Space photo reading; offline lesson and goal progress on mobile; guess limit on two-step codes.
+- Logo, social card, landing page, store listing draft, security self-review.
+- Hindi and Kannada for the newest screens; Tamil and Telugu for the core screens (machine drafted).
+Not formally tested.
+
 ## 0.19.0 (24 Dec 2026)
 - PostGIS and pgvector used when the database allows; search by meaning with a configured embeddings service.
 - Seller currencies; online payment stays rupee-only.

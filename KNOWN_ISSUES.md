@@ -4,7 +4,7 @@
 - Losing `FILE_ENCRYPTION_KEY` makes encrypted files unreadable; there is no key rotation.
 - A watering request reaches a device at most once. Greenviya cannot confirm what the hardware did.
 - NFC tag writing works only in browsers with Web NFC and has not been tried on a phone.
-- The batch 11 to 16 web screens have not been opened in a browser.
+- The web screens from batch 11 onwards have not been opened in a browser; the newer mobile screens have not run on a device.
 - Hindi and Kannada added in batch 16 are machine drafted; some text built from variables stays in English.
 - Automated tests cover only a small part of the features; formal testing has not started.
 - Care and dashboard requests can call the weather provider once per garden location when the cache is cold.
@@ -14,7 +14,7 @@
 - Age is self-declared (18 or older); nothing verifies it and there is no parental-consent path. Get legal advice before a public launch.
 - Project impact figures are reported by the project; a "checked" review is by a second person the lead chose.
 - Payments have never run against Razorpay, and no seller payout exists. Do not enable them for third-party sellers without split settlement and legal review.
-- Administrators have no multi-factor sign-in.
+- Two-step sign-in is optional for administrators unless `ADMIN_MFA_REQUIRED=true`.
 - Site areas are estimates and self-intersecting boundaries are not rejected.
 - When a project lead deletes their account and no manager remains, another team member (possibly the checker) becomes lead.
 - Removing content by auto-hide needs a site moderator screen (batch 5) to review places and observations.
@@ -27,3 +27,6 @@
 - Email links, Google sign-in and Plus purchase have only been exercised against local stand-ins or not at all.
 - Email is sent once, in the background, with no retry or bounce handling.
 - Subscription payment records are deleted with the account; check tax record-keeping duties before selling Plus.
+- Google Play and App Store purchase checks have never run against Apple or Google, and refunds or renewals are not pushed to the server.
+- Search by meaning has only run against a stand-in embeddings service. Rebuild the index after content changes.
+- See `docs/SECURITY_REVIEW.md` for security gaps.

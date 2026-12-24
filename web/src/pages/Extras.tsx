@@ -16,6 +16,17 @@ export function ThemeChoice() {
     {THEMES.map((x) => <option key={x} value={x}>{x === 'contrast' ? t('High contrast') : label(x.toUpperCase())}</option>)}</select></Field>;
 }
 
+function ReadPhoto({ id }: { id: string }) {
+  const [r, setR] = useState<{ sunlight: string | null; observations: string[]; ideas: string[] }>();
+  const [saved, setSaved] = useState(false);
+  return <>
+    <button className="ghost" onClick={() => api<typeof r>(`/me/space/photos/${id}/read`, 'POST').then(setR).catch(fail)}>{t('What can AI see here?')}</button>
+    {r && <><ul>{[...r.observations, ...r.ideas].map((x) => <li key={x}>{x}</li>)}</ul>
+      {r.sunlight && <button disabled={saved} onClick={() => api('/me/space/light', 'PUT', { sunlight: r.sunlight }).then(() => setSaved(true)).catch(fail)}>{saved ? t('Saved') : `${t('Use this light level')}: ${label(r.sunlight)}`}</button>}
+      <small className="muted">{t('AI advice; check important points.')}</small></>}
+  </>;
+}
+
 export function SpaceSection() {
   const s = useLoad(() => api<{ climate: string | null; existingPlants: string | null; photos: string[] }>('/me/space'), []);
   return (
@@ -26,7 +37,7 @@ export function SpaceSection() {
           <Field label={t('Plants you already have')}><textarea name="existingPlants" maxLength={1000} defaultValue={s.data!.existingPlants ?? ''} /></Field>
         </Form>
         <div className="cards">{s.data!.photos.map((id) => <figure key={id} className="card"><AuthImage path={`/me/space/photos/${id}`} alt={t('Your space')} />
-          <button className="link" onClick={() => api(`/me/space/photos/${id}`, 'DELETE').then(s.reload).catch(fail)}>{t('Delete')}</button></figure>)}</div>
+          <button className="link" onClick={() => api(`/me/space/photos/${id}`, 'DELETE').then(s.reload).catch(fail)}>{t('Delete')}</button><ReadPhoto id={id} /></figure>)}</div>
         <Field label={t('Add a photo of your space (up to five)')}><input type="file" accept="image/*" onChange={async (e) => {
           const file = e.target.files?.[0];
           if (file) await api('/me/space/photos', 'POST', await prepareImage(file)).then(s.reload).catch(fail);

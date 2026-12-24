@@ -18,6 +18,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -52,6 +53,19 @@ public class GoalController {
         access.require(Current.id(jwt), gardenId, Role.EDITOR);
         db.sql("insert into garden_goals(garden_id, title, target, due_on) values (?,?,?,?)")
                 .params(gardenId, g.title(), g.target(), g.dueOn()).update();
+    }
+
+    record At(@Min(0) @Max(100000) int value) {}
+
+    /** Sets the number reached. Sending it twice is harmless, which offline use needs. */
+    @PutMapping("/{id}/progress")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void reached(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID gardenId, @PathVariable UUID id, @Valid @RequestBody At in) {
+        access.require(Current.id(jwt), gardenId, Role.EDITOR);
+        if (db.sql("update garden_goals set progress = least(target, ?) where id = ? and garden_id = ?")
+                .params(in.value(), id, gardenId).update() == 0) {
+            throw ApiException.notFound("Goal");
+        }
     }
 
     @PostMapping("/{id}/progress")

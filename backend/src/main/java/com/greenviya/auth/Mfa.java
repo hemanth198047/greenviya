@@ -25,9 +25,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class Mfa {
     private final JdbcClient db;
     private final SecretKeySpec key;
+    private final LoginThrottle throttle;
 
-    public Mfa(JdbcClient db, AppProperties props, @Value("${MFA_KEY:}") String mfaKey) {
+    public Mfa(JdbcClient db, AppProperties props, LoginThrottle throttle, @Value("${MFA_KEY:}") String mfaKey) {
         this.db = db;
+        this.throttle = throttle;
         // Changing whichever secret is used here turns existing enrolments unreadable.
         String source = mfaKey.isBlank() ? "mfa:" + props.security().jwtSecret() : mfaKey;
         try {
@@ -51,7 +53,7 @@ public class Mfa {
 
     @Transactional
     public List<String> confirm(UUID user, String code) {
-        if (enabled(user) || !totp(user, code)) throw ApiException.bad("That code is not right");
+        if (enabled(user) || !guarded(user, () -> totp(user, code))) throw ApiException.bad("That code is not right");
         db.sql("update users set mfa_enabled = true where id = ?").param(user).update();
         var random = new SecureRandom();
         var codes = new ArrayList<String>();
@@ -67,9 +69,18 @@ public class Mfa {
     }
 
     public void disable(UUID user, String code) {
-        if (!accepts(user, code)) throw ApiException.bad("That code is not right");
+        if (!guarded(user, () -> accepts(user, code))) throw ApiException.bad("That code is not right");
         db.sql("update users set mfa_enabled = false, mfa_secret = null where id = ?").param(user).update();
         db.sql("delete from mfa_recovery_codes where user_id = ?").param(user).update();
+    }
+
+    /** Six digits can be guessed, so wrong answers are counted here as they are at sign-in. */
+    private boolean guarded(UUID user, java.util.function.BooleanSupplier check) {
+        String who = "mfa:" + user;
+        throttle.check(who);
+        boolean right = check.getAsBoolean();
+        if (right) throttle.succeeded(who); else throttle.failed(who);
+        return right;
     }
 
     /** An authenticator code that has not been used before, or an unused recovery code. */

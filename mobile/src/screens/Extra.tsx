@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Alert, Text } from 'react-native';
 import { api } from '../api';
 import { t } from '../i18n';
-import { useCached } from '../offline';
+import { newRef, record, useCached } from '../offline';
 import { Button, Card, Chips, Input, Screen, nice, today, useAction, useTheme } from '../ui';
 
 type Back = { back: () => void };
@@ -66,7 +66,8 @@ function CourseView({ id, back }: Back & { id: string }) {
     <Screen title={d?.course.title ?? t('Learn')} back={back} note={message || detail.note} loading={detail.loading} onRefresh={detail.reload}>
       {d?.lessons.map((l) => <Card key={l.id} title={l.title} lines={[l.body]}>
         <Button quiet title={l.completed ? t('Completed') : t('Mark as read')} disabled={busy || l.completed} onPress={() => run(async () => {
-          await api(`/academy/lessons/${l.id}/complete`, 'PUT');
+          const how = await record({ ref: newRef(), path: `/academy/lessons/${l.id}/complete`, method: 'PUT', body: {}, label: l.title });
+          if (how === 'queued') return t('Saved on this phone; it will be sent later.');
           await detail.reload();
         })} />
       </Card>)}
@@ -110,11 +111,14 @@ function GoalList({ gardenId }: { gardenId: string }) {
   const [title, setTitle] = useState('');
   const [target, setTarget] = useState('1');
   const { message, busy, run } = useAction();
-  const act = (path: string, body: unknown) => run(async () => { await api(path, 'POST', body); await list.reload(); });
   return <>
     {!!(message || list.note) && <Card title={message || list.note} />}
     {list.data?.map((g) => <Card key={g.id} title={g.title} lines={[`${g.progress}/${g.target}`, day(g.dueOn)]}>
-      <Button quiet title="+1" disabled={busy || g.progress >= g.target} onPress={() => act(`/gardens/${gardenId}/goals/${g.id}/progress`, { by: 1 })} />
+      <Button quiet title="+1" disabled={busy || g.progress >= g.target} onPress={() => run(async () => {
+        const how = await record({ ref: newRef(), path: `/gardens/${gardenId}/goals/${g.id}/progress`, method: 'PUT', body: { value: g.progress + 1 }, label: g.title });
+        if (how === 'queued') return t('Saved on this phone; it will be sent later.');
+        await list.reload();
+      })} />
     </Card>)}
     <Input label={t('New goal')} value={title} onChangeText={setTitle} maxLength={150} />
     <Input label={t('Target number')} value={target} onChangeText={setTarget} keyboardType="number-pad" />

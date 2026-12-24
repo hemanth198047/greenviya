@@ -5,6 +5,7 @@ export function PrivacyPage() {
   return (
     <main className="auth legal" id="content">
       <h1>Privacy policy</h1>
+      <p>If this server uses them: photos of your space are sent to the AI service only when you ask for them to be read; search by meaning sends your question to an embeddings service; an in-app purchase is checked with Apple or Google. Two-step sign-in keeps an encrypted key.</p>
       <p className="advice">{DRAFT}</p>
       <h2>What is stored</h2>
       <p>Your email address, display name and password hash; the household details you choose to give; your gardens, plants, care records, photos, journal and observations; posts, orders and volunteering records if you use those features.</p>

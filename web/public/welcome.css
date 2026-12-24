@@ -1,0 +1,6 @@
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:#f7f4ec;color:#1d2a22}
+main{max-width:720px;margin:0 auto;padding:32px 20px}
+img{max-width:260px;height:auto}
+h1,h2{color:#1f4d36;line-height:1.25}
+a.go{display:inline-block;background:#1f4d36;color:#fbf9f3;padding:12px 24px;border-radius:999px;text-decoration:none}
+@media (prefers-color-scheme:dark){body{background:#101713;color:#e9ede6}h1,h2{color:#9fcf9a}a.go{background:#9fcf9a;color:#0d1f14}img{filter:brightness(1.9)}}

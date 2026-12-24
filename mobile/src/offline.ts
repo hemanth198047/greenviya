@@ -9,6 +9,8 @@ import { ApiError, api } from './api';
 export interface Pending {
   ref: string; path: string; body: Record<string, unknown>; label: string;
   photo?: string; photoPath?: string; problem?: string;
+  /** POST unless the action is a PUT that is safe to repeat. */
+  method?: string;
 }
 const QUEUE = 'gv:queue', CACHE = 'gv:cache:', OWNER = 'gv:owner';
 
@@ -39,7 +41,7 @@ async function deliver(item: Pending) {
     await api(item.path, 'POST', photoForm(item.photo, item.ref));
     return;
   }
-  const made = await api<{ id?: string } | undefined>(item.path, 'POST', item.body);
+  const made = await api<{ id?: string } | undefined>(item.path, item.method ?? 'POST', item.body);
   if (item.photo && item.photoPath && made?.id) {
     try {
       await api(item.photoPath.replace('{id}', made.id), 'POST', photoForm(item.photo, item.ref));
