@@ -5,6 +5,7 @@ import { LANGUAGES, language } from '../i18n';
 import { discard, overwrite, pending, sync, useCached, type Pending } from '../offline';
 import { enablePush } from '../push';
 import { Button, Card, Input, Screen, nice, useAction } from '../ui';
+import { Around, Assistants, Goals, Learn, Messages, Security, Sensors, Suggestions, Volunteering } from './Extra';
 import { Inspections, Journal, Observe } from './Field';
 import { t } from '../i18n';
 
@@ -57,7 +58,10 @@ function Waiting({ back }: { back: () => void }) {
 
 const WEB = process.env.EXPO_PUBLIC_WEB_URL ?? 'http://10.0.2.2:5173';
 
-const PAGES = { journal: ['Journal', Journal], observe: ['Observe nature', Observe], plants: ['Plant encyclopedia', Plants], trees: ['Tree inspections', Inspections], alerts: ['Alerts', Alerts], waiting: ['Waiting to send', Waiting] } as const;
+const PAGES = { journal: ['Journal', Journal], observe: ['Observe nature', Observe], plants: ['Plant encyclopedia', Plants], trees: ['Tree inspections', Inspections], alerts: ['Alerts', Alerts], waiting: ['Waiting to send', Waiting],
+  around: ['Around you', Around], suggest: ['Plants suggested for you', Suggestions], assistants: ['Specialist assistants', Assistants],
+  messages: ['Messages', Messages], learn: ['Learn', Learn], volunteering: ['My volunteering', Volunteering],
+  goals: ['Garden goals', Goals], sensors: ['Sensors', Sensors], security: ['Two-step sign-in', Security] } as const;
 
 function DeleteAccount({ back, onDeleted }: { back: () => void; onDeleted: () => void }) {
   const [password, setPassword] = useState('');

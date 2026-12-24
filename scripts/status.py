@@ -303,6 +303,16 @@ f("platform", 'Retention figures', 'Week 2 and week 5 activity for consented acc
 f("platform", 'Climate in recommendations', 'Climate from onboarding affects plant suggestions', phase=17, fe="Implemented", be="Implemented", db="Implemented")
 f("platform", 'Existing plants in recommendations', 'Plants already owned are marked and ranked lower', phase=17, fe="Implemented", be="Implemented", db="Implemented")
 f("platform", 'Mobile two-step sign-in', 'Code entry on the mobile sign-in screen', phase=17, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: around you', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: plant suggestions', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: specialist assistants', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: messages', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: courses and quizzes', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: volunteering record', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: garden goals', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: sensor readings', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: two-step sign-in settings', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
+f("mobile", 'Mobile: add proposed tasks and see plan', "Screen in the Expo app; typechecked, not run on a device", phase=18, fe="Implemented", be="Implemented", db="Implemented")
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

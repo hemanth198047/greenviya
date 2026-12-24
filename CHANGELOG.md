@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.0 (24 Dec 2026)
+- Mobile app: around you, plant suggestions, specialist assistants, messages, courses, volunteering record, garden goals, sensors, two-step sign-in.
+Typechecked only; not run on a device.
+
 ## 0.17.0 (24 Dec 2026)
 - Two-step sign-in with authenticator codes and recovery codes; `ADMIN_MFA_REQUIRED` for administrators.
 - Ten specialist assistants, each limited to the records its job needs.
