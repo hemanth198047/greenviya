@@ -54,6 +54,11 @@ public class ProfileController {
                 .orElseThrow(() -> ApiException.notFound("Profile"));
     }
 
+    @GetMapping("/id")
+    Map<String, java.util.UUID> id(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("id", Current.id(jwt));
+    }
+
     /** Saving the profile also completes onboarding. */
     @PutMapping
     Profile update(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Update u) {

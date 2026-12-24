@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.0 (24 Dec 2026)
+Batch 3: groups, posts, following, moderation, apartment proposals, task board and gardening days, shared expenses and
+shelf, nature places and maps, biodiversity observations with location protection, community identification, checklist,
+Nature Academy, first Green Kids activities.
 ## 0.2.0 (24 Dec 2026)
 Batch 2: photo timeline, AI gateway with consent and quotas, plant identification, companion, health triage,
 recommendations, harvests and expenses, soil and compost, impact totals, data export and account deletion, QR

@@ -46,6 +46,26 @@ f("account", "Data export and account deletion", "JSON export; permanent deletio
 f("plants", "Plant QR labels", "QR code opening the authorised profile", db="Not required", be="Not required")
 f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Type-checked only; never run on a device", "No camera, offline or push"])
 
+# ---- Batch 3
+def b3(module, feature, desc, issues=(), **kw):
+    f(module, feature, desc, phase=3, issues=issues, **kw)
+
+b3("community", "Green Community", "Public and private groups, roles and join codes", ["No group photos or challenges"])
+b3("community", "Posts and replies", "Updates, questions, announcements, exchange posts, helpful marks", ["Text only; no photos; no editing"])
+b3("community", "Following and feed", "Follow members and filter the feed", ["No public profiles or expert verification"])
+b3("community", "Moderation and safety", "Report, block, ban, auto-hide, anti-spam limits", ["No site-wide moderator screen yet", "No age gate at registration"])
+b3("community", "Apartment gardening", "Proposals, votes and recorded approvals", ["No proposal photos or plans"])
+b3("community", "Collaborative garden management", "Task board and gardening days with RSVP", ["No group announcements by notification"])
+b3("community", "Shared expenses", "Record who paid what", ["No split or settlement calculation"])
+b3("community", "Tool and seed shelf", "Offer, borrow and return", [])
+b3("explore", "Nature discovery", "Places with search, filters, distance, favourites and visits", ["User submitted, unverified", "No place photos"])
+b3("explore", "Interactive maps", "Map of places and observations", ["Needs a tile provider (VITE_MAP_TILE_URL)"], status="Requires external configuration", integ="Requires external configuration", deps=["Map tile provider"], be="Not required", db="Not required")
+b3("biodiversity", "Biodiversity observations", "Private or shared records with photo and protected locations", ["Short sensitive-species list", "No citizen science export or AI identification"])
+b3("biodiversity", "Community identification", "Suggestions and agreement counts", ["No expert verification"])
+b3("biodiversity", "Checklist and seasonal trends", "Personal checklist and monthly counts", [])
+b3("academy", "Nature Academy", "Courses, lessons, quizzes, progress and certificates", ["Three short unreviewed courses", "No video or authoring tool"])
+b3("kids", "Green Kids", "Memory game, quiz, scavenger hunt, seed activity", ["No child profiles or parent/teacher controls; the rest of the app stays reachable"], status="In progress", be="Not started", db="Not started", remaining="Child profiles, parental controls, more activities")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",
@@ -55,8 +75,7 @@ DONE = {x["feature"] for x in F}
 for phase, names in {
     1: ["Photo upload", "Plant identification", "AI companion", "Android application foundation", "Offline sync", "Push notifications"],
     2: ["Plant health assessment", "Plant recommendations", "Garden designer", "Kitchen gardening and harvests", "Soil and composting", "Nature encyclopedia", "Subscription foundation"],
-    3: ["Green Community", "Apartment gardening", "Nature discovery", "Biodiversity observations", "Collaborative garden management", "Nature Academy", "Green Kids"],
-    4: ["Environmental projects", "Forest Builder", "Tree lifecycle management", "Volunteer management", "Impact dashboard", "GIS capabilities", "Organization dashboards", "School modules"],
+        4: ["Environmental projects", "Forest Builder", "Tree lifecycle management", "Volunteer management", "Impact dashboard", "GIS capabilities", "Organization dashboards", "School modules"],
     5: ["Marketplace", "Nursery portal", "Professional services", "Payments", "Corporate CSR and NGO", "Admin portal", "Product analytics"],
     6: ["Smart Garden IoT", "Advanced AI agents", "Voice companion", "3D visualization", "Predictive intelligence", "Localization", "iOS application"],
 }.items():

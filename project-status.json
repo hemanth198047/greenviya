@@ -1,6 +1,6 @@
 {
   "product": "Greenviya",
-  "lastUpdated": "2026-12-24T12:14:32+00:00",
+  "lastUpdated": "2026-12-24T12:46:55+00:00",
   "features": [
     {
       "module": "auth",
@@ -22,7 +22,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "onboarding",
@@ -43,7 +43,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "profile",
@@ -62,7 +62,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "gardens",
@@ -83,7 +83,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "gardens",
@@ -104,7 +104,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "species",
@@ -125,7 +125,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "plants",
@@ -146,7 +146,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "plants",
@@ -165,7 +165,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "care",
@@ -184,7 +184,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "care",
@@ -203,7 +203,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "weather",
@@ -224,7 +224,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "journal",
@@ -243,7 +243,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "notifications",
@@ -264,7 +264,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "dashboard",
@@ -283,7 +283,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "web",
@@ -304,7 +304,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "photos",
@@ -327,7 +327,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "ai",
@@ -350,7 +350,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "ai",
@@ -373,7 +373,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "ai",
@@ -397,7 +397,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "health",
@@ -419,7 +419,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "recommend",
@@ -440,7 +440,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "growing",
@@ -461,7 +461,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "growing",
@@ -482,7 +482,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "impact",
@@ -503,7 +503,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "account",
@@ -525,7 +525,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "plants",
@@ -544,7 +544,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "mobile",
@@ -566,7 +566,324 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Green Community",
+      "description": "Public and private groups, roles and join codes",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No group photos or challenges"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Posts and replies",
+      "description": "Updates, questions, announcements, exchange posts, helpful marks",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Text only; no photos; no editing"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Following and feed",
+      "description": "Follow members and filter the feed",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No public profiles or expert verification"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Moderation and safety",
+      "description": "Report, block, ban, auto-hide, anti-spam limits",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No site-wide moderator screen yet",
+        "No age gate at registration"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Apartment gardening",
+      "description": "Proposals, votes and recorded approvals",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No proposal photos or plans"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Collaborative garden management",
+      "description": "Task board and gardening days with RSVP",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No group announcements by notification"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Shared expenses",
+      "description": "Record who paid what",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No split or settlement calculation"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "community",
+      "feature": "Tool and seed shelf",
+      "description": "Offer, borrow and return",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "explore",
+      "feature": "Nature discovery",
+      "description": "Places with search, filters, distance, favourites and visits",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "User submitted, unverified",
+        "No place photos"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "explore",
+      "feature": "Interactive maps",
+      "description": "Map of places and observations",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Requires external configuration",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Not required",
+      "databaseStatus": "Not required",
+      "integrationStatus": "Requires external configuration",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [
+        "Map tile provider"
+      ],
+      "knownIssues": [
+        "Needs a tile provider (VITE_MAP_TILE_URL)"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "biodiversity",
+      "feature": "Biodiversity observations",
+      "description": "Private or shared records with photo and protected locations",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Short sensitive-species list",
+        "No citizen science export or AI identification"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "biodiversity",
+      "feature": "Community identification",
+      "description": "Suggestions and agreement counts",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No expert verification"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "biodiversity",
+      "feature": "Checklist and seasonal trends",
+      "description": "Personal checklist and monthly counts",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "academy",
+      "feature": "Nature Academy",
+      "description": "Courses, lessons, quizzes, progress and certificates",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Three short unreviewed courses",
+        "No video or authoring tool"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
+    },
+    {
+      "module": "kids",
+      "feature": "Green Kids",
+      "description": "Memory game, quiz, scavenger hunt, seed activity",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "In progress",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Not started",
+      "databaseStatus": "Not started",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No child profiles or parent/teacher controls; the rest of the app stays reachable"
+      ],
+      "remainingWork": "Child profiles, parental controls, more activities",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "offline-sync",
@@ -585,7 +902,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "push-notifications",
@@ -604,7 +921,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "garden-designer",
@@ -623,7 +940,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "nature-encyclopedia",
@@ -642,7 +959,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "subscription-foundation",
@@ -661,140 +978,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "green-community",
-      "feature": "Green Community",
-      "description": "Green Community",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "apartment-gardening",
-      "feature": "Apartment gardening",
-      "description": "Apartment gardening",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "nature-discovery",
-      "feature": "Nature discovery",
-      "description": "Nature discovery",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "biodiversity-observations",
-      "feature": "Biodiversity observations",
-      "description": "Biodiversity observations",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "collaborative-garden-management",
-      "feature": "Collaborative garden management",
-      "description": "Collaborative garden management",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "nature-academy",
-      "feature": "Nature Academy",
-      "description": "Nature Academy",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
-    },
-    {
-      "module": "green-kids",
-      "feature": "Green Kids",
-      "description": "Green Kids",
-      "phase": 3,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "environmental-projects",
@@ -813,7 +997,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "forest-builder",
@@ -832,7 +1016,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "tree-lifecycle-management",
@@ -851,7 +1035,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "volunteer-management",
@@ -870,7 +1054,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "gis-capabilities",
@@ -889,7 +1073,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "organization-dashboards",
@@ -908,7 +1092,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "school-modules",
@@ -927,7 +1111,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "marketplace",
@@ -946,7 +1130,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "nursery-portal",
@@ -965,7 +1149,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "professional-services",
@@ -984,7 +1168,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "payments",
@@ -1003,7 +1187,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "corporate-csr-and-ngo",
@@ -1022,7 +1206,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "admin-portal",
@@ -1041,7 +1225,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "product-analytics",
@@ -1060,7 +1244,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "smart-garden-iot",
@@ -1079,7 +1263,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "advanced-ai-agents",
@@ -1098,7 +1282,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "voice-companion",
@@ -1117,7 +1301,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "3d-visualization",
@@ -1136,7 +1320,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "predictive-intelligence",
@@ -1155,7 +1339,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "localization",
@@ -1174,7 +1358,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     },
     {
       "module": "ios-application",
@@ -1193,7 +1377,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:14:32+00:00"
+      "lastUpdated": "2026-12-24T12:46:55+00:00"
     }
   ]
 }

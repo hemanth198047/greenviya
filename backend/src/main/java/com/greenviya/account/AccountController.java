@@ -60,6 +60,18 @@ public class AccountController {
         sections.put("notifications", "select * from notifications where user_id = :u");
         sections.put("companionMessages", "select role, content, created_at from ai_messages where user_id = :u");
 
+        sections.put("groupMemberships", "select group_id, role, joined_at from group_members where user_id = :u");
+        sections.put("posts", "select group_id, kind, body, created_at from posts where author_id = :u");
+        sections.put("comments", "select post_id, body, created_at from comments where author_id = :u");
+        sections.put("follows", "select followed_id from follows where follower_id = :u");
+        sections.put("blocks", "select blocked_id from blocks where blocker_id = :u");
+        sections.put("observations", "select * from observations where user_id = :u");
+        sections.put("identifications", "select observation_id, name from identifications where user_id = :u");
+        sections.put("placesAdded", "select * from places where created_by = :u");
+        sections.put("placeVisits", "select * from place_visits where user_id = :u");
+        sections.put("lessonProgress", "select * from lesson_progress where user_id = :u");
+        sections.put("quizAttempts", "select * from quiz_attempts where user_id = :u");
+
         UUID me = Current.id(jwt);
         StringBuilder out = new StringBuilder("{");
         sections.forEach((name, query) -> {
@@ -86,6 +98,20 @@ public class AccountController {
         if (!passwords.matches(d.password(), hash)) throw ApiException.bad("Password is incorrect");
         List<UUID> owned = db.sql(MY_GARDENS).param("u", me).query(UUID.class).list();
         owned.forEach(g -> db.sql("delete from gardens where id = ?").param(g).update());
+        // Hand owned groups to the longest-standing moderator or member; delete groups left empty.
+        List<UUID> groups = db.sql("select group_id from group_members where user_id = ? and role = 'OWNER'")
+                .param(me).query(UUID.class).list();
+        for (UUID group : groups) {
+            var heir = db.sql("select user_id from group_members where group_id = ? and user_id <> ? "
+                    + "order by (role = 'MODERATOR') desc, joined_at limit 1").params(group, me).query(UUID.class).optional();
+            if (heir.isPresent()) {
+                db.sql("update group_members set role = 'OWNER' where group_id = ? and user_id = ?")
+                        .params(group, heir.get()).update();
+            } else {
+                db.sql("delete from groups where id = ?").param(group).update();
+            }
+        }
+        db.sql("update shared_items set borrower_id = null where borrower_id = ?").param(me).update();
         db.sql("delete from users where id = ?").param(me).update();
         audit.log(me, "ACCOUNT_DELETED", null);
     }
