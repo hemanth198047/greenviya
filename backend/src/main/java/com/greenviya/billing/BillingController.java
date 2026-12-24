@@ -54,6 +54,11 @@ public class BillingController {
                 .query(Boolean.class).single()) {
             throw ApiException.bad("Your account already has Plus with no end date");
         }
+        // Buying Plus would replace a plan an administrator gave, so it is not offered on top of one.
+        if (db.sql("select plan not in ('FREE','PLUS') and (plan_expires_at is null or plan_expires_at > now()) from users where id = ?")
+                .param(me).query(Boolean.class).single()) {
+            throw ApiException.bad("Your account already has a larger plan");
+        }
         var open = db.sql("select url from subscription_payments where user_id = ? and status = 'CREATED' "
                 + "and amount_minor = ? and created_at > now() - interval '1 day' order by created_at desc limit 1")
                 .params(me, priceMinor).query(String.class).optional();

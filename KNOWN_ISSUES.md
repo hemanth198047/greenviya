@@ -1,5 +1,11 @@
 # Known issues
 - The brief is not fully built. See `docs/BRIEF_GAPS.md`.
+- S3 storage, ClamAV, AI fallback, Pl@ntNet, iNaturalist and eBird have never run against the real services.
+- Losing `FILE_ENCRYPTION_KEY` makes encrypted files unreadable; there is no key rotation.
+- A watering request reaches a device at most once. Greenviya cannot confirm what the hardware did.
+- NFC tag writing works only in browsers with Web NFC and has not been tried on a phone.
+- The batch 11 to 16 web screens have not been opened in a browser.
+- Hindi and Kannada added in batch 16 are machine drafted; some text built from variables stays in English.
 - Automated tests cover only a small part of the features; formal testing has not started.
 - Care and dashboard requests can call the weather provider once per garden location when the cache is cold.
 - Care engine weather adjustment applies when a task is completed; earlier due dates do not move on forecast changes.

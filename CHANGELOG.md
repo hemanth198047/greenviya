@@ -1,4 +1,8 @@
 # Changelog
+## 0.16.1 (24 Dec 2026)
+NFC tag writing, composting and water guides, Plus checkout no longer replaces a larger plan, Hindi and Kannada for the
+new screens, updated documentation.
+
 ## 0.16.0 (24 Dec 2026)
 Batch 16: encrypted and S3 storage, virus scanning, request log, backup and restore check, HTTPS deployment files, AI
 fallback, cache, cost estimate, evaluation set and settings, staff roles, offline plant edits, Pl@ntNet, sightings,

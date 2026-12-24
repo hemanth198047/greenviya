@@ -19,6 +19,18 @@ async function download(projectId: string) {
   URL.revokeObjectURL(url);
 }
 
+/** Puts the same address as the QR label on an NFC sticker. Only browsers with Web NFC offer this (Chrome on Android). */
+async function writeTag(projectId: string, tag: string) {
+  const NDEFReader = (window as unknown as { NDEFReader: new () => { write(m: { records: { recordType: string; data: string }[] }): Promise<void> } }).NDEFReader;
+  try {
+    alert(tr('Hold the tag to the back of the phone.'));
+    await new NDEFReader().write({ records: [{ recordType: 'url', data: `${location.origin}/projects/${projectId}?tree=${encodeURIComponent(tag)}` }] });
+    alert(tr('Tag written.'));
+  } catch (e) {
+    alert((e as Error).message);
+  }
+}
+
 /** Printable QR labels. Scanning one opens that tree for someone who may see it. */
 function Labels({ projectId, trees }: { projectId: string; trees: Tree[] }) {
   const [labels, setLabels] = useState<{ tag: string; species: string; src: string }[]>([]);
@@ -33,6 +45,8 @@ function Labels({ projectId, trees }: { projectId: string; trees: Tree[] }) {
       <div className="actions">
         <button className="ghost" onClick={make}>{tr('Make QR labels')}{trees.length > 100 ? ' (first 100)' : ''}</button>
         {labels.length > 0 && <button onClick={() => window.print()}>{tr('Print')}</button>}
+        {'NDEFReader' in window && trees.length > 0 && <select aria-label={tr('Write an NFC tag')} value="" onChange={(e) => writeTag(projectId, e.target.value)}>
+          <option value="">{tr('Write an NFC tag')}</option>{trees.slice(0, 100).map((x) => <option key={x.tag} value={x.tag}>{x.tag}</option>)}</select>}
       </div>
       {labels.length > 0 && <div className="labels">{labels.map((l) => (
         <figure key={l.tag}><img src={l.src} alt={`QR label for ${l.tag}`} width="120" height="120" /><figcaption><strong>{l.tag}</strong> {l.species}</figcaption></figure>

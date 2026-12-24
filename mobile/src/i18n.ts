@@ -65,6 +65,9 @@ const WORDS: Record<string, [hi: string, kn: string]> = {
   'This permanently deletes your account, the gardens you own and everything in them. It cannot be undone.': ['इससे आपका खाता, आपके बगीचे और उनमें सब कुछ हमेशा के लिए मिट जाएगा। इसे वापस नहीं किया जा सकता।', 'ಇದು ನಿಮ್ಮ ಖಾತೆ, ನಿಮ್ಮ ತೋಟಗಳು ಮತ್ತು ಅವುಗಳಲ್ಲಿರುವ ಎಲ್ಲವನ್ನೂ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ. ಹಿಂಪಡೆಯಲಾಗದು.'],
   'Cancel': ['रद्द करें', 'ರದ್ದುಮಾಡಿ'],
   'Language': ['भाषा', 'ಭಾಷೆ'],
+  "Nickname": ["उपनाम", "ಅಡ್ಡಹೆಸರು"],
+  "Save notes": ["टिप्पणियाँ सहेजें", "ಟಿಪ್ಪಣಿ ಉಳಿಸಿ"],
+  "Keep my version": ["मेरा संस्करण रखें", "ನನ್ನ ಆವೃತ್ತಿ ಉಳಿಸಿ"],
 };
 
 let current = 'en';
