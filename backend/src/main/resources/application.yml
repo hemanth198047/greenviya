@@ -31,3 +31,11 @@ app:
     base-url: ${WEATHER_BASE_URL:https://api.open-meteo.com}
     api-key: ${WEATHER_API_KEY:}
     cache-minutes: 60
+  storage-dir: ${STORAGE_DIR:data/uploads}
+  ai:
+    # anthropic | openai (any OpenAI-compatible server, including Ollama) | none
+    provider: ${AI_PROVIDER:none}
+    base-url: ${AI_BASE_URL:}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:}
+    daily-limit: ${AI_DAILY_LIMIT:20}

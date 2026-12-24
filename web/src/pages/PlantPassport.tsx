@@ -2,6 +2,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import type { Passport } from '../types';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
+import { EditPlant, Harvest, Health, Photos, Qr } from './PlantExtras';
 
 export function PlantPage() {
   const { id } = useParams();
@@ -24,6 +25,10 @@ export function PlantPage() {
             <dt>Nursery</dt><dd>{p.sourceNursery ?? '—'}</dd>
             <dt>Cost</dt><dd>{p.purchaseCost ?? '—'}</dd>
           </dl>
+          <EditPlant passport={data!} onSaved={reload} />
+          <Photos plantId={p.id} />
+          <Health plantId={p.id} />
+          <Harvest plantId={p.id} />
           <section><h2>Care schedule</h2>
             <ul className="list">{schedules.map((s) => <li key={s.id}><strong>{label(s.careType)} · {date(s.nextDue)}</strong><small>{s.reason}</small></li>)}</ul>
           </section>
@@ -47,6 +52,7 @@ export function PlantPage() {
               </Form>
             </details>
           </section>
+          <Qr plantId={p.id} />
           <button className="danger" onClick={async () => {
             if (confirm('Delete this plant and its history? This cannot be undone.')) { await api(`/plants/${id}`, 'DELETE'); nav(`/gardens/${p.gardenId}`); }
           }}>Delete plant</button>

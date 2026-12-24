@@ -17,11 +17,13 @@ Greenviya is a plant, garden and nature-restoration platform. "Grow Life. Restor
 ## Layout
 - `backend/` Java 21, Spring Boot 4.1, JdbcClient, Flyway, PostgreSQL. One package per domain under `com.greenviya`.
 - `web/` React 19, TypeScript, Vite. PWA shell.
+- `mobile/` Expo (React Native) app.
 - `scripts/status.py` is the source of the status files. Edit it, then run `python3 scripts/status.py`.
 
 ## Build
 - Backend: `cd backend && mvn -q -DskipTests package`
 - Web: `cd web && npm install && npm run build`
+- Mobile: `cd mobile && npm install && npm run typecheck`
 - Run: see `README.md`.
 
 ## Rules that matter

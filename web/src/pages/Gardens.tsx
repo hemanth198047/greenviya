@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import type { Garden, Plant, Species } from '../types';
 import { Empty, Field, Form, Options, State, label, num, text, useLoad } from '../ui';
+import { GrowingSection } from './Growing';
 
 const TYPES = ['BALCONY', 'INDOOR', 'TERRACE', 'KITCHEN', 'FLOWER', 'HERBAL', 'FRUIT', 'VEGETABLE', 'VERTICAL', 'HYDROPONIC', 'AQUAPONIC', 'COMMUNITY', 'SCHOOL', 'FARM', 'RESTORATION'];
 
@@ -64,6 +65,27 @@ export function GardenPage() {
         <h1>{g!.name}</h1>
         <p className="muted">{label(g!.gardenType)} · {label(g!.sunlight)} sun{g!.areaSqm ? ` · ${g!.areaSqm} m²` : ''}</p>
         {g!.description && <p>{g!.description}</p>}
+        {canEdit && (
+          <details><summary>Edit garden</summary>
+            <Form submit="Save changes" reset={false} onSubmit={async (v) => {
+              await api(`/gardens/${id}`, 'PUT', {
+                name: v.name, gardenType: v.gardenType, sunlight: v.sunlight, areaSqm: num(v.areaSqm), description: text(v.description),
+                soilInfo: text(v.soilInfo), waterSource: text(v.waterSource), locationName: g!.locationName, latitude: g!.latitude, longitude: g!.longitude,
+              });
+              garden.reload();
+            }}>
+              <Field label="Name"><input name="name" defaultValue={g!.name} required /></Field>
+              <div className="grid2">
+                <Field label="Type"><select name="gardenType" defaultValue={g!.gardenType}><Options values={TYPES} /></select></Field>
+                <Field label="Sunlight"><select name="sunlight" defaultValue={g!.sunlight}><Options values={['LOW', 'PARTIAL', 'FULL']} /></select></Field>
+                <Field label="Area (m²)"><input name="areaSqm" type="number" min="0" step="0.5" defaultValue={g!.areaSqm ?? ''} /></Field>
+                <Field label="Water source"><input name="waterSource" defaultValue={g!.waterSource ?? ''} /></Field>
+              </div>
+              <Field label="Soil"><input name="soilInfo" defaultValue={g!.soilInfo ?? ''} /></Field>
+              <Field label="Description"><textarea name="description" defaultValue={g!.description ?? ''} /></Field>
+            </Form>
+          </details>
+        )}
         <section>
           <h2>Plants</h2>
           <State data={plants.data} error={plants.error}>{() => plants.data!.length ? (
@@ -96,9 +118,11 @@ export function GardenPage() {
             </details>
           )}
         </section>
+        <GrowingSection gardenId={g!.id} canEdit={!!canEdit} />
         <section>
           <h2>People</h2>
-          <ul className="list">{members.data?.map((m) => <li key={m.userId}><strong>{m.displayName}</strong><small>{label(m.role)}</small></li>)}</ul>
+          <ul className="list">{members.data?.map((m) => <li key={m.userId}><div><strong>{m.displayName}</strong><small>{label(m.role)}</small></div>
+            {g!.role === 'OWNER' && m.role !== 'OWNER' && <button className="ghost" onClick={async () => { if (confirm(`Remove ${m.displayName}?`)) { await api(`/gardens/${id}/members/${m.userId}`, 'DELETE'); members.reload(); } }}>Remove</button>}</li>)}</ul>
           {g!.role === 'OWNER' && (
             <>
               <details><summary>Invite someone</summary>

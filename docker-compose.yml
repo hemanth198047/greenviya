@@ -15,6 +15,8 @@ services:
     env_file: .env
     environment:
       DB_URL: jdbc:postgresql://db:5432/greenviya
+      STORAGE_DIR: /app/data/uploads
+    volumes: [uploads:/app/data]
     ports: ["8080:8080"]
     depends_on:
       db: { condition: service_healthy }
@@ -24,3 +26,4 @@ services:
     depends_on: [api]
 volumes:
   dbdata:
+  uploads:

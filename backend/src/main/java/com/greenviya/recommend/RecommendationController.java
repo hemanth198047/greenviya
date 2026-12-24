@@ -1,0 +1,93 @@
+package com.greenviya.recommend;
+
+import com.greenviya.common.Current;
+import com.greenviya.common.UserClock;
+import com.greenviya.species.SpeciesController.Species;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/** "What should I grow?" Rule-based, and every suggestion says why. */
+@RestController
+public class RecommendationController {
+    public record Recommendation(Species species, List<String> reasons, List<String> cautions) {}
+    private record Context(String spaceType, String sunlight, String experience, String waterAvailability,
+            boolean hasPets, boolean hasChildren) {}
+    private record Scored(Recommendation rec, int score) {}
+
+    private final JdbcClient db;
+    private final UserClock clock;
+
+    public RecommendationController(JdbcClient db, UserClock clock) {
+        this.db = db;
+        this.clock = clock;
+    }
+
+    /** goal: ANY, FOOD, POLLINATORS or LOW_MAINTENANCE */
+    @GetMapping("/api/v1/recommendations")
+    List<Recommendation> recommend(@AuthenticationPrincipal Jwt jwt,
+            @RequestParam(required = false) String sunlight, @RequestParam(defaultValue = "ANY") String goal) {
+        UUID me = Current.id(jwt);
+        Context c = db.sql("select space_type, sunlight, experience, water_availability, has_pets, has_children "
+                + "from profiles where user_id = ?").param(me).query(Context.class).single();
+        String light = sunlight != null ? sunlight : c.sunlight() != null ? c.sunlight() : "PARTIAL";
+        int month = clock.today(me).getMonthValue();
+        boolean indoor = "INDOOR".equals(c.spaceType());
+        boolean smallSpace = indoor || "BALCONY".equals(c.spaceType()) || c.spaceType() == null;
+        boolean novice = c.experience() == null || "NONE".equals(c.experience()) || "BEGINNER".equals(c.experience());
+
+        List<Scored> out = new ArrayList<>();
+        for (Species s : db.sql("select * from species").query(Species.class).list()) {
+            if (level(s.sunlight()) > level(light)) continue;
+            if (c.hasPets() && Boolean.TRUE.equals(s.toxicToPets())) continue;
+            if (c.hasChildren() && Boolean.TRUE.equals(s.toxicToHumans())) continue;
+            if (smallSpace && "TREE".equals(s.category())) continue;
+            if (indoor && !List.of("INDOOR", "SUCCULENT", "HERB").contains(s.category())) continue;
+            if ("FOOD".equals(goal) && !s.edible()) continue;
+            if ("POLLINATORS".equals(goal) && !s.pollinatorFriendly()) continue;
+
+            List<String> reasons = new ArrayList<>();
+            List<String> cautions = new ArrayList<>();
+            int score = 0;
+            reasons.add("Grows in the light you have");
+            if (s.sunlight().equals(light)) score += 2;
+            if ("EASY".equals(s.difficulty())) {
+                reasons.add("Easy to grow");
+                score += novice ? 3 : 1;
+            } else if (novice) {
+                cautions.add("Needs some experience");
+                score -= 2;
+            }
+            if (Arrays.asList(s.sowMonths().split(",")).contains(String.valueOf(month))) {
+                reasons.add("This month is a planting window (peninsular India)");
+                score += 3;
+            }
+            if ("SCARCE".equals(c.waterAvailability()) && s.waterIntervalDays() >= 5) {
+                reasons.add("Needs water only every " + s.waterIntervalDays() + " days or so");
+                score += 3;
+            }
+            if ("LOW_MAINTENANCE".equals(goal)) score += Math.min(s.waterIntervalDays(), 10);
+            if (s.pollinatorFriendly()) reasons.add("Supports pollinators");
+            if (s.edible()) reasons.add("Gives you food");
+            if ((c.hasPets() && s.toxicToPets() == null) || (c.hasChildren() && s.toxicToHumans() == null)) {
+                cautions.add("Toxicity has not been assessed; verify before buying");
+            }
+            if (s.minPotLitres() != null) reasons.add("Use a pot of at least " + Math.round(s.minPotLitres()) + " L");
+            out.add(new Scored(new Recommendation(s, reasons, cautions), score));
+        }
+        out.sort(Comparator.comparingInt(Scored::score).reversed());
+        return out.stream().limit(12).map(Scored::rec).toList();
+    }
+
+    private static int level(String light) {
+        return "LOW".equals(light) ? 0 : "PARTIAL".equals(light) ? 1 : 2;
+    }
+}

@@ -31,6 +31,21 @@ f("notifications", "In-app notifications", "Care and weather notices, preference
 f("dashboard", "Home dashboard", "Today's care, counts, weather, starting plan")
 f("web", "Design system and PWA shell", "Light and dark themes, responsive navigation", be="Not required", db="Not required", issues=["No offline data sync"])
 
+# ---- Batch 2
+ai = dict(integ="Requires external configuration", deps=["AI provider key or self-hosted model"], issues=["Not verified against a real provider"])
+f("photos", "Photo upload", "Plant photo timeline; re-encoded to strip metadata", issues=["No malware scanning", "Local disk storage only", "JPEG and PNG only"])
+f("ai", "AI gateway", "Provider-independent, consent, daily quota, usage records", status="Requires external configuration", **ai)
+f("ai", "Plant identification", "Photo suggestions with confidence", status="Requires external configuration", **ai)
+f("ai", "AI companion", "Chat with garden context; tasks only on confirmation", status="Requires external configuration", integ="Requires external configuration", deps=["AI provider"], issues=["Not verified against a real provider", "No retrieval, citations, voice or images yet"])
+f("health", "Plant health assessment", "Symptom rules, safe actions, history, follow-up task", phase=2, issues=["Rules not expert reviewed", "No photo-based assessment"])
+f("recommend", "Plant recommendations", "What should I grow, with reasons", phase=2, issues=["Limited to the starter catalogue; sowing months assume peninsular India"])
+f("growing", "Kitchen gardening and harvests", "Harvest weight, value and expenses", phase=2, issues=["No growing plans or crop rotation"])
+f("growing", "Soil and composting", "Soil tests with pH guidance, compost batches", phase=2, issues=["No step-by-step guides"])
+f("impact", "Impact dashboard", "Personal user-reported totals, printable", phase=4, issues=["Community and organization views not built"])
+f("account", "Data export and account deletion", "JSON export; permanent deletion", issues=["Photo files are not in the export", "Shared gardens you own are deleted with the account"])
+f("plants", "Plant QR labels", "QR code opening the authorised profile", db="Not required", be="Not required")
+f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Type-checked only; never run on a device", "No camera, offline or push"])
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",
@@ -38,7 +53,7 @@ def todo(module, feature, phase):
 
 DONE = {x["feature"] for x in F}
 for phase, names in {
-    1: ["Photo upload", "Plant identification", "AI companion", "Android application foundation", "Push notifications"],
+    1: ["Photo upload", "Plant identification", "AI companion", "Android application foundation", "Offline sync", "Push notifications"],
     2: ["Plant health assessment", "Plant recommendations", "Garden designer", "Kitchen gardening and harvests", "Soil and composting", "Nature encyclopedia", "Subscription foundation"],
     3: ["Green Community", "Apartment gardening", "Nature discovery", "Biodiversity observations", "Collaborative garden management", "Nature Academy", "Green Kids"],
     4: ["Environmental projects", "Forest Builder", "Tree lifecycle management", "Volunteer management", "Impact dashboard", "GIS capabilities", "Organization dashboards", "School modules"],

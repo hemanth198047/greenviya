@@ -3,6 +3,7 @@ import { api } from '../api';
 import { DueList } from '../DueList';
 import type { Due, Profile, Species } from '../types';
 import { Empty, Field, Form, State, date, label, text, today, useLoad } from '../ui';
+import { AccountSection } from './Account';
 import { ProfileForm } from './ProfileForm';
 
 interface Task { id: string; title: string; dueOn: string; completedAt: string | null }
@@ -116,6 +117,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;
       }}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Field>
       <State data={data} error={error}>{() => <><p className="muted">{data!.email}</p><ProfileForm profile={data!} submit="Save profile" onSaved={reload} /></>}</State>
+      <AccountSection onDeleted={onSignOut} />
       <button className="ghost" onClick={onSignOut}>Sign out</button>
     </>
   );

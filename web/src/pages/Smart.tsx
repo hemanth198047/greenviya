@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../api';
+import { prepareImage } from '../image';
+import type { Species } from '../types';
+import { Empty, Field, Form, Options, State, date, label, useLoad } from '../ui';
+
+interface Identification { candidates: { commonName: string; scientificName: string; confidencePercent: number; why: string }[]; note: string }
+interface Proposal { title: string; dueOn: string }
+interface Recommendation { species: Species; reasons: string[]; cautions: string[] }
+
+export function IdentifyPage() {
+  const [result, setResult] = useState<Identification>();
+  const [status, setStatus] = useState('');
+  async function run(file?: File) {
+    if (!file) return;
+    setResult(undefined);
+    setStatus('Looking at your photo…');
+    try {
+      setResult(await api<Identification>('/identify', 'POST', await prepareImage(file)));
+      setStatus('');
+    } catch (e) {
+      setStatus((e as Error).message);
+    }
+  }
+  return (
+    <>
+      <h1>Identify a plant</h1>
+      <p className="muted">Your photo is sent to the AI service this server uses. Location data is removed.</p>
+      <Field label="Photo of a leaf, flower or whole plant"><input type="file" accept="image/jpeg,image/png" capture="environment" onChange={(e) => { run(e.target.files?.[0]); e.target.value = ''; }} /></Field>
+      {status && <p role="status">{status}</p>}
+      {result && <>
+        <p className="banner">{result.note}</p>
+        <div className="cards">{result.candidates.map((c) => <article key={c.scientificName} className="card">
+          <h3>{c.commonName}</h3><p><i>{c.scientificName}</i></p><small>About {c.confidencePercent}% · {c.why}</small></article>)}</div>
+        {result.candidates.length > 0 && <Link className="button" to="/gardens">Add it to a garden</Link>}
+      </>}
+    </>
+  );
+}
+
+export function CompanionPage() {
+  const history = useLoad(() => api<{ role: string; content: string }[]>('/companion'));
+  const [proposals, setProposals] = useState<Proposal[]>([]);
+  return (
+    <>
+      <h1>Nature companion</h1>
+      <p className="muted">Answers can be wrong. Your question, plant list and due tasks are sent to the AI service this server uses.</p>
+      <State data={history.data} error={history.error}>{() => history.data!.length ? (
+        <ul className="list">{history.data!.map((m, i) => <li key={i}><div><small>{m.role === 'user' ? 'You' : 'Companion'}</small><p className="pre">{m.content}</p></div></li>)}</ul>
+      ) : <Empty title="Ask about your garden"><p>For example: why are my rose leaves turning yellow?</p></Empty>}</State>
+      {proposals.length > 0 && <section><h2>Suggested tasks</h2><ul className="list">{proposals.map((p) => (
+        <li key={p.title}><div><strong>{p.title}</strong><small>{date(p.dueOn)}</small></div>
+          <button onClick={async () => { await api('/tasks', 'POST', p); setProposals(proposals.filter((x) => x !== p)); }}>Add task</button></li>
+      ))}</ul></section>}
+      <Form submit="Ask" onSubmit={async (v) => { const a = await api<{ proposedTasks: Proposal[] }>('/companion', 'POST', { message: v.message }); setProposals(a.proposedTasks); history.reload(); }}>
+        <Field label="Your question"><textarea name="message" required maxLength={2000} /></Field>
+      </Form>
+      {!!history.data?.length && <button className="link" onClick={async () => { if (confirm('Clear the conversation?')) { await api('/companion', 'DELETE'); setProposals([]); history.reload(); } }}>Clear conversation</button>}
+    </>
+  );
+}
+
+export function RecommendPage() {
+  const [goal, setGoal] = useState('ANY');
+  const { data, error } = useLoad(() => api<Recommendation[]>(`/recommendations?goal=${goal}`), [goal]);
+  return (
+    <>
+      <h1>What should I grow?</h1>
+      <p className="muted">Based on your space and household in Settings.</p>
+      <Field label="Goal"><select value={goal} onChange={(e) => setGoal(e.target.value)}><Options values={['ANY', 'FOOD', 'POLLINATORS', 'LOW_MAINTENANCE']} /></select></Field>
+      <State data={data} error={error}>{() => data!.length ? <div className="cards">{data!.map((r) => (
+        <article key={r.species.id} className="card">
+          <h3>{r.species.commonName}</h3><small>{label(r.species.sunlight)} sun</small>
+          <ul>{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+          {r.cautions.map((x) => <small key={x} className="advice">{x}</small>)}
+        </article>
+      ))}</div> : <Empty title="No match"><p>Try another goal or update your sunlight in Settings.</p></Empty>}</State>
+    </>
+  );
+}
+
+export function ImpactPage() {
+  const { data, error } = useLoad(() => api<Record<string, number> & { basis: string }>('/impact'));
+  const items: [string, string][] = [['plantsGrowing', 'Plants growing'], ['treesPlanted', 'Trees planted'], ['gardenAreaSqm', 'Garden area (m²)'], ['foodHarvestedKg', 'Food harvested (kg)'], ['compostKg', 'Compost produced (kg)'], ['wasteDivertedKg', 'Waste diverted (kg)']];
+  return (
+    <>
+      <h1>My impact</h1>
+      <State data={data} error={error}>{() => <>
+        <div className="stats">{items.map(([k, n]) => <div key={k}><b>{Math.round((data![k] as number) * 100) / 100}</b><span>{n}</span></div>)}</div>
+        <p className="muted">{data!.basis}. Counts cover gardens you own.</p>
+        <button className="ghost" onClick={() => window.print()}>Print or save as PDF</button>
+      </>}</State>
+    </>
+  );
+}

@@ -70,3 +70,9 @@ summary { cursor: pointer; color: var(--green); font-weight: 600; min-height: 32
   .brand { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.card img { width: 100%; border-radius: 12px; display: block; }
+figure.card { margin: 0; }
+fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 0; }
+.stats b.small { font-size: 1.05rem; }
+.pre { white-space: pre-wrap; margin: .2rem 0; }
+@media print { nav, button { display: none !important; } .shell { display: block; } }

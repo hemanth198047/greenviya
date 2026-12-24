@@ -1,0 +1,3 @@
+{ "expo": { "name": "Greenviya", "slug": "greenviya", "version": "0.1.0", "orientation": "portrait",
+  "userInterfaceStyle": "automatic", "android": { "package": "com.greenviya.app" }, "ios": { "bundleIdentifier": "com.greenviya.app" },
+  "plugins": ["expo-secure-store"] } }
