@@ -1,4 +1,8 @@
 # Changelog
+## 0.13.0 (24 Dec 2026)
+Batch 13: further plant facts, expert corrections, topics beyond plants, multi-photo and wildlife identification,
+expert verification, place distance search and photos, citizen science export, GBIF check, companion with cited
+sources and photo questions, journal summaries, weekly briefing.
 ## 0.12.0 (24 Dec 2026)
 Batch 12: weather warnings per garden, soil and growth stage in care intervals, planting windows, recommendation
 filters, garden photos, light zones, equipment, health score, photo health reading, follow-up, expert questions,

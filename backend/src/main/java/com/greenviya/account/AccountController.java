@@ -58,6 +58,8 @@ public class AccountController {
         sections.put("volunteerProfile", "select * from volunteer_profiles where user_id = :u");
         sections.put("treeCare", "select * from tree_events where recorded_by = :u");
         sections.put("siteReviews", "select * from site_reviews where requested_by = :u or reviewer_id = :u");
+        sections.put("placePhotos", "select id, place_id, created_at from place_photos where user_id = :u");
+        sections.put("topicsWritten", "select * from topics where author_id = :u");
         sections.put("consultations", "select * from expert_consultations where user_id = :u");
         sections.put("tasks", "select * from tasks where user_id = :u");
         sections.put("journal", "select * from journal_entries where user_id = :u");

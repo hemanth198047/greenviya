@@ -1,3 +1,4 @@
+import { SpeciesFacts, Topics } from './Knowledge';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
@@ -28,6 +29,7 @@ export function EncyclopediaPage() {
           </Link>
         ))}</div>
       ) : <Empty title={t('No matches')} />}</State>
+      <Topics />
       <Articles />
     </>
   );
@@ -58,7 +60,7 @@ export function SpeciesDetailPage() {
           <h1>{s!.commonName}</h1>
           <p><i>{s!.scientificName}</i> · {s!.family}{s!.regionalNames && ` · also ${s!.regionalNames}`}</p>
           <p>{s!.description}</p>
-          {s!.reviewStatus !== 'REVIEWED' && <p className="banner">{t('Not yet expert reviewed. Check before relying on it, especially for safety.')}</p>}
+          {s!.reviewStatus !== 'EXPERT_REVIEWED' && <p className="banner">{t('Not yet expert reviewed. Check before relying on it, especially for safety.')}</p>}
           <ul className="list">
             <li><strong>{t('Light')}</strong><small>{label(s!.sunlight)}</small></li>
             <li><strong>{t('Water')}</strong><small>{t('About every')}{' '}{s!.waterIntervalDays}{' '}{t('days; check the soil first')}</small></li>
@@ -70,6 +72,7 @@ export function SpeciesDetailPage() {
             {s!.toxicityNote && <li><strong>{t('Safety note')}</strong><small className="advice">{s!.toxicityNote}</small></li>}
             {s!.pollinatorFriendly && <li><strong>{t('Pollinators')}</strong><small>{t('Visited by pollinators')}</small></li>}
           </ul>
+          <SpeciesFacts id={s!.id} name={s!.scientificName} />
           {!!related?.length && <><h2>{t('Related')}</h2><div className="actions">{related.map((o) => <Link key={o.id} to={`/explore/${o.id}`}>{o.commonName}</Link>)}</div></>}
         </>
       );

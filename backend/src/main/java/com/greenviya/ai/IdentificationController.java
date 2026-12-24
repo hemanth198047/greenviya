@@ -1,5 +1,7 @@
 package com.greenviya.ai;
 
+import com.greenviya.common.ApiException;
+import com.greenviya.photo.Collage;
 import com.greenviya.common.Current;
 import com.greenviya.photo.ImageSanitizer;
 import java.io.IOException;
@@ -38,10 +40,15 @@ public class IdentificationController {
     }
 
     @PostMapping("/api/v1/identify")
-    Result identify(@AuthenticationPrincipal Jwt jwt, @RequestParam MultipartFile file) throws IOException {
-        byte[] jpeg = ImageSanitizer.toCleanJpeg(file.getBytes());
+    Result identify(@AuthenticationPrincipal Jwt jwt, @RequestParam("file") List<MultipartFile> files)
+            throws IOException {
+        if (files.isEmpty() || files.size() > 4) throw ApiException.bad("Send one to four photos");
+        List<byte[]> clean = new ArrayList<>();
+        for (MultipartFile file : files) clean.add(ImageSanitizer.toCleanJpeg(file.getBytes()));
+        byte[] jpeg = Collage.of(clean);
         var reply = ai.complete(Current.id(jwt), "IDENTIFY", new AiProvider.Request(SYSTEM,
-                List.of(new AiProvider.Turn("user", "Identify the plant in this photo.")), jpeg));
+                List.of(new AiProvider.Turn("user", files.size() == 1 ? "Identify the plant in this photo."
+                        : "These photos, side by side, show one plant. Identify it.")), jpeg));
         List<Candidate> out = new ArrayList<>();
         for (JsonNode c : ai.parseObject(reply.text()).path("candidates")) {
             String scientific = c.path("scientificName").isString() ? c.path("scientificName").asString().trim() : "";

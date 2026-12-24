@@ -104,6 +104,18 @@ class ApiIT {
     }
 
     @Test
+    void knowledgeAndSummaryEndpointsAnswer() throws Exception {
+        String me = register();
+        for (String path : new String[] {"/topics", "/journal/summary?year=2026&month=12", "/journal/summary?year=2026",
+                "/briefing/weekly", "/observations", "/places?lat=12.9&lon=77.6&radiusKm=5"}) {
+            assertEquals(200, call(me, "GET", path, null).status(), path);
+        }
+        assertEquals("NOT_CONFIGURED", call(me, "GET", "/taxonomy?name=Neem", null).body().get("status").asString());
+        assertEquals(403, call(me, "POST", "/topics",
+                "{\"kind\":\"BIRD\",\"title\":\"t\",\"readingLevel\":\"CHILD\",\"body\":\"b\",\"references\":\"r\"}").status());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

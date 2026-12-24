@@ -46,7 +46,8 @@ public class PlaceController {
     @GetMapping
     List<Place> search(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue = "") String q,
             @RequestParam(defaultValue = "") String category, @RequestParam(required = false) Double lat,
-            @RequestParam(required = false) Double lon, @RequestParam(defaultValue = "false") boolean favourites) {
+            @RequestParam(required = false) Double lon, @RequestParam(defaultValue = "false") boolean favourites,
+            @RequestParam(required = false) Double radiusKm) {
         return db.sql("""
                 select * from (
                   select p.id, p.name, p.category, p.description, p.locality, p.latitude, p.longitude, p.accessibility,
@@ -62,9 +63,10 @@ public class PlaceController {
                   where not p.hidden and (:c = '' or p.category = :c)
                     and (lower(p.name) like :q or lower(coalesce(p.locality, '')) like :q)
                 ) x where (not :fav or x.favourite)
+                  and (cast(:r as double precision) is null or x.distance_km <= cast(:r as double precision))
                 order by x.distance_km nulls last, x.name limit 100""")
                 .param("u", Current.id(jwt)).param("q", "%" + q.trim().toLowerCase() + "%").param("c", category)
-                .param("lat", lat).param("lon", lon).param("fav", favourites)
+                .param("lat", lat).param("lon", lon).param("fav", favourites).param("r", radiusKm)
                 .query(Place.class).list();
     }
 

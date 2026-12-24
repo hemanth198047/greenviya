@@ -219,6 +219,23 @@ b12("Expert consultation", "Questions answered by named experts", ["No experts u
 b12("Food growing", "Microgreens, seed saving, crop rotation, family plan, savings", ["Family quantities are rough and unreviewed"])
 b12("Imperial units", "Web converts temperature, rain, area, volume and weight", ["Mobile and site maps stay metric"])
 
+# ---- Batch 13 (knowledge, identification, companion, journal)
+def b13(feature, desc, issues=()):
+    f("knowledge", feature, desc, phase=5, issues=list(issues), fe="Implemented", be="Implemented", db="Implemented")
+
+b13("Further plant facts", "Lifespan, propagation, flowering, soil, invasive status", ["Empty until experts fill them in"])
+b13("Expert corrections", "Named experts correct and review entries, with a revision record")
+b13("Topics beyond plants", "Birds, insects, fungi, ecosystems, with references and reading levels", ["No entries until experts write them"])
+b13("Multi-photo identification", "Up to four photos of one plant", ["Needs an AI service; never verified live"])
+b13("Wildlife AI suggestions", "Suggestions for your own observation photo", ["Needs an AI service"])
+b13("Expert verification", "Experts verify others' observations")
+b13("Distance search and place photos", "Radius filter and photos of places")
+b13("Citizen science export", "Darwin Core CSV and links", ["No direct upload to other databases"])
+b13("GBIF name check", "Optional taxonomy lookup", ["Off by default; never verified live"])
+b13("Companion with sources", "Looks up the library and care list, cites entries, accepts a photo", ["Keyword search, no vectors; never verified live"])
+b13("Journal summaries and timeline", "Monthly and yearly, optional AI write-up")
+b13("Weekly briefing", "Care, overdue and tasks for the week")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

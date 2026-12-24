@@ -1,3 +1,4 @@
+import { JournalSummary } from './Knowledge';
 import { useState } from 'react';
 import { api } from '../api';
 import { DueList } from '../DueList';
@@ -63,6 +64,7 @@ export function JournalPage() {
         <li key={e.id}><div><strong>{e.title}</strong><small>{date(e.entryDate)} {e.tags}</small><p>{e.body}</p></div>
           <button className="ghost" onClick={async () => { if (confirm('Delete this entry?')) { await api(`/journal/${e.id}`, 'DELETE'); reload(); } }}>{tr('Delete')}</button></li>
       ))}</ul> : <Empty title={tr('No entries yet')} />}</State>
+      <JournalSummary />
     </>
   );
 }

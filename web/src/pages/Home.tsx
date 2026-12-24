@@ -1,3 +1,4 @@
+import { WeeklyBriefing } from './Knowledge';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { DueList } from '../DueList';
@@ -37,6 +38,7 @@ export function HomePage() {
             <div><b>{d.stats.careLast30Days}</b><span>{t('Care actions, 30 days')}</span></div>
             <div><b>{d.due.length}</b><span>{t('Due today')}</span></div>
           </div>
+          <WeeklyBriefing />
           <section><h2>{t('Today')}</h2><DueList items={d.due} onChange={reload} /></section>
           <section>
             <h2>{t('Weather')}</h2>

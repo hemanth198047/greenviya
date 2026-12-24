@@ -15,12 +15,14 @@ interface Recommendation { species: Species; reasons: string[]; cautions: string
 export function IdentifyPage() {
   const [result, setResult] = useState<Identification>();
   const [status, setStatus] = useState('');
-  async function run(file?: File) {
-    if (!file) return;
+  async function run(files: File[]) {
+    if (!files.length) return;
     setResult(undefined);
     setStatus('Looking at your photo…');
     try {
-      setResult(await api<Identification>('/identify', 'POST', await prepareImage(file)));
+      const body = new FormData();
+      for (const file of files.slice(0, 4)) body.append('file', (await prepareImage(file)).get('file')!);
+      setResult(await api<Identification>('/identify', 'POST', body));
       setStatus('');
     } catch (e) {
       setStatus((e as Error).message);
@@ -30,7 +32,7 @@ export function IdentifyPage() {
     <>
       <h1>{t('Identify a plant')}</h1>
       <p className="muted">{t('Your photo is sent to the AI service this server uses. Location data is removed.')}</p>
-      <Field label={t('Photo of a leaf, flower or whole plant')}><input type="file" accept="image/jpeg,image/png" capture="environment" onChange={(e) => { run(e.target.files?.[0]); e.target.value = ''; }} /></Field>
+      <Field label={t('Up to four photos of the same plant: leaf, flower, whole plant')}><input type="file" accept="image/jpeg,image/png" multiple onChange={(e) => { run(Array.from(e.target.files ?? [])); e.target.value = ''; }} /></Field>
       {status && <p role="status">{status}</p>}
       {result && <>
         <p className="banner">{result.note}</p>
@@ -46,6 +48,8 @@ export function CompanionPage() {
   const history = useLoad(() => api<{ role: string; content: string }[]>('/companion'));
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [draft, setDraft] = useState('');
+  const [sources, setSources] = useState<{ ref: string; title: string; path: string; expertReviewed: boolean }[]>([]);
+  const [photo, setPhoto] = useState<File>();
   return (
     <>
       <h1>{t('Nature companion')}</h1>
@@ -57,7 +61,14 @@ export function CompanionPage() {
         <li key={p.title}><div><strong>{p.title}</strong><small>{date(p.dueOn)}</small></div>
           <button onClick={async () => { await api('/tasks', 'POST', p); setProposals(proposals.filter((x) => x !== p)); }}>{t('Add task')}</button></li>
       ))}</ul></section>}
-      <Form submit="Ask" onSubmit={async (v) => { const a = await api<{ proposedTasks: Proposal[] }>('/companion', 'POST', { message: v.message }); setProposals(a.proposedTasks); setDraft(''); history.reload(); }}>
+      {sources.length > 0 && <p className="muted">{t('Looked up:')} {sources.map((x) => <span key={x.ref}><Link to={x.path}>{x.title}</Link>{x.expertReviewed ? '' : ` (${t('not expert reviewed')})`} </span>)}</p>}
+      <Form submit="Ask" onSubmit={async (v) => {
+        let body: unknown = { message: v.message };
+        if (photo) { const form = await prepareImage(photo); form.append('message', v.message); body = form; }
+        const a = await api<{ proposedTasks: Proposal[]; sources: typeof sources }>(photo ? '/companion/photo' : '/companion', 'POST', body);
+        setProposals(a.proposedTasks); setSources(a.sources); setDraft(''); setPhoto(undefined); history.reload();
+      }}>
+        <Field label={t('Add a photo (optional)')}><input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0])} /></Field>
         <Field label={t('Your question')}><textarea name="message" required maxLength={2000} value={draft} onChange={(e) => setDraft(e.target.value)} /></Field>
         <Dictate onText={setDraft} />
       </Form>

@@ -1,3 +1,4 @@
+import { CitizenScience, ObservationTools, PlacePhotos } from './Knowledge';
 import { useEffect, useMemo, useState } from 'react';
 import { api, fetchBlob } from '../api';
 import { prepareImage } from '../image';
@@ -25,7 +26,8 @@ export function PlacesPage() {
   const [fav, setFav] = useState(false);
   const [near, setNear] = useState<{ lat: number; lon: number }>();
   // Rounded to about 1 km before it leaves the device.
-  const at = near ? `&lat=${near.lat.toFixed(2)}&lon=${near.lon.toFixed(2)}` : '';
+  const [radius, setRadius] = useState('');
+  const at = near ? `&lat=${near.lat.toFixed(2)}&lon=${near.lon.toFixed(2)}${radius ? `&radiusKm=${radius}` : ''}` : '';
   const { data, error, reload } = useLoad(() => api<Place[]>(`/places?q=${encodeURIComponent(q)}&category=${category}&favourites=${fav}${at}`), [q, category, fav, at]);
   const pins = useMemo(() => (data ?? []).map((p) => ({ id: p.id, lat: p.latitude, lon: p.longitude, title: p.name })), [data]);
   const run = (p: Promise<unknown>) => p.then(reload).catch((e: Error) => alert(e.message));
@@ -39,6 +41,7 @@ export function PlacesPage() {
       </div>
       <div className="actions">
         <button className="ghost" onClick={() => position().then(setNear).catch((e: Error) => alert(e.message))}>{near ? 'Sorted by distance' : 'Sort by distance'}</button>
+        {near && <select aria-label={tr('Distance')} value={radius} onChange={(e) => setRadius(e.target.value)}><option value="">{tr('Any distance')}</option>{[5, 25, 100].map((r) => <option key={r} value={r}>{r} km</option>)}</select>}
         <label className="check"><input type="checkbox" checked={fav} onChange={(e) => setFav(e.target.checked)} />{' '}{tr('Favourites')}</label>
       </div>
       <MapView pins={pins} />
@@ -50,6 +53,7 @@ export function PlacesPage() {
           {p.accessibility && <small>{tr('Access:')}{' '}{p.accessibility}</small>}
           {p.visitingInfo && <small>{tr('Visiting:')}{' '}{p.visitingInfo}</small>}
           {p.myVisits > 0 && <small>{tr('You visited')}{' '}{p.myVisits}{' '}{tr('time(s)')}</small>}
+          <PlacePhotos placeId={p.id} />
           <div className="actions">
             <button className="ghost" aria-pressed={p.favourite} onClick={() => run(api(`/places/${p.id}/favourite?on=${!p.favourite}`, 'PUT'))}>{p.favourite ? '★ Saved' : '☆ Save'}</button>
             <button className="ghost" onClick={() => run(api(`/places/${p.id}/visits`, 'POST', { visitedOn: today() }))}>{tr('Visited today')}</button>
@@ -72,7 +76,7 @@ export function PlacesPage() {
   );
 }
 
-interface Observation { id: string; observer: string; mine: boolean; taxonGroup: string; name: string | null; observedAt: string; latitude: number | null; longitude: number | null; locationProtected: boolean; habitat: string | null; notes: string | null; hasPhoto: boolean; shared: boolean; communityName: string | null; agreeing: number }
+interface Observation { id: string; observer: string; mine: boolean; taxonGroup: string; name: string | null; observedAt: string; latitude: number | null; longitude: number | null; locationProtected: boolean; habitat: string | null; notes: string | null; hasPhoto: boolean; shared: boolean; communityName: string | null; agreeing: number; verifiedName: string | null; verifiedBy: string | null }
 const GROUPS = ['BIRD', 'BUTTERFLY', 'INSECT', 'TREE', 'WILDFLOWER', 'FUNGUS', 'MAMMAL', 'REPTILE', 'AMPHIBIAN', 'OTHER'];
 
 function ObservationPhoto({ id }: { id: string }) {
@@ -136,14 +140,17 @@ export function ObservationsPage() {
           <small>{o.observer} · {date(o.observedAt)}{o.habitat && ` · ${o.habitat}`}{o.mine && !o.shared && ' · private'}</small>
           {o.notes && <p>{o.notes}</p>}
           {o.communityName && <small>{tr('Community suggests')}{' '}<b>{o.communityName}</b> ({o.agreeing}{tr('). Not expert verified.')}</small>}
+          {o.verifiedName && <small>{tr('Verified by')} {o.verifiedBy}: <b>{o.verifiedName}</b></small>}
           {o.locationProtected && <small className="advice">{tr('Location protected')}</small>}
           <div className="actions">
+            <ObservationTools id={o.id} mine={o.mine} hasPhoto={o.hasPhoto} onChange={reload} />
             <button className="ghost" onClick={() => { const name = prompt('What do you think it is?', o.communityName ?? o.name ?? ''); if (name?.trim()) api(`/observations/${o.id}/identification`, 'PUT', { name }).then(reload).catch((e: Error) => alert(e.message)); }}>{tr('Suggest ID')}</button>
             {o.mine ? <button className="link" onClick={() => { if (confirm('Delete this observation?')) api(`/observations/${o.id}`, 'DELETE').then(refresh); }}>{tr('Delete')}</button>
               : <button className="link" onClick={() => report('OBSERVATION', o.id)}>{tr('Report')}</button>}
           </div>
         </article>
       ))}</div> : <Empty title={tr('No observations yet')} />}</State>
+      <CitizenScience />
       <section><h2>{tr('My checklist')}</h2>
         {checklist.data?.length ? <ul className="list">{checklist.data.map((c) => <li key={c.name + c.taxonGroup}><strong>{c.name}</strong><small>{label(c.taxonGroup)} · {c.sightings}</small></li>)}</ul> : <p className="muted">{tr('Named observations appear here.')}</p>}
       </section>
