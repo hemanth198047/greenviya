@@ -86,6 +86,24 @@ class ApiIT {
     }
 
     @Test
+    void gardenToolsAndFoodEndpointsAnswer() throws Exception {
+        String me = register();
+        String garden = call(me, "POST", "/gardens",
+                "{\"name\":\"G\",\"gardenType\":\"ROOFTOP\",\"sunlight\":\"FULL\",\"soilType\":\"SANDY\"}").body().get("id").asString();
+        String base = "/gardens/" + garden;
+        for (String path : new String[] {"/zones", "/equipment", "/photos", "/health-score", "/weather", "/planting-windows", "/food"}) {
+            assertEquals(200, call(me, "GET", base + path, null).status(), path);
+        }
+        String bed = "{\"bed\":\"A\",\"cropFamily\":\"Solanaceae\",\"crop\":\"Tomato\",\"plantedOn\":\"2026-03-01\"}";
+        assertEquals(201, call(me, "POST", base + "/beds", bed).status());
+        assertEquals(true, call(me, "POST", base + "/beds", bed).body().get("warning").isString());
+        assertEquals(404, call(register(), "GET", base + "/food", null).status());
+        assertEquals(200, call(me, "GET", "/food-plan?people=3", null).status());
+        assertEquals(200, call(me, "GET", "/recommendations?fragrant=true&shade=true&nativeTo=india", null).status());
+        assertEquals(403, call(me, "GET", "/consultations/open", null).status());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

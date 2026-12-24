@@ -1,6 +1,7 @@
 import { api } from '../api';
 import { Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 import { t } from '../i18n';
+import { weight } from '../units';
 
 interface Growing {
   harvests: { id: string; plantName: string; harvestedOn: string; weightGrams: number; estimatedValue: number | null; currency: string }[];
@@ -25,7 +26,7 @@ export function GrowingSection({ gardenId, canEdit }: { gardenId: string; canEdi
         return (
           <>
             <div className="stats">
-              <div><b>{(d.harvests.reduce((s, h) => s + h.weightGrams, 0) / 1000).toFixed(2)} kg</b><span>{t('Harvested')}</span></div>
+              <div><b>{weight(d.harvests.reduce((s, h) => s + h.weightGrams, 0))}</b><span>{t('Harvested')}</span></div>
               <div><b className="small">{totals(d.expenses.map((e) => ({ currency: e.currency, value: e.amount })))}</b><span>{t('Spent')}</span></div>
               <div><b className="small">{totals(d.harvests.filter((h) => h.estimatedValue != null).map((h) => ({ currency: h.currency, value: h.estimatedValue! })))}</b><span>{t('Harvest value (your estimate)')}</span></div>
               <div><b>{d.compost.reduce((s, c) => s + c.inputKg, 0).toFixed(1)} kg</b><span>{t('Waste composted')}</span></div>

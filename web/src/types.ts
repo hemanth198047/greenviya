@@ -8,7 +8,7 @@ export interface Profile {
 export interface Garden {
   id: string; name: string; description: string | null; gardenType: string; locationName: string | null;
   latitude: number | null; longitude: number | null; areaSqm: number | null; sunlight: string;
-  soilInfo: string | null; waterSource: string | null; role: 'OWNER' | 'EDITOR' | 'VIEWER'; plantCount: number;
+  soilInfo: string | null; soilType?: string | null; waterSource: string | null; role: 'OWNER' | 'EDITOR' | 'VIEWER'; plantCount: number;
 }
 export interface Species {
   id: string; commonName: string; scientificName: string; family: string; regionalNames: string; category: string;

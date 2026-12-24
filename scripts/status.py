@@ -200,6 +200,25 @@ b11("Project templates", "Tree planting, community garden, cleanup")
 b11("Volunteer profile", "Skills, availability and area")
 b11("Activity jobs", "Task assignment and equipment")
 
+# ---- Batch 12 (weather, gardens, food, units)
+def b12(feature, desc, issues=()):
+    f("garden", feature, desc, phase=2, issues=list(issues), fe="Implemented", be="Implemented", db="Implemented")
+
+b12("Weather warnings", "Heat, frost, wind, heavy rain and dry spell, per garden", ["Needs a weather service configured; fixed thresholds"])
+b12("Soil and growth stage in schedules", "Both change the next care interval")
+b12("Calendar views", "Week, month, season and year, grouped by month")
+b12("Planting windows", "Sowing months narrowed by forecast temperatures", ["Peninsular India months only"])
+b12("Recommendation filters", "Fragrance, privacy, shade, native region, water estimate and sowing months", ["Catalogue flags unreviewed"])
+b12("More garden types", "Rooftop, microgreens, pollinator, native, bonsai, terrarium")
+b12("Garden photos and sunlight zones", "Several photos, named light zones")
+b12("Equipment list", "Items per garden")
+b12("Garden health score", "Explained sum of overdue care, open health problems and losses")
+b12("Photo health reading", "AI reading of a plant photo", ["Needs an AI service; never verified live"])
+b12("Health follow-up", "Record the outcome of a problem")
+b12("Expert consultation", "Questions answered by named experts", ["No experts until the administrator adds them"])
+b12("Food growing", "Microgreens, seed saving, crop rotation, family plan, savings", ["Family quantities are rough and unreviewed"])
+b12("Imperial units", "Web converts temperature, rain, area, volume and weight", ["Mobile and site maps stay metric"])
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

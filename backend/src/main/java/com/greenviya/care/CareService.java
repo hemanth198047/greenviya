@@ -18,14 +18,14 @@ public class CareService {
     public record Schedule(UUID id, UUID plantId, String plantName, UUID gardenId, String gardenName,
             String careType, int baseIntervalDays, double adaptiveFactor, LocalDate nextDue, String reason,
             boolean enabled, Double containerLitres, String sunlight, String gardenType, Double latitude,
-            Double longitude) {}
+            Double longitude, String soilType, String growthStage) {}
     public record Due(UUID scheduleId, UUID plantId, String plantName, String gardenName, String careType,
             LocalDate dueOn, String reason, String advice) {}
 
     private static final String SELECT = """
             select s.id, s.plant_id, p.nickname as plant_name, g.id as garden_id, g.name as garden_name, s.care_type,
                    s.base_interval_days, s.adaptive_factor, s.next_due, s.reason, s.enabled, p.container_litres,
-                   g.sunlight, g.garden_type, g.latitude, g.longitude
+                   g.sunlight, g.garden_type, g.latitude, g.longitude, g.soil_type, p.growth_stage
             from care_schedules s join plants p on p.id = s.plant_id join gardens g on g.id = p.garden_id
             """;
 
@@ -128,7 +128,8 @@ public class CareService {
             factor = Math.min(2.0, Math.max(0.5, factor));
         }
         var result = CareEngine.interval(s.careType(), s.baseIntervalDays(), factor,
-                new CareEngine.Conditions(s.containerLitres(), s.sunlight(), outdoors(s), forecast(s)));
+                new CareEngine.Conditions(s.containerLitres(), s.sunlight(), outdoors(s), forecast(s),
+                        s.soilType(), s.growthStage()));
         db.sql("update care_schedules set adaptive_factor = ?, next_due = ?, reason = ? where id = ?")
                 .params(factor, clock.today(userId).plusDays(result.days()), result.reason(), scheduleId).update();
     }

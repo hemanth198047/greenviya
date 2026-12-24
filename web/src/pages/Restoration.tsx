@@ -221,6 +221,7 @@ export function ReviewsPage() {
   return (
     <>
       <h1>{t('Expert review')}</h1>
+      <Questions />
       <State data={list.data} error={list.error}>{() => !list.data!.length ? <p className="muted">{t('Nothing is waiting for review.')}</p> : <>{list.data!.map((r) => (
         <article key={r.id} className="card">
           <h3>{r.project}: {r.site}</h3>
@@ -234,6 +235,23 @@ export function ReviewsPage() {
         </article>
       ))}</>}</State>
     </>
+  );
+}
+
+function Questions() {
+  const list = useLoad(() => api<{ id: string; question: string; species: string; containerLitres: number | null; sunlight: string }[]>('/consultations/open'), []);
+  return (
+    <section>
+      <h2>{t('Plant questions')}</h2>
+      {list.data && !list.data.length && <p className="muted">{t('Nothing is waiting for review.')}</p>}
+      {list.data?.map((q) => <article key={q.id} className="card">
+        <small>{q.species} · {label(q.sunlight)}{q.containerLitres ? ` · ${q.containerLitres} L` : ''}</small>
+        <p>{q.question}</p>
+        <Form submit={t('Send answer')} onSubmit={async (v) => { await api(`/consultations/${q.id}/answer`, 'POST', v); list.reload(); }}>
+          <Field label={t('Answer')}><textarea name="answer" required maxLength={4000} /></Field>
+        </Form>
+      </article>)}
+    </section>
   );
 }
 

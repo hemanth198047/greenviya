@@ -1,3 +1,4 @@
+import { setUnits } from '../units';
 import { useState } from 'react';
 import { api } from '../api';
 import type { Profile } from '../types';
@@ -27,6 +28,7 @@ export function ProfileForm({ profile, onSaved, submit }: { profile: Profile; on
         hasChildren: v.hasChildren === 'on', hasPets: v.hasPets === 'on',
       });
       if (v.language !== language()) { setLanguage(v.language); location.reload(); }
+      setUnits(v.units);
       onSaved();
     }}>
       <div className="grid2">

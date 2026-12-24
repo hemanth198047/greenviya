@@ -19,6 +19,7 @@ import { ResetPage, VerifyPage } from './pages/Recovery';
 import { OfflinePage } from './OfflinePage';
 import { clearOffline, hasOfflineData, sync } from './offline';
 import { t } from './i18n';
+import { setUnits } from './units';
 import { clearCart } from './cart';
 import { AcademyPage, CoursePage } from './pages/Learn';
 import { AdultGate } from './pages/AdultGate';
@@ -73,6 +74,7 @@ export function App() {
   }, [auth]);
   useEffect(() => {
     if (auth !== 'in') { setAdmin(false); return; }
+    api<{ units: string }>('/me').then((p) => setUnits(p.units)).catch(() => {});
     api<{ admin: boolean; expert: boolean }>('/me/id').then((m) => { setAdmin(m.admin); setExpert(m.expert); }).catch(() => {});
   }, [auth]);
   useEffect(() => {

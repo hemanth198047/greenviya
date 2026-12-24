@@ -3,6 +3,8 @@ import { api } from '../api';
 import type { Passport } from '../types';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 import { EditPlant, Harvest, Health, Photos, Qr } from './PlantExtras';
+import { GrowthStage } from './GardenTools';
+import { volume } from '../units';
 import { t } from '../i18n';
 
 export function PlantPage() {
@@ -22,12 +24,13 @@ export function PlantPage() {
           <dl className="facts">
             <dt>{t('Plant ID')}</dt><dd><code>{p.id}</code></dd>
             <dt>{t('Planted')}</dt><dd>{p.plantedOn ?? '—'}</dd>
-            <dt>{t('Pot')}</dt><dd>{p.containerLitres ? `${p.containerLitres} L` : '—'}</dd>
+            <dt>{t('Pot')}</dt><dd>{p.containerLitres ? volume(p.containerLitres) : '—'}</dd>
             <dt>{t('Nursery')}</dt><dd>{p.sourceNursery ?? '—'}</dd>
             <dt>{t('Cost')}</dt><dd>{p.purchaseCost ?? '—'}</dd>
           </dl>
           <EditPlant passport={data!} onSaved={reload} />
           <Photos plantId={p.id} />
+          <GrowthStage plantId={p.id} />
           <Health plantId={p.id} />
           <Harvest plantId={p.id} />
           <section><h2>{t('Care schedule')}</h2>

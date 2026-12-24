@@ -5,6 +5,7 @@ import type { Dashboard, Profile } from '../types';
 import { State, date, useLoad } from '../ui';
 import { ProfileForm } from './ProfileForm';
 import { t } from '../i18n';
+import { rain, temp } from '../units';
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const { data, error } = useLoad(() => api<Profile>('/me'));
@@ -43,7 +44,7 @@ export function HomePage() {
             {w.forecast ? (
               <div className="stats">
                 {w.forecast.days.slice(0, 4).map((day) => (
-                  <div key={day.date}><b>{Math.round(day.maxC ?? 0)}°</b><span>{date(day.date)} · {Math.round(day.rainMm ?? 0)}{' '}{t('mm')}</span></div>
+                  <div key={day.date}><b>{temp(day.maxC ?? 0)}</b><span>{date(day.date)} · {rain(day.rainMm ?? 0)}</span></div>
                 ))}
               </div>
             ) : (

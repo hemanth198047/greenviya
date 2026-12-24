@@ -6,8 +6,11 @@ import { Empty, Field, Form, Options, State, label, num, text, useLoad } from '.
 import { GrowingSection } from './Growing';
 import { SensorsSection } from './Sensors';
 import { t } from '../i18n';
+import { area, areaShown, areaStored, areaUnit, volumeStored, volumeUnit } from '../units';
+import { FoodGrowing, GardenConditions, GardenInventory } from './GardenTools';
 
-const TYPES = ['BALCONY', 'INDOOR', 'TERRACE', 'KITCHEN', 'FLOWER', 'HERBAL', 'FRUIT', 'VEGETABLE', 'VERTICAL', 'HYDROPONIC', 'AQUAPONIC', 'COMMUNITY', 'SCHOOL', 'FARM', 'RESTORATION'];
+const TYPES = ['BALCONY', 'INDOOR', 'TERRACE', 'KITCHEN', 'FLOWER', 'HERBAL', 'FRUIT', 'VEGETABLE', 'VERTICAL', 'HYDROPONIC', 'AQUAPONIC', 'COMMUNITY', 'SCHOOL', 'FARM', 'RESTORATION', 'ROOFTOP', 'MICROGREENS', 'POLLINATOR', 'NATIVE', 'BONSAI', 'TERRARIUM'];
+const SOILS = ['SANDY', 'LOAMY', 'CLAY', 'POTTING_MIX'];
 
 export function GardensPage() {
   const { data, error, reload } = useLoad(() => api<Garden[]>('/gardens'));
@@ -26,7 +29,7 @@ export function GardensPage() {
       <details><summary>{t('New garden')}</summary>
         <Form submit="Create garden" onSubmit={async (v) => {
           const g = await api<Garden>('/gardens', 'POST', {
-            name: v.name, gardenType: v.gardenType, sunlight: v.sunlight, areaSqm: num(v.areaSqm),
+            name: v.name, gardenType: v.gardenType, sunlight: v.sunlight, areaSqm: areaStored(num(v.areaSqm)), soilType: v.soilType || null,
             description: text(v.description), soilInfo: text(v.soilInfo), waterSource: text(v.waterSource),
           });
           nav(`/gardens/${g.id}`);
@@ -35,9 +38,10 @@ export function GardensPage() {
           <div className="grid2">
             <Field label={t('Type')}><select name="gardenType"><Options values={TYPES} /></select></Field>
             <Field label={t('Sunlight')}><select name="sunlight" defaultValue="PARTIAL"><Options values={['LOW', 'PARTIAL', 'FULL']} /></select></Field>
-            <Field label={t('Area (m²)')}><input name="areaSqm" type="number" min="0" step="0.5" /></Field>
+            <Field label={`${t('Area')} (${areaUnit()})`}><input name="areaSqm" type="number" min="0" step="0.5" /></Field>
             <Field label={t('Water source')}><input name="waterSource" /></Field>
           </div>
+          <Field label={t('Soil type')}><select name="soilType"><option value="">{t('Not set')}</option><Options values={SOILS} /></select></Field>
           <Field label={t('Soil')}><input name="soilInfo" /></Field>
           <Field label={t('Description')}><textarea name="description" /></Field>
         </Form>
@@ -65,13 +69,13 @@ export function GardenPage() {
     <State data={g} error={garden.error}>{() => (
       <>
         <h1>{g!.name}</h1>
-        <p className="muted">{label(g!.gardenType)} · {label(g!.sunlight)}{' '}{t('sun')}{g!.areaSqm ? ` · ${g!.areaSqm} m²` : ''}</p>
+        <p className="muted">{label(g!.gardenType)} · {label(g!.sunlight)}{' '}{t('sun')}{g!.areaSqm ? ` · ${area(g!.areaSqm)}` : ''}</p>
         {g!.description && <p>{g!.description}</p>}
         {canEdit && (
           <details><summary>{t('Edit garden')}</summary>
             <Form submit="Save changes" reset={false} onSubmit={async (v) => {
               await api(`/gardens/${id}`, 'PUT', {
-                name: v.name, gardenType: v.gardenType, sunlight: v.sunlight, areaSqm: num(v.areaSqm), description: text(v.description),
+                name: v.name, gardenType: v.gardenType, sunlight: v.sunlight, areaSqm: areaStored(num(v.areaSqm)), soilType: v.soilType || null, description: text(v.description),
                 soilInfo: text(v.soilInfo), waterSource: text(v.waterSource), locationName: g!.locationName, latitude: g!.latitude, longitude: g!.longitude,
               });
               garden.reload();
@@ -80,14 +84,22 @@ export function GardenPage() {
               <div className="grid2">
                 <Field label={t('Type')}><select name="gardenType" defaultValue={g!.gardenType}><Options values={TYPES} /></select></Field>
                 <Field label={t('Sunlight')}><select name="sunlight" defaultValue={g!.sunlight}><Options values={['LOW', 'PARTIAL', 'FULL']} /></select></Field>
-                <Field label={t('Area (m²)')}><input name="areaSqm" type="number" min="0" step="0.5" defaultValue={g!.areaSqm ?? ''} /></Field>
+                <Field label={`${t('Area')} (${areaUnit()})`}><input name="areaSqm" type="number" min="0" step="0.5" defaultValue={areaShown(g!.areaSqm)} /></Field>
                 <Field label={t('Water source')}><input name="waterSource" defaultValue={g!.waterSource ?? ''} /></Field>
               </div>
+              <Field label={t('Soil type')}><select name="soilType" defaultValue={g!.soilType ?? ''}><option value="">{t('Not set')}</option><Options values={SOILS} /></select></Field>
               <Field label={t('Soil')}><input name="soilInfo" defaultValue={g!.soilInfo ?? ''} /></Field>
               <Field label={t('Description')}><textarea name="description" defaultValue={g!.description ?? ''} /></Field>
             </Form>
           </details>
         )}
+        {canEdit && <button type="button" className="ghost" onClick={() => navigator.geolocation.getCurrentPosition(async (p) => {
+          await api(`/gardens/${id}`, 'PUT', { name: g!.name, gardenType: g!.gardenType, sunlight: g!.sunlight, areaSqm: g!.areaSqm, description: g!.description,
+            soilInfo: g!.soilInfo, soilType: g!.soilType, waterSource: g!.waterSource, locationName: g!.locationName,
+            latitude: Math.round(p.coords.latitude * 100) / 100, longitude: Math.round(p.coords.longitude * 100) / 100 });
+          window.location.reload();
+        }, () => alert('Location was not shared'))}>{t('Use my location for this garden')}</button>}
+        <GardenConditions gardenId={g!.id} />
         <section>
           <h2>{t('Plants')}</h2>
           <State data={plants.data} error={plants.error}>{() => plants.data!.length ? (
@@ -102,7 +114,7 @@ export function GardenPage() {
               <Form submit="Add plant" onSubmit={async (v) => {
                 await api(`/gardens/${id}/plants`, 'POST', {
                   nickname: v.nickname, speciesId: v.speciesId || null, plantedOn: v.plantedOn || null,
-                  containerLitres: num(v.containerLitres), purchaseCost: num(v.purchaseCost),
+                  containerLitres: volumeStored(num(v.containerLitres)), purchaseCost: num(v.purchaseCost),
                   sourceNursery: text(v.sourceNursery), status: 'ACTIVE',
                 });
                 plants.reload();
@@ -112,7 +124,7 @@ export function GardenPage() {
                   {species.data?.map((s) => <option key={s.id} value={s.id}>{s.commonName} ({s.scientificName})</option>)}</select></Field>
                 <div className="grid2">
                   <Field label={t('Planted on')}><input name="plantedOn" type="date" /></Field>
-                  <Field label={t('Pot size (litres)')}><input name="containerLitres" type="number" min="0.1" step="0.1" /></Field>
+                  <Field label={`${t('Pot size')} (${volumeUnit()})`}><input name="containerLitres" type="number" min="0.1" step="0.1" /></Field>
                   <Field label={t('Cost')}><input name="purchaseCost" type="number" min="0" step="0.01" /></Field>
                   <Field label={t('Nursery')}><input name="sourceNursery" /></Field>
                 </div>
@@ -122,6 +134,8 @@ export function GardenPage() {
         </section>
         <p><Link to={`/gardens/${g!.id}/designer`}>{t('Design this garden (plan and 3D view) →')}</Link></p>
         <GrowingSection gardenId={g!.id} canEdit={!!canEdit} />
+        <FoodGrowing gardenId={g!.id} canEdit={!!canEdit} />
+        <GardenInventory gardenId={g!.id} canEdit={!!canEdit} />
         <SensorsSection gardenId={g!.id} owner={g!.role === 'OWNER'} />
         <section>
           <h2>{t('People')}</h2>

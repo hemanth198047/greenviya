@@ -21,7 +21,7 @@ public class OpenMeteoProvider implements WeatherProvider {
     public Forecast fetch(double latitude, double longitude) {
         String url = config.baseUrl() + "/v1/forecast?latitude={lat}&longitude={lon}"
                 + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m"
-                + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max"
+                + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max"
                 + "&timezone=auto&forecast_days=7";
         if (config.apiKey() != null && !config.apiKey().isBlank()) url += "&apikey=" + config.apiKey();
         JsonNode root = RestClient.create().get().uri(url, latitude, longitude).retrieve().body(JsonNode.class);
@@ -34,7 +34,8 @@ public class OpenMeteoProvider implements WeatherProvider {
                     number(daily.path("temperature_2m_max").path(i)),
                     number(daily.path("temperature_2m_min").path(i)),
                     number(daily.path("precipitation_sum").path(i)),
-                    number(daily.path("precipitation_probability_max").path(i))));
+                    number(daily.path("precipitation_probability_max").path(i)),
+                    number(daily.path("wind_speed_10m_max").path(i))));
         }
         return new Forecast(number(current.path("temperature_2m")), number(current.path("relative_humidity_2m")),
                 number(current.path("wind_speed_10m")), days);

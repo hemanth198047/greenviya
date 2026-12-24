@@ -56,12 +56,24 @@ public class NotificationService {
         }
         if (prefs.activityReminders()) remindActivities(userId);
         if (prefs.weather()) {
+            warnGardens(userId);
             db.sql("select latitude, longitude from profiles where user_id = ? and latitude is not null "
                     + "and longitude is not null").param(userId).query(Location.class).optional()
                     .ifPresent(l -> weather.report(l.latitude(), l.longitude()).alerts()
                             .forEach(a -> add(userId, "WEATHER", "Weather alert: " + a.type(),
                                     a.date() + ": " + a.message(), "weather:" + a.type() + ":" + a.date())));
         }
+    }
+
+    /** Warnings for outdoor gardens that have their own location. Indoor gardens are left out. */
+    private void warnGardens(UUID userId) {
+        record Place(UUID id, String name, Double latitude, Double longitude) {}
+        db.sql("select g.id, g.name, g.latitude, g.longitude from gardens g join garden_members m on m.garden_id = g.id "
+                + "where m.user_id = ? and g.garden_type <> 'INDOOR' and g.latitude is not null and g.longitude is not null")
+                .param(userId).query(Place.class).list()
+                .forEach(g -> weather.report(g.latitude(), g.longitude()).alerts()
+                        .forEach(a -> add(userId, "WEATHER", "Weather alert for " + g.name(),
+                                a.date() + ": " + a.message(), "weather:" + g.id() + ":" + a.type() + ":" + a.date())));
     }
 
     /** One reminder for each activity the person has a place on that starts within two days. */

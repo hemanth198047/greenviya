@@ -34,7 +34,12 @@ export function TasksPage() {
       <section><h2>{tr('Calendar')}</h2>
         <div className="actions">{[[7, 'Week'], [30, 'Month'], [90, 'Season'], [365, 'Year']].map(([d, n]) => <button key={n} className={range === d ? '' : 'ghost'} onClick={() => setRange(d as number)}>{n}</button>)}</div>
         <p className="muted">{tr('Dates after the next one are estimates and move with what you record.')}</p>
-        <State data={cal.data} error={cal.error}>{() => <ul className="list">{cal.data!.slice(0, 200).map((d, i) => <li key={i}><strong>{date(d.dueOn)}</strong><small>{label(d.careType)} {d.plantName} · {d.gardenName}</small></li>)}</ul>}</State>
+        <State data={cal.data} error={cal.error}>{() => {
+          const months = new Map<string, Due[]>();
+          cal.data!.forEach((d) => { const m = d.dueOn.slice(0, 7); months.set(m, [...(months.get(m) ?? []), d]); });
+          return <>{[...months].map(([m, items]) => <details key={m} open={range <= 30}><summary>{new Date(`${m}-01T00:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })} ({items.length})</summary>
+            <ul className="list">{items.slice(0, 200).map((d, i) => <li key={i}><strong>{date(d.dueOn)}</strong><small>{label(d.careType)} {d.plantName} · {d.gardenName}</small></li>)}</ul></details>)}</>;
+        }}</State>
       </section>
     </>
   );

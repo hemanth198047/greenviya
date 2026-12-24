@@ -1,3 +1,4 @@
+import { volumeShown, volumeStored, volumeUnit, weightStored, weightUnit } from '../units';
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { api, fetchBlob } from '../api';
@@ -54,7 +55,7 @@ const SYMPTOMS = ['YELLOW_LEAVES', 'BROWN_TIPS', 'WILTING', 'SPOTS', 'WHITE_POWD
 interface Assessment { causes: { name: string; confidence: string; checks: string[]; actions: string[]; prevention: string }[]; disclaimer: string }
 
 export function Health({ plantId }: { plantId: string }) {
-  const past = useLoad(() => api<{ id: string; result: string; createdAt: string }[]>(`/plants/${plantId}/health`), [plantId]);
+  const past = useLoad(() => api<{ id: string; result: string; createdAt: string; outcome: string | null }[]>(`/plants/${plantId}/health`), [plantId]);
   const [picked, setPicked] = useState<string[]>([]);
   const [result, setResult] = useState<Assessment>();
   return (
@@ -87,8 +88,46 @@ export function Health({ plantId }: { plantId: string }) {
           </div>
         )}
       </details>
-      {past.data && past.data.length > 0 && <ul className="list">{past.data.map((a) => <li key={a.id}><small>{date(a.createdAt)}: {a.result}</small></li>)}</ul>}
+      {past.data && past.data.length > 0 && <ul className="list">{past.data.map((a) => <li key={a.id}><small>{date(a.createdAt)}: {a.result}</small>
+        <select aria-label={t('How did it go?')} value={a.outcome ?? ''} onChange={(e) => e.target.value && api(`/plants/${plantId}/health/${a.id}/outcome`, 'PUT', { outcome: e.target.value }).then(past.reload).catch((x: Error) => alert(x.message))}>
+          <option value="">{t('How did it go?')}</option><Options values={['RECOVERED', 'BETTER', 'SAME', 'WORSE', 'LOST']} />
+        </select></li>)}</ul>}
+      <Advice plantId={plantId} />
     </section>
+  );
+}
+
+interface Reading { observations: string; possibleProblems: string[]; nextSteps: string[]; disclaimer: string }
+
+/** Photo reading by the AI service, and questions to human experts. */
+function Advice({ plantId }: { plantId: string }) {
+  const asked = useLoad(() => api<{ id: string; question: string; answer: string | null; expert: string | null; expertField: string | null }[]>(`/plants/${plantId}/health/consultations`), [plantId]);
+  const [reading, setReading] = useState<Reading>();
+  const [message, setMessage] = useState('');
+  async function read(file?: File) {
+    if (!file) return;
+    setMessage('Looking at the photo…');
+    try {
+      setReading(await api<Reading>(`/plants/${plantId}/health/photo`, 'POST', await prepareImage(file)));
+      setMessage('');
+    } catch (e) {
+      setMessage((e as Error).message);
+    }
+  }
+  return (
+    <>
+      <details><summary>{t('Ask about a photo (AI)')}</summary>
+        <Field label={t('Photo of the problem')}><input type="file" accept="image/*" onChange={(e) => read(e.target.files?.[0])} /></Field>
+        {message && <p role="status">{message}</p>}
+        {reading && <div><p>{reading.observations}</p><ul>{[...reading.possibleProblems, ...reading.nextSteps].map((x) => <li key={x}>{x}</li>)}</ul><p className="muted">{reading.disclaimer}</p></div>}
+      </details>
+      <details><summary>{t('Ask an expert')}</summary>
+        {asked.data?.map((c) => <div key={c.id} className="card"><p>{c.question}</p>{c.answer ? <p><strong>{c.expert} ({c.expertField}):</strong> {c.answer}</p> : <p className="muted">{t('Waiting for an answer.')}</p>}</div>)}
+        <Form submit={t('Send question')} onSubmit={async (v) => { await api(`/plants/${plantId}/health/consultations`, 'POST', v); asked.reload(); }}>
+          <Field label={t('Your question')}><textarea name="question" required maxLength={2000} /></Field>
+        </Form>
+      </details>
+    </>
   );
 }
 
@@ -97,12 +136,12 @@ export function Harvest({ plantId }: { plantId: string }) {
   return (
     <details><summary>{t('Record a harvest')}</summary>
       <Form submit="Save harvest" onSubmit={async (v) => {
-        await api(`/plants/${plantId}/harvests`, 'POST', { harvestedOn: v.harvestedOn, weightGrams: num(v.weightGrams), estimatedValue: num(v.estimatedValue) });
+        await api(`/plants/${plantId}/harvests`, 'POST', { harvestedOn: v.harvestedOn, weightGrams: weightStored(num(v.weightGrams)), estimatedValue: num(v.estimatedValue) });
         setSaved(true);
       }}>
         <div className="grid2">
           <Field label={t('Date')}><input name="harvestedOn" type="date" defaultValue={today()} required /></Field>
-          <Field label={t('Weight (grams)')}><input name="weightGrams" type="number" min="0.1" step="0.1" required /></Field>
+          <Field label={`${t('Weight')} (${weightUnit()})`}><input name="weightGrams" type="number" min="0.1" step="0.1" required /></Field>
           <Field label={t('Estimated value')}><input name="estimatedValue" type="number" min="0" step="0.01" /></Field>
         </div>
       </Form>
@@ -131,7 +170,7 @@ export function EditPlant({ passport, onSaved }: { passport: Passport; onSaved: 
         await api(`/plants/${p.id}`, 'PUT', {
           nickname: v.nickname, speciesId: v.speciesId || null, status: v.status, acquiredOn: v.acquiredOn || null,
           plantedOn: v.plantedOn || null, purchaseCost: num(v.purchaseCost), sourceNursery: text(v.sourceNursery),
-          locationNote: text(v.locationNote), containerLitres: num(v.containerLitres), soilMix: text(v.soilMix), notes: text(v.notes),
+          locationNote: text(v.locationNote), containerLitres: volumeStored(num(v.containerLitres)), soilMix: text(v.soilMix), notes: text(v.notes),
         });
         onSaved();
       }}>
@@ -142,7 +181,7 @@ export function EditPlant({ passport, onSaved }: { passport: Passport; onSaved: 
           <Field label={t('Acquired')}><input name="acquiredOn" type="date" defaultValue={p.acquiredOn ?? ''} /></Field>
           <Field label={t('Planted')}><input name="plantedOn" type="date" defaultValue={p.plantedOn ?? ''} /></Field>
           <Field label={t('Cost')}><input name="purchaseCost" type="number" min="0" step="0.01" defaultValue={p.purchaseCost ?? ''} /></Field>
-          <Field label={t('Pot size (L)')}><input name="containerLitres" type="number" min="0.1" step="0.1" defaultValue={p.containerLitres ?? ''} /></Field>
+          <Field label={`${t('Pot size')} (${volumeUnit()})`}><input name="containerLitres" type="number" min="0.1" step="0.1" defaultValue={volumeShown(p.containerLitres)} /></Field>
           <Field label={t('Nursery')}><input name="sourceNursery" defaultValue={p.sourceNursery ?? ''} /></Field>
           <Field label={t('Location')}><input name="locationNote" defaultValue={p.locationNote ?? ''} /></Field>
           <Field label={t('Soil mix')}><input name="soilMix" defaultValue={p.soilMix ?? ''} /></Field>

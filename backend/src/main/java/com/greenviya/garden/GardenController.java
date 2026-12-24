@@ -29,13 +29,14 @@ import org.springframework.web.bind.annotation.*;
 public class GardenController {
     public record Garden(UUID id, String name, String description, String gardenType, String locationName,
             Double latitude, Double longitude, Double areaSqm, String sunlight, String soilInfo,
-            String waterSource, String role, int plantCount) {}
+            String waterSource, String role, int plantCount, String soilType) {}
     record Input(@NotBlank @Size(max = 100) String name, @Size(max = 2000) String description,
-            @NotNull @Pattern(regexp = "INDOOR|BALCONY|TERRACE|KITCHEN|FLOWER|HERBAL|FRUIT|VEGETABLE|VERTICAL|HYDROPONIC|AQUAPONIC|COMMUNITY|SCHOOL|FARM|RESTORATION") String gardenType,
+            @NotNull @Pattern(regexp = "INDOOR|BALCONY|TERRACE|KITCHEN|FLOWER|HERBAL|FRUIT|VEGETABLE|VERTICAL|HYDROPONIC|AQUAPONIC|COMMUNITY|SCHOOL|FARM|RESTORATION|ROOFTOP|MICROGREENS|POLLINATOR|NATIVE|BONSAI|TERRARIUM") String gardenType,
             @Size(max = 120) String locationName, @DecimalMin("-90") @DecimalMax("90") Double latitude,
             @DecimalMin("-180") @DecimalMax("180") Double longitude, @Min(0) Double areaSqm,
             @NotNull @Pattern(regexp = "LOW|PARTIAL|FULL") String sunlight,
-            @Size(max = 500) String soilInfo, @Size(max = 200) String waterSource) {}
+            @Size(max = 500) String soilInfo, @Size(max = 200) String waterSource,
+            @Pattern(regexp = "SANDY|LOAMY|CLAY|POTTING_MIX") String soilType) {}
     record Invite(@NotBlank @Email String email, @NotNull @Pattern(regexp = "EDITOR|VIEWER") String role) {}
     record Accept(@NotBlank String code) {}
     public record Member(UUID userId, String displayName, String role) {}
@@ -43,7 +44,8 @@ public class GardenController {
     private static final String SELECT = """
             select g.id, g.name, g.description, g.garden_type, g.location_name, g.latitude, g.longitude, g.area_sqm,
                    g.sunlight, g.soil_info, g.water_source, m.role,
-                   (select count(*) from plants p where p.garden_id = g.id and p.status = 'ACTIVE') as plant_count
+                   (select count(*) from plants p where p.garden_id = g.id and p.status = 'ACTIVE') as plant_count,
+                   g.soil_type
             from gardens g join garden_members m on m.garden_id = g.id and m.user_id = ?
             """;
 
@@ -74,9 +76,9 @@ public class GardenController {
     Garden create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Input g) {
         UUID id = db.sql("""
                 insert into gardens(name, description, garden_type, location_name, latitude, longitude, area_sqm,
-                  sunlight, soil_info, water_source) values (?,?,?,?,?,?,?,?,?,?) returning id""")
+                  sunlight, soil_info, water_source, soil_type) values (?,?,?,?,?,?,?,?,?,?,?) returning id""")
                 .params(g.name(), g.description(), g.gardenType(), g.locationName(), g.latitude(), g.longitude(),
-                        g.areaSqm(), g.sunlight(), g.soilInfo(), g.waterSource())
+                        g.areaSqm(), g.sunlight(), g.soilInfo(), g.waterSource(), g.soilType())
                 .query(UUID.class).single();
         db.sql("insert into garden_members(garden_id, user_id, role) values (?,?,'OWNER')")
                 .params(id, Current.id(jwt)).update();
@@ -88,9 +90,9 @@ public class GardenController {
         access.require(Current.id(jwt), id, Role.EDITOR);
         db.sql("""
                 update gardens set name=?, description=?, garden_type=?, location_name=?, latitude=?, longitude=?,
-                  area_sqm=?, sunlight=?, soil_info=?, water_source=? where id=?""")
+                  area_sqm=?, sunlight=?, soil_info=?, water_source=?, soil_type=? where id=?""")
                 .params(g.name(), g.description(), g.gardenType(), g.locationName(), g.latitude(), g.longitude(),
-                        g.areaSqm(), g.sunlight(), g.soilInfo(), g.waterSource(), id)
+                        g.areaSqm(), g.sunlight(), g.soilInfo(), g.waterSource(), g.soilType(), id)
                 .update();
         return get(jwt, id);
     }

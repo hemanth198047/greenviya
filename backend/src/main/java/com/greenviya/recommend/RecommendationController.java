@@ -18,7 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 /** "What should I grow?" Rule-based, and every suggestion says why. */
 @RestController
 public class RecommendationController {
-    public record Recommendation(Species species, List<String> reasons, List<String> cautions) {}
+    public record Recommendation(Species species, List<String> reasons, List<String> cautions, String resources,
+            String calendar) {}
     private record Context(String spaceType, String sunlight, String experience, String waterAvailability,
             boolean hasPets, boolean hasChildren) {}
     private record Scored(Recommendation rec, int score) {}
@@ -34,7 +35,9 @@ public class RecommendationController {
     /** goal: ANY, FOOD, POLLINATORS or LOW_MAINTENANCE */
     @GetMapping("/api/v1/recommendations")
     List<Recommendation> recommend(@AuthenticationPrincipal Jwt jwt,
-            @RequestParam(required = false) String sunlight, @RequestParam(defaultValue = "ANY") String goal) {
+            @RequestParam(required = false) String sunlight, @RequestParam(defaultValue = "ANY") String goal,
+            @RequestParam(defaultValue = "false") boolean fragrant, @RequestParam(defaultValue = "false") boolean privacy,
+            @RequestParam(defaultValue = "false") boolean shade, @RequestParam(required = false) String nativeTo) {
         UUID me = Current.id(jwt);
         Context c = db.sql("select space_type, sunlight, experience, water_availability, has_pets, has_children "
                 + "from profiles where user_id = ?").param(me).query(Context.class).single();
@@ -47,6 +50,11 @@ public class RecommendationController {
         List<Scored> out = new ArrayList<>();
         for (Species s : db.sql("select * from species").query(Species.class).list()) {
             if (level(s.sunlight()) > level(light)) continue;
+            if (fragrant && !s.fragrant()) continue;
+            if (privacy && !s.privacyScreen()) continue;
+            if (shade && "FULL".equals(s.sunlight())) continue;
+            if (nativeTo != null && !nativeTo.isBlank()
+                    && !s.nativeRange().toLowerCase().contains(nativeTo.trim().toLowerCase())) continue;
             if (c.hasPets() && Boolean.TRUE.equals(s.toxicToPets())) continue;
             if (c.hasChildren() && Boolean.TRUE.equals(s.toxicToHumans())) continue;
             if (smallSpace && "TREE".equals(s.category())) continue;
@@ -81,10 +89,30 @@ public class RecommendationController {
                 cautions.add("Toxicity has not been assessed; verify before buying");
             }
             if (s.minPotLitres() != null) reasons.add("Use a pot of at least " + Math.round(s.minPotLitres()) + " L");
-            out.add(new Scored(new Recommendation(s, reasons, cautions), score));
+            out.add(new Scored(new Recommendation(s, reasons, cautions, resources(s),
+                    calendar(s.sowMonths())), score));
         }
         out.sort(Comparator.comparingInt(Scored::score).reversed());
         return out.stream().limit(12).map(Scored::rec).toList();
+    }
+
+    /** Estimated from the base watering interval and smallest pot; real use depends on weather. */
+    private static String resources(Species s) {
+        if (s.minPotLitres() == null) return "Water about every " + s.waterIntervalDays() + " days.";
+        double weekly = s.minPotLitres() * 0.2 * 7 / s.waterIntervalDays();
+        return "Pot of " + Math.round(s.minPotLitres()) + " L or more, roughly "
+                + Math.max(1, Math.round(weekly)) + " L of water a week (estimate).";
+    }
+
+    private static String calendar(String sowMonths) {
+        List<String> names = new ArrayList<>();
+        for (String m : sowMonths.split(",")) {
+            if (!m.isBlank()) {
+                names.add(java.time.Month.of(Integer.parseInt(m.trim()))
+                        .getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.ENGLISH));
+            }
+        }
+        return names.isEmpty() ? "" : "Sow or plant: " + String.join(", ", names) + " (peninsular India)";
     }
 
     private static int level(String light) {

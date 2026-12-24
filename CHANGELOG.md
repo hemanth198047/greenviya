@@ -1,4 +1,8 @@
 # Changelog
+## 0.12.0 (24 Dec 2026)
+Batch 12: weather warnings per garden, soil and growth stage in care intervals, planting windows, recommendation
+filters, garden photos, light zones, equipment, health score, photo health reading, follow-up, expert questions,
+microgreens, seeds, crop rotation, family plan, savings, imperial display units on the web.
 ## 0.11.0 (24 Dec 2026)
 Batch 11: site assessment and planting safeguards, expert review, native species suggestions, tree care log,
 caretakers, replacements, survival reports, tree stages, milestones, risks, templates, volunteer skills and jobs.

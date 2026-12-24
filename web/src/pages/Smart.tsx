@@ -10,7 +10,7 @@ import { t } from '../i18n';
 
 interface Identification { candidates: { commonName: string; scientificName: string; confidencePercent: number; why: string }[]; note: string }
 interface Proposal { title: string; dueOn: string }
-interface Recommendation { species: Species; reasons: string[]; cautions: string[] }
+interface Recommendation { species: Species; reasons: string[]; cautions: string[]; resources: string; calendar: string }
 
 export function IdentifyPage() {
   const [result, setResult] = useState<Identification>();
@@ -69,16 +69,22 @@ export function CompanionPage() {
 
 export function RecommendPage() {
   const [goal, setGoal] = useState('ANY');
-  const { data, error } = useLoad(() => api<Recommendation[]>(`/recommendations?goal=${goal}`), [goal]);
+  const [only, setOnly] = useState({ fragrant: false, privacy: false, shade: false });
+  const [region, setRegion] = useState('');
+  const query = `goal=${goal}&fragrant=${only.fragrant}&privacy=${only.privacy}&shade=${only.shade}&nativeTo=${encodeURIComponent(region)}`;
+  const { data, error } = useLoad(() => api<Recommendation[]>(`/recommendations?${query}`), [query]);
   return (
     <>
       <h1>{t('What should I grow?')}</h1>
       <p className="muted">{t('Based on your space and household in Settings.')}</p>
       <Field label={t('Goal')}><select value={goal} onChange={(e) => setGoal(e.target.value)}><Options values={['ANY', 'FOOD', 'POLLINATORS', 'LOW_MAINTENANCE']} /></select></Field>
+      <div className="actions">{(['fragrant', 'privacy', 'shade'] as const).map((k) => <label key={k} className="check"><input type="checkbox" checked={only[k]} onChange={(e) => setOnly({ ...only, [k]: e.target.checked })} /> {t(k === 'fragrant' ? 'Fragrant' : k === 'privacy' ? 'Privacy screen' : 'Copes with shade')}</label>)}</div>
+      <Field label={t('Native to (region)')}><input value={region} maxLength={40} onChange={(e) => setRegion(e.target.value)} /></Field>
       <State data={data} error={error}>{() => data!.length ? <div className="cards">{data!.map((r) => (
         <article key={r.species.id} className="card">
           <h3>{r.species.commonName}</h3><small>{label(r.species.sunlight)}{' '}{t('sun')}</small>
           <ul>{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+          <small className="muted">{r.resources} {r.calendar}</small>
           {r.cautions.map((x) => <small key={x} className="advice">{x}</small>)}
         </article>
       ))}</div> : <Empty title={t('No match')}><p>{t('Try another goal or update your sunlight in Settings.')}</p></Empty>}</State>

@@ -66,6 +66,12 @@ public class WeatherService {
     private Forecast read(String payload) { return json.readValue(payload, Forecast.class); }
 
     private Report build(String status, Forecast f, WeatherProvider p, OffsetDateTime at) {
+        List<Alert> alerts = warnings(f);
+        return new Report(status, f, alerts, p.attribution(), at);
+    }
+
+    /** Warnings for the next three days, and a dry spell over the whole forecast. */
+    static List<Alert> warnings(Forecast f) {
         List<Alert> alerts = new ArrayList<>();
         for (Forecast.Day d : f.days().stream().limit(3).toList()) {
             if (d.maxC() != null && d.maxC() >= 38) alerts.add(new Alert("HEAT", d.date(),
@@ -74,11 +80,19 @@ public class WeatherService {
                     "Frost risk. Cover or move cold-sensitive plants."));
             if (d.rainMm() != null && d.rainMm() >= 30) alerts.add(new Alert("HEAVY_RAIN", d.date(),
                     "Heavy rain expected. Check drainage and move pots that can waterlog."));
+            if (d.windMaxKmh() != null && d.windMaxKmh() >= 40) alerts.add(new Alert("WIND", d.date(),
+                    "Strong wind. Secure tall plants and hanging containers."));
         }
-        if (f.windKmh() != null && f.windKmh() >= 40) {
+        boolean windy = alerts.stream().anyMatch(a -> a.type().equals("WIND"));
+        if (!windy && f.windKmh() != null && f.windKmh() >= 40) {
             alerts.add(new Alert("WIND", f.days().isEmpty() ? "" : f.days().get(0).date(),
                     "Strong wind. Secure tall plants and hanging containers."));
         }
-        return new Report(status, f, alerts, p.attribution(), at);
+        if (f.days().size() >= 7 && f.days().stream().allMatch(d -> d.rainMm() != null && d.rainMm() < 1
+                && d.maxC() != null && d.maxC() >= 32)) {
+            alerts.add(new Alert("DRY_SPELL", f.days().get(0).date(),
+                    "A hot week with no real rain is forecast. Mulch, and plan your water."));
+        }
+        return alerts;
     }
 }

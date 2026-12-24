@@ -7,7 +7,12 @@ import java.util.List;
 
 /** Pure interval calculation so every adjustment can be explained to the gardener. */
 public final class CareEngine {
-    public record Conditions(Double containerLitres, String sunlight, boolean outdoors, Forecast forecast) {}
+    public record Conditions(Double containerLitres, String sunlight, boolean outdoors, Forecast forecast,
+            String soilType, String growthStage) {
+        public Conditions(Double containerLitres, String sunlight, boolean outdoors, Forecast forecast) {
+            this(containerLitres, sunlight, outdoors, forecast, null, null);
+        }
+    }
     public record Result(int days, String reason) {}
 
     private CareEngine() {}
@@ -49,8 +54,26 @@ public final class CareEngine {
                     reasons.add("humid air");
                 }
             }
+            if ("SANDY".equals(c.soilType())) {
+                days *= 0.8;
+                reasons.add("sandy soil drains fast");
+            } else if ("CLAY".equals(c.soilType())) {
+                days *= 1.2;
+                reasons.add("clay holds water");
+            }
+            if ("SEEDLING".equals(c.growthStage())) {
+                days *= 0.7;
+                reasons.add("seedling roots are shallow");
+            } else if ("DORMANT".equals(c.growthStage())) {
+                days *= 1.6;
+                reasons.add("resting plant");
+            }
             if (adaptiveFactor > 1.01) reasons.add("you found the soil still wet");
             if (adaptiveFactor < 0.99) reasons.add("you found the soil very dry");
+        }
+        if ("FERTILIZE".equals(careType) && "DORMANT".equals(c.growthStage())) {
+            days *= 2;
+            reasons.add("resting plant");
         }
         return new Result((int) Math.max(1, Math.round(days)), String.join(", ", reasons));
     }

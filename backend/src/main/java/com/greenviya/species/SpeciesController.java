@@ -13,7 +13,7 @@ public class SpeciesController {
             String category, String nativeRange, String sunlight, int waterIntervalDays,
             Integer fertilizeIntervalDays, Integer pruneIntervalDays, String difficulty, Double minTempC,
             Double maxTempC, Double minPotLitres, boolean edible, boolean pollinatorFriendly, Boolean toxicToPets,
-            Boolean toxicToHumans, String toxicityNote, String sowMonths, String description, String reviewStatus) {}
+            Boolean toxicToHumans, String toxicityNote, String sowMonths, String description, String reviewStatus, boolean fragrant, boolean privacyScreen) {}
 
     private final JdbcClient db;
 
