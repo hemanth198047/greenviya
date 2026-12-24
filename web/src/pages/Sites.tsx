@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import { MapView } from '../MapView';
 import { Field, Form, State, num, text, useLoad } from '../ui';
+import { t as tr } from '../i18n';
 
 export interface Site { id: string; name: string; boundary: number[][]; areaSqm: number; soilNotes: string | null; waterSource: string | null; accessNotes: string | null }
 interface Plan { id: string; name: string; spacingM: number; usablePercent: number; totalTrees: number; estimatedCost: number | null; currency: string; species: { name: string; sharePercent: number; trees: number; nativeRange: string | null; reviewStatus: string | null }[] }
@@ -21,13 +22,13 @@ function Builder({ base, manage }: { base: string; manage: boolean }) {
   const [rows, setRows] = useState(3);
   return (
     <div>
-      <h4>Forest Builder</h4>
-      <p className="muted">Counts follow from area and spacing. Ask a local ecologist which species suit this site before planting.</p>
+      <h4>{tr('Forest Builder')}</h4>
+      <p className="muted">{tr('Counts follow from area and spacing. Ask a local ecologist which species suit this site before planting.')}</p>
       <State data={plans.data} error={plans.error}>{() => <>{plans.data!.map((p) => (
         <article key={p.id} className="card">
           <h3>{p.name}</h3>
-          <small>{p.totalTrees.toLocaleString()} trees · {p.spacingM} m spacing · {p.usablePercent}% of the area{p.estimatedCost != null ? ` · about ${p.currency} ${p.estimatedCost.toLocaleString()} for saplings` : ''}</small>
-          <table><thead><tr><th>Species</th><th>Share</th><th>Trees</th><th>Native range in catalogue</th></tr></thead>
+          <small>{p.totalTrees.toLocaleString()}{' '}{tr('trees ·')}{' '}{p.spacingM}{' '}{tr('m spacing ·')}{' '}{p.usablePercent}{tr('% of the area')}{p.estimatedCost != null ? ` · about ${p.currency} ${p.estimatedCost.toLocaleString()} for saplings` : ''}</small>
+          <table><thead><tr><th>{tr('Species')}</th><th>{tr('Share')}</th><th>{tr('Trees')}</th><th>{tr('Native range in catalogue')}</th></tr></thead>
             <tbody>{p.species.map((s) => <tr key={s.name}><td>{s.name}</td><td>{s.sharePercent}%</td><td>{s.trees}</td><td>{s.nativeRange ? `${s.nativeRange}${s.reviewStatus === 'UNREVIEWED' ? ' (unreviewed)' : ''}` : 'Not known'}</td></tr>)}</tbody></table>
         </article>
       ))}</>}</State>
@@ -37,20 +38,20 @@ function Builder({ base, manage }: { base: string; manage: boolean }) {
         plans.reload();
       }}>
         <div className="grid2">
-          <Field label="Plan name"><input name="name" required maxLength={100} /></Field>
-          <Field label="Spacing between trees (m)"><input name="spacingM" type="number" step="0.1" min={0.3} required /></Field>
-          <Field label="Plantable share of area (%)"><input name="usablePercent" type="number" min={1} max={100} defaultValue={80} required /></Field>
-          <Field label="Cost per sapling"><input name="unitCost" type="number" step="0.01" min={0.01} /></Field>
-          <Field label="Currency"><input name="currency" defaultValue="INR" minLength={3} maxLength={3} required /></Field>
+          <Field label={tr('Plan name')}><input name="name" required maxLength={100} /></Field>
+          <Field label={tr('Spacing between trees (m)')}><input name="spacingM" type="number" step="0.1" min={0.3} required /></Field>
+          <Field label={tr('Plantable share of area (%)')}><input name="usablePercent" type="number" min={1} max={100} defaultValue={80} required /></Field>
+          <Field label={tr('Cost per sapling')}><input name="unitCost" type="number" step="0.01" min={0.01} /></Field>
+          <Field label={tr('Currency')}><input name="currency" defaultValue="INR" minLength={3} maxLength={3} required /></Field>
         </div>
         {Array.from({ length: rows }, (_, i) => (
           <div className="grid2" key={i}>
-            <Field label={`Species ${i + 1} from catalogue`}><select name={`sp${i}`}><option value="">Other</option>{trees.data?.map((t) => <option key={t.id} value={t.id}>{t.commonName}</option>)}</select></Field>
-            <Field label="Or type a name"><input name={`name${i}`} maxLength={120} /></Field>
-            <Field label="Share (%)"><input name={`share${i}`} type="number" min={1} max={100} /></Field>
+            <Field label={`Species ${i + 1} from catalogue`}><select name={`sp${i}`}><option value="">{tr('Other')}</option>{trees.data?.map((t) => <option key={t.id} value={t.id}>{t.commonName}</option>)}</select></Field>
+            <Field label={tr('Or type a name')}><input name={`name${i}`} maxLength={120} /></Field>
+            <Field label={tr('Share (%)')}><input name={`share${i}`} type="number" min={1} max={100} /></Field>
           </div>
         ))}
-        <button type="button" className="ghost" onClick={() => setRows(rows + 1)}>Add a species row</button>
+        <button type="button" className="ghost" onClick={() => setRows(rows + 1)}>{tr('Add a species row')}</button>
       </Form>}
     </div>
   );
@@ -61,18 +62,18 @@ export function Sites({ projectId, manage, participant }: { projectId: string; m
   const [open, setOpen] = useState('');
   return (
     <section>
-      <h2>Sites</h2>
+      <h2>{tr('Sites')}</h2>
       <State data={data} error={error}>{() => <>
         {participant && <MapView pins={data!.filter((s) => s.boundary.length).map((s) => ({ id: s.id, title: s.name, lat: s.boundary.reduce((a, p) => a + p[0], 0) / s.boundary.length, lon: s.boundary.reduce((a, p) => a + p[1], 0) / s.boundary.length }))} />}
-        {!data!.length && <p className="muted">No sites yet.</p>}
+        {!data!.length && <p className="muted">{tr('No sites yet.')}</p>}
         {data!.map((s) => (
           <article key={s.id} className="card">
             <h3>{s.name}</h3>
-            <small>About {s.areaSqm.toLocaleString()} m² (estimate, not a survey)</small>
-            {s.soilNotes && <p>Soil: {s.soilNotes}</p>}
-            {s.waterSource && <p>Water: {s.waterSource}</p>}
-            {s.accessNotes && <p>Access: {s.accessNotes}</p>}
-            <button className="ghost" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? '' : s.id)}>Planting plans</button>
+            <small>{tr('About')}{' '}{s.areaSqm.toLocaleString()}{' '}{tr('m² (estimate, not a survey)')}</small>
+            {s.soilNotes && <p>{tr('Soil:')}{' '}{s.soilNotes}</p>}
+            {s.waterSource && <p>{tr('Water:')}{' '}{s.waterSource}</p>}
+            {s.accessNotes && <p>{tr('Access:')}{' '}{s.accessNotes}</p>}
+            <button className="ghost" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? '' : s.id)}>{tr('Planting plans')}</button>
             {open === s.id && <Builder base={`/projects/${projectId}/sites/${s.id}`} manage={manage} />}
           </article>
         ))}
@@ -81,12 +82,12 @@ export function Sites({ projectId, manage, participant }: { projectId: string; m
         await api(`/projects/${projectId}/sites`, 'POST', { name: v.name, boundary: parsePoints(v.boundary), soilNotes: text(v.soilNotes), waterSource: text(v.waterSource), accessNotes: text(v.accessNotes) });
         reload();
       }}>
-        <Field label="Site name"><input name="name" required maxLength={100} /></Field>
-        <Field label="Boundary corners, one 'latitude, longitude' per line, in order"><textarea name="boundary" required placeholder={'12.9716, 77.5946\n12.9716, 77.5956\n12.9724, 77.5956'} /></Field>
+        <Field label={tr('Site name')}><input name="name" required maxLength={100} /></Field>
+        <Field label={tr('Boundary corners, one \'latitude, longitude\' per line, in order')}><textarea name="boundary" required placeholder={'12.9716, 77.5946\n12.9716, 77.5956\n12.9724, 77.5956'} /></Field>
         <div className="grid2">
-          <Field label="Soil"><input name="soilNotes" maxLength={500} /></Field>
-          <Field label="Water source"><input name="waterSource" maxLength={200} /></Field>
-          <Field label="Access"><input name="accessNotes" maxLength={500} /></Field>
+          <Field label={tr('Soil')}><input name="soilNotes" maxLength={500} /></Field>
+          <Field label={tr('Water source')}><input name="waterSource" maxLength={200} /></Field>
+          <Field label={tr('Access')}><input name="accessNotes" maxLength={500} /></Field>
         </div>
       </Form>}
     </section>

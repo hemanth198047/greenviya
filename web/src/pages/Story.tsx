@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useState } from 'react';
 
 // Original story written for this app. Each choice leads to another page; there is no losing.
@@ -14,7 +15,7 @@ const PAGES: Record<string, { text: string; choices: [string, string][] }> = {
 export function Story() {
   const [at, setAt] = useState('start');
   return (
-    <section><h2>Story: the pocket seed</h2>
+    <section><h2>{t('Story: the pocket seed')}</h2>
       <p aria-live="polite">{PAGES[at].text}</p>
       <div className="actions">{PAGES[at].choices.map(([name, to]) => <button key={name} className="ghost" onClick={() => setAt(to)}>{name}</button>)}</div>
     </section>

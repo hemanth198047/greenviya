@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import { NavLink, Route, Routes, useNavigate } from 'react-router-dom';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { api, refreshSession, setSignedOutHandler, signOut } from './api';
 import { AuthPage } from './pages/Auth';
 import { GardenPage, GardensPage } from './pages/Gardens';
@@ -13,6 +13,7 @@ import { DesignerPage } from './pages/Designer';
 import { EncyclopediaPage, SpeciesDetailPage } from './pages/Encyclopedia';
 import { GoalsPage } from './pages/Engage';
 import { HelpPage } from './pages/Help';
+import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/Legal';
 import { ResetPage, VerifyPage } from './pages/Recovery';
 import { OfflinePage } from './OfflinePage';
 import { clearOffline, hasOfflineData, sync } from './offline';
@@ -47,6 +48,15 @@ const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/e
 export function App() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out'>('checking');
   const nav = useNavigate();
+  const { pathname } = useLocation();
+  const first = useRef(true);
+  // Name each page, and move reading focus to it after navigation as a full page load would.
+  useEffect(() => {
+    const entry = NAV.find(([to]) => to !== '/' && pathname.startsWith(to));
+    document.title = entry ? `${t(entry[1])} · Greenviya` : 'Greenviya';
+    if (first.current) { first.current = false; return; }
+    document.getElementById('content')?.focus();
+  }, [pathname]);
   const [admin, setAdmin] = useState(false);
   const [off, setOff] = useState<string[]>([]);
   useEffect(() => { api<{ disabledFeatures: string[] }>('/config/public').then((c) => setOff(c.disabledFeatures)).catch(() => {}); }, [auth]);
@@ -67,9 +77,12 @@ export function App() {
     setSignedOutHandler(() => setAuth('out'));
     refreshSession().then((ok) => setAuth(ok ? 'in' : 'out'));
   }, []);
+  if (location.pathname === '/privacy') return <PrivacyPage />;
+  if (location.pathname === '/terms') return <TermsPage />;
+  if (location.pathname === '/delete-account') return <DeleteAccountPage />;
   if (location.pathname === '/reset') return <ResetPage />;
   if (location.pathname === '/verify') return <VerifyPage />;
-  if (auth === 'checking') return <p className="muted center" role="status">Loading…</p>;
+  if (auth === 'checking') return <p className="muted center" role="status">{t('Loading…')}</p>;
   if (auth === 'out') {
     if (!navigator.onLine && hasOfflineData() && !kids) return <OfflinePage />;
     // Signing in with the password also ends children's mode.
@@ -78,13 +91,14 @@ export function App() {
   if (kids) return <main className="auth"><KidsPage /><ExitKids onExit={() => childMode(false)} /></main>;
   return (
     <div className="shell">
-      <nav aria-label="Main">
+      <a className="skip" href="#content">{t('Skip to content')}</a>
+      <nav aria-label={t('Main')}>
         <span className="brand">Greenviya</span>
         {NAV.filter(([to]) => !off.includes(FEATURE[to] ?? '')).map(([to, name]) => <NavLink key={to} to={to} end={to === '/'}>{t(name)}</NavLink>)}
-        {admin && <NavLink to="/admin">Admin</NavLink>}
+        {admin && <NavLink to="/admin">{t('Admin')}</NavLink>}
       </nav>
-      <main>
-        <Suspense fallback={<p className="muted" role="status">Loading…</p>}>
+      <main id="content" tabIndex={-1}>
+        <Suspense fallback={<p className="muted" role="status">{t('Loading…')}</p>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/onboarding" element={<Onboarding onDone={() => nav('/')} />} />
@@ -123,7 +137,7 @@ export function App() {
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/settings" element={<SettingsPage onSignOut={async () => { clearOffline(); clearCart(); await signOut(); nav('/'); setAuth('out'); }} />} />
-          <Route path="*" element={<Empty title="Page not found" />} />
+          <Route path="*" element={<Empty title={t('Page not found')} />} />
         </Routes>
         </Suspense>
       </main>

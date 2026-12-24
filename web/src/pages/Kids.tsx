@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import { Story } from './Story';
 import { Field, Form, Options, State, useLoad } from '../ui';
+import { t } from '../i18n';
 
 interface Kid { id: string; nickname: string; ageBand: string; activities: number; days: number }
 
@@ -33,40 +34,40 @@ function Memory({ onDone }: { onDone: () => void }) {
     }
   }
   return (
-    <section><h2>Find the pairs</h2>
+    <section><h2>{t('Find the pairs')}</h2>
       <div className="memory">{cards.map((c, i) => {
         const shown = open.includes(i) || found.includes(c);
         return <button key={i} className="ghost" aria-label={shown ? c : `Hidden card ${i + 1}`} onClick={() => flip(i)}>{shown ? c : '🍃'}</button>;
       })}</div>
-      {found.length === PAIRS.length && <p role="status">You found them all!</p>}
-      <button onClick={() => { setCards(shuffled()); setOpen([]); setFound([]); }}>New game</button>
+      {found.length === PAIRS.length && <p role="status">{t('You found them all!')}</p>}
+      <button onClick={() => { setCards(shuffled()); setOpen([]); setFound([]); }}>{t('New game')}</button>
     </section>
   );
 }
 
 function Profiles({ kids, reload, onStartKidsMode }: { kids: Kid[]; reload: () => void; onStartKidsMode: () => void }) {
   return (
-    <section><h2>For grown-ups</h2>
-      <p className="muted">Optional profiles hold only a nickname, an age band and which activities were finished.</p>
+    <section><h2>{t('For grown-ups')}</h2>
+      <p className="muted">{t('Optional profiles hold only a nickname, an age band and which activities were finished.')}</p>
       <ul className="list">{kids.map((k) => (
-        <li key={k.id}><div><strong>{k.nickname}</strong><small>{k.activities} activities on {k.days} day(s)</small></div>
-          <button className="ghost" onClick={async () => { if (confirm(`Delete ${k.nickname}'s profile and record?`)) { await api(`/kids/${k.id}`, 'DELETE'); reload(); } }}>Delete</button></li>
+        <li key={k.id}><div><strong>{k.nickname}</strong><small>{k.activities}{' '}{t('activities on')}{' '}{k.days}{' '}{t('day(s)')}</small></div>
+          <button className="ghost" onClick={async () => { if (confirm(`Delete ${k.nickname}'s profile and record?`)) { await api(`/kids/${k.id}`, 'DELETE'); reload(); } }}>{t('Delete')}</button></li>
       ))}</ul>
       <Form submit="Add profile" onSubmit={async (v) => { await api('/kids', 'POST', v); reload(); }}>
-        <div className="grid2"><Field label="Nickname"><input name="nickname" required maxLength={30} /></Field>
-          <Field label="Age"><select name="ageBand"><Options values={['UNDER_6', '6_TO_9', '10_TO_12']} /></select></Field></div>
+        <div className="grid2"><Field label={t('Nickname')}><input name="nickname" required maxLength={30} /></Field>
+          <Field label={t('Age')}><select name="ageBand"><Options values={['UNDER_6', '6_TO_9', '10_TO_12']} /></select></Field></div>
       </Form>
-      <button onClick={onStartKidsMode}>Start children's mode</button>
-      <p className="muted">Shows only this page until your password is entered. It is a convenience, not a parental control: use your device's controls too.</p>
+      <button onClick={onStartKidsMode}>{t('Start children\'s mode')}</button>
+      <p className="muted">{t('Shows only this page until your password is entered. It is a convenience, not a parental control: use your device\'s controls too.')}</p>
     </section>
   );
 }
 
 export function ExitKids({ onExit }: { onExit: () => void }) {
   return (
-    <details><summary>Grown-ups: leave children's mode</summary>
+    <details><summary>{t('Grown-ups: leave children\'s mode')}</summary>
       <Form submit="Leave" onSubmit={async (v) => { await api('/account/verify-password', 'POST', { password: v.password }); onExit(); }}>
-        <Field label="Your password"><input name="password" type="password" required autoComplete="current-password" /></Field>
+        <Field label={t('Your password')}><input name="password" type="password" required autoComplete="current-password" /></Field>
       </Form>
     </details>
   );
@@ -90,13 +91,13 @@ export function KidsPage({ onStartKidsMode }: { onStartKidsMode?: () => void }) 
   }
   return (
     <>
-      <h1>Green Kids</h1>
-      <p className="muted">For grown-ups: stay with young children outdoors, and remind them not to taste any plant.</p>
-      {!!kids.data?.length && <Field label="Who is playing?"><select value={who} onChange={(e) => setWho(e.target.value)}><option value="">Just playing</option>
+      <h1>{t('Green Kids')}</h1>
+      <p className="muted">{t('For grown-ups: stay with young children outdoors, and remind them not to taste any plant.')}</p>
+      {!!kids.data?.length && <Field label={t('Who is playing?')}><select value={who} onChange={(e) => setWho(e.target.value)}><option value="">{t('Just playing')}</option>
         {kids.data.map((k) => <option key={k.id} value={k.id}>{k.nickname}</option>)}</select></Field>}
       {note && <p role="status">{note}</p>}
       <Memory onDone={() => record('MEMORY')} />
-      <section><h2>Nature quiz</h2>{QUIZ.map((q, i) => (
+      <section><h2>{t('Nature quiz')}</h2>{QUIZ.map((q, i) => (
         <fieldset key={q.q}><legend>{q.q}</legend>
           {q.options.map((o, j) => <label key={o} className="check"><input type="radio" name={`k${i}`} onChange={() => {
             const next = { ...answers, [i]: j };
@@ -106,15 +107,15 @@ export function KidsPage({ onStartKidsMode }: { onStartKidsMode?: () => void }) 
           {answers[i] !== undefined && <p role="status">{answers[i] === q.answer ? 'Yes, well done!' : 'Good try. Pick again.'}</p>}
         </fieldset>
       ))}</section>
-      <section><h2>Scavenger hunt</h2>{HUNT.map((h) => <label key={h} className="check"><input type="checkbox" onChange={(e) => {
+      <section><h2>{t('Scavenger hunt')}</h2>{HUNT.map((h) => <label key={h} className="check"><input type="checkbox" onChange={(e) => {
         const next = e.target.checked ? [...hunted, h] : hunted.filter((x) => x !== h);
         setHunted(next);
         if (next.length === HUNT.length) record('HUNT');
       }} /> {h}</label>)}</section>
       <Story />
-      <section><h2>Grow a seed</h2>
-        <ol><li>Put damp cotton in a clear jar.</li><li>Press a green gram seed against the glass.</li><li>Keep it near a window and keep the cotton damp.</li><li>Draw what you see each day. Which comes first, the root or the shoot?</li></ol>
-        {who && <button className="ghost" onClick={() => record('SEED')}>I planted my seed</button>}
+      <section><h2>{t('Grow a seed')}</h2>
+        <ol><li>{t('Put damp cotton in a clear jar.')}</li><li>{t('Press a green gram seed against the glass.')}</li><li>{t('Keep it near a window and keep the cotton damp.')}</li><li>{t('Draw what you see each day. Which comes first, the root or the shoot?')}</li></ol>
+        {who && <button className="ghost" onClick={() => record('SEED')}>{t('I planted my seed')}</button>}
       </section>
       {onStartKidsMode && <State data={kids.data} error={kids.error}>{() => <Profiles kids={kids.data!} reload={kids.reload} onStartKidsMode={onStartKidsMode} />}</State>}
     </>

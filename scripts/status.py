@@ -165,6 +165,22 @@ b9("Mobile alerts", "In-app notices")
 b9("Mobile tree inspections", "Record survival checks for project teams")
 b9("Mobile offline sync", "Saved lists, send queue, replay-safe records and clear status", ["Edits are not offered offline, so there is no conflict merging", "Photos wait in app storage until sent"])
 
+# ---- Batch 10 (languages, quality, launch readiness)
+def b10(feature, desc, issues=()):
+    f("quality", feature, desc, phase=1, issues=list(issues), be="Implemented", db="Implemented")
+
+b10("Web Hindi and Kannada", "Interface text on all web screens", ["Machine drafted; needs native review", "Some sentences are translated in fragments", "Server messages and content stay in English"])
+b10("Mobile Hindi and Kannada", "Interface text and language choice", ["Machine drafted; needs native review"])
+b10("Account deletion on mobile", "Delete the account inside the app", ["Never run on a device"])
+b10("Privacy, terms and deletion pages", "Public pages reachable signed out", ["Draft wording; needs legal review"])
+b10("Sign-in hardening", "Per-account lockout, weak password refusal, sensor rate limit", ["In memory, so per server instance"])
+b10("Web security headers", "Content security policy and related headers in nginx", ["Not checked against a deployed site"])
+b10("API documentation off by default", "Served only when API_DOCS=true")
+b10("Web accessibility basics", "Skip link, page titles and focus after navigation", ["No screen reader or contrast audit"])
+b10("Store preparation", "Icons, splash, build profiles, listing and data safety drafts", ["Nothing submitted; needs developer accounts"])
+b10("Automated test starter", "Unit and HTTP rule tests run in CI", ["Covers only a small part of the features"])
+b10("Dependency update checks", "Weekly Dependabot configuration")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

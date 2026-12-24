@@ -16,6 +16,10 @@ server:
 # Mail is sent through app.email, so there is no mail health check.
 management.health.mail.enabled: false
 management.endpoints.web.exposure.include: health
+# API documentation pages are off unless asked for.
+springdoc:
+  api-docs.enabled: ${API_DOCS:false}
+  swagger-ui.enabled: ${API_DOCS:false}
 app:
   product-name: ${PRODUCT_NAME:Greenviya}
   tagline: ${PRODUCT_TAGLINE:Grow Life. Restore Nature. Together.}

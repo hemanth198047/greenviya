@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { language } from '../i18n';
+import { language, t } from '../i18n';
 
 interface Recogniser {
   lang: string; onresult: (e: { results: { 0: { transcript: string } }[] }) => void;
@@ -23,7 +23,7 @@ export function Dictate({ onText }: { onText: (text: string) => void }) {
         setListening(true);
         r.start();
       }}>{listening ? 'Listening…' : 'Speak your question'}</button>
-      <small className="muted">Your browser may send the audio to its maker to turn it into text.</small>
+      <small className="muted">{t('Your browser may send the audio to its maker to turn it into text.')}</small>
     </>
   );
 }
@@ -36,6 +36,6 @@ export function ReadAloud({ text }: { text: string }) {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = locale();
       speechSynthesis.speak(u);
-    }}>Read aloud</button>
+    }}>{t('Read aloud')}</button>
   );
 }

@@ -22,7 +22,9 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getRequestURI().startsWith("/api/v1/auth/") || "OPTIONS".equals(request.getMethod());
+        String uri = request.getRequestURI();
+        boolean unauthenticated = uri.startsWith("/api/v1/auth/") || uri.equals("/api/v1/iot/readings");
+        return !unauthenticated || "OPTIONS".equals(request.getMethod());
     }
 
     @Override
@@ -30,9 +32,11 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         long minute = System.currentTimeMillis() / 60_000;
         if (windows.size() > 10_000) windows.values().removeIf(w -> w.minute() != minute);
-        Window w = windows.merge(req.getRemoteAddr(), new Window(minute, 1),
+        // Sensors report often, so they are counted separately and allowed more.
+        boolean sensor = req.getRequestURI().equals("/api/v1/iot/readings");
+        Window w = windows.merge((sensor ? "iot " : "") + req.getRemoteAddr(), new Window(minute, 1),
                 (old, one) -> old.minute() == minute ? new Window(minute, old.count() + 1) : one);
-        if (w.count() > limit) {
+        if (w.count() > (sensor ? limit * 6 : limit)) {
             res.setStatus(429);
             res.setContentType("application/problem+json");
             res.getWriter().write("{\"status\":429,\"detail\":\"Too many attempts. Try again in a minute.\"}");

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { signIn } from '../api';
+import { t } from '../i18n';
 
 interface Gis {
   accounts: { id: {
@@ -32,7 +33,7 @@ export function GoogleButton({ clientId, onDone }: { clientId: string; onDone: (
   }, [clientId, onDone]);
   return (
     <>
-      <label className="check"><input type="checkbox" onChange={(e) => { adult.current = e.target.checked; }} /> I am 18 or older (needed for a new Google account)</label>
+      <label className="check"><input type="checkbox" onChange={(e) => { adult.current = e.target.checked; }} />{' '}{t('I am 18 or older (needed for a new Google account)')}</label>
       <div ref={slot} />
       {error && <p className="error" role="alert">{error}</p>}
     </>

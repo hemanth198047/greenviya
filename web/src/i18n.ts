@@ -1,4 +1,6 @@
-// Partial translation: navigation and sign-in. Not yet reviewed by native speakers. Everything else is English.
+// Interface text in Hindi and Kannada. Server messages, content and values people enter stay as written.
+import { MORE } from './words';
+
 export const LANGUAGES = [['en', 'English'], ['hi', 'हिन्दी'], ['kn', 'ಕನ್ನಡ']] as const;
 
 const WORDS: Record<string, [hi: string, kn: string]> = {
@@ -19,6 +21,6 @@ export function setLanguage(code: string) {
   document.documentElement.lang = code;
 }
 export function t(word: string) {
-  const entry = WORDS[word];
+  const entry = WORDS[word] ?? MORE[word];
   return (language() === 'hi' ? entry?.[0] : language() === 'kn' ? entry?.[1] : undefined) ?? word;
 }

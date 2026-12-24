@@ -36,9 +36,11 @@ public class AuthService {
     private final String dummyHash;
     private final AccountEmails emails;
     private final GoogleSignIn google;
+    private final LoginThrottle throttle;
 
     public AuthService(JdbcClient db, PasswordEncoder passwords, JwtEncoder jwt, AppProperties props, Audit audit,
-                       AccountEmails emails, GoogleSignIn google) {
+                       AccountEmails emails, GoogleSignIn google, LoginThrottle throttle) {
+        this.throttle = throttle;
         this.emails = emails;
         this.google = google;
         this.db = db;
@@ -51,7 +53,7 @@ public class AuthService {
 
     @Transactional
     public Session register(String email, String password, String displayName) {
-        requireBcryptSafe(password);
+        Passwords.requireAcceptable(password, email);
         UUID id;
         try {
             id = db.sql("insert into users(email, password_hash, display_name, adult_confirmed_at) "
@@ -70,11 +72,16 @@ public class AuthService {
 
     @Transactional
     public Session login(String email, String password) {
+        throttle.check(email);
         var user = db.sql("select id, password_hash from users where lower(email) = lower(?)")
                 .param(email.trim()).query(UserRow.class).optional();
         // Always run one hash comparison so response time does not reveal whether the account exists.
         boolean ok = passwords.matches(password, user.map(UserRow::passwordHash).orElse(dummyHash));
-        if (user.isEmpty() || !ok) throw ApiException.unauthorized("Email or password is incorrect");
+        if (user.isEmpty() || !ok) {
+            throttle.failed(email);
+            throw ApiException.unauthorized("Email or password is incorrect");
+        }
+        throttle.succeeded(email);
         if (db.sql("select suspended_at is not null from users where id = ?").param(user.get().id())
                 .query(Boolean.class).single()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "This account is suspended");

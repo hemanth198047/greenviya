@@ -1,0 +1,7 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "preview": { "distribution": "internal", "android": { "buildType": "apk" }, "env": { "EXPO_PUBLIC_API_URL": "https://REPLACE-staging-api", "EXPO_PUBLIC_WEB_URL": "https://REPLACE-staging-web" } },
+    "production": { "env": { "EXPO_PUBLIC_API_URL": "https://REPLACE-api", "EXPO_PUBLIC_WEB_URL": "https://REPLACE-web" } }
+  }
+}

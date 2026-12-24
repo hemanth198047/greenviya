@@ -52,7 +52,7 @@ public class RecoveryController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Transactional
     void reset(@Valid @RequestBody Reset in) {
-        AuthService.requireBcryptSafe(in.password());
+        Passwords.requireAcceptable(in.password(), null);
         UUID user = consume(in.token(), "RESET");
         db.sql("update users set password_hash = ?, email_verified_at = coalesce(email_verified_at, now()) where id = ?")
                 .params(passwords.encode(in.password()), user).update();

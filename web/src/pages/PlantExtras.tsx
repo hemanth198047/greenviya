@@ -4,6 +4,7 @@ import { api, fetchBlob } from '../api';
 import { prepareImage } from '../image';
 import type { Passport, Species } from '../types';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
+import { t } from '../i18n';
 
 function Photo({ id, caption, takenOn, onDelete }: { id: string; caption: string | null; takenOn: string; onDelete: () => void }) {
   const [url, setUrl] = useState('');
@@ -17,7 +18,7 @@ function Photo({ id, caption, takenOn, onDelete }: { id: string; caption: string
     <figure className="card">
       {url && <img src={url} alt={caption ?? `Plant on ${takenOn}`} />}
       <figcaption>{date(takenOn)} {caption}</figcaption>
-      <button className="link" onClick={onDelete}>Delete</button>
+      <button className="link" onClick={onDelete}>{t('Delete')}</button>
     </figure>
   );
 }
@@ -37,13 +38,13 @@ export function Photos({ plantId }: { plantId: string }) {
     }
   }
   return (
-    <section><h2>Photo timeline</h2>
+    <section><h2>{t('Photo timeline')}</h2>
       <State data={data} error={error}>{() => data!.length ? (
         <div className="cards">{data!.map((p) => <Photo key={p.id} {...p} onDelete={async () => {
           if (confirm('Delete this photo?')) { await api(`/photos/${p.id}`, 'DELETE'); reload(); }
         }} />)}</div>
-      ) : <Empty title="No photos yet" />}</State>
-      <Field label="Add a photo"><input type="file" accept="image/jpeg,image/png" onChange={(e) => { add(e.target.files?.[0]); e.target.value = ''; }} /></Field>
+      ) : <Empty title={t('No photos yet')} />}</State>
+      <Field label={t('Add a photo')}><input type="file" accept="image/jpeg,image/png" onChange={(e) => { add(e.target.files?.[0]); e.target.value = ''; }} /></Field>
       {message && <p role="status">{message}</p>}
     </section>
   );
@@ -57,29 +58,29 @@ export function Health({ plantId }: { plantId: string }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [result, setResult] = useState<Assessment>();
   return (
-    <section><h2>Plant health</h2>
-      <details><summary>Something looks wrong</summary>
+    <section><h2>{t('Plant health')}</h2>
+      <details><summary>{t('Something looks wrong')}</summary>
         <Form submit="Check possible causes" reset={false} onSubmit={async (v) => {
           if (!picked.length) throw new Error('Pick at least one symptom');
           setResult(await api<Assessment>(`/plants/${plantId}/health`, 'POST', { symptoms: picked, soil: v.soil || null, followUp: v.followUp === 'on' }));
           past.reload();
         }}>
-          <fieldset className="grid2"><legend>What do you see?</legend>
+          <fieldset className="grid2"><legend>{t('What do you see?')}</legend>
             {SYMPTOMS.map((s) => <label key={s} className="check"><input type="checkbox" checked={picked.includes(s)}
               onChange={(e) => setPicked(e.target.checked ? [...picked, s] : picked.filter((x) => x !== s))} /> {label(s)}</label>)}
           </fieldset>
-          <Field label="Soil right now"><select name="soil"><option value="">Not checked</option><Options values={['DRY', 'OK', 'WET']} /></select></Field>
-          <label className="check"><input type="checkbox" name="followUp" defaultChecked /> Remind me to check again in 5 days</label>
+          <Field label={t('Soil right now')}><select name="soil"><option value="">{t('Not checked')}</option><Options values={['DRY', 'OK', 'WET']} /></select></Field>
+          <label className="check"><input type="checkbox" name="followUp" defaultChecked />{' '}{t('Remind me to check again in 5 days')}</label>
         </Form>
         {result && (
           <div>
-            {result.causes.length === 0 && <p>No likely cause matched these symptoms.</p>}
+            {result.causes.length === 0 && <p>{t('No likely cause matched these symptoms.')}</p>}
             {result.causes.map((c) => (
               <article key={c.name} className="card">
-                <h3>{c.name}</h3><small>{label(c.confidence)} confidence</small>
-                <p><b>Check:</b> {c.checks.join(' ')}</p>
+                <h3>{c.name}</h3><small>{label(c.confidence)}{' '}{t('confidence')}</small>
+                <p><b>{t('Check:')}</b> {c.checks.join(' ')}</p>
                 <ul>{c.actions.map((a) => <li key={a}>{a}</li>)}</ul>
-                <small>Prevention: {c.prevention}</small>
+                <small>{t('Prevention:')}{' '}{c.prevention}</small>
               </article>
             ))}
             <p className="muted">{result.disclaimer}</p>
@@ -94,18 +95,18 @@ export function Health({ plantId }: { plantId: string }) {
 export function Harvest({ plantId }: { plantId: string }) {
   const [saved, setSaved] = useState(false);
   return (
-    <details><summary>Record a harvest</summary>
+    <details><summary>{t('Record a harvest')}</summary>
       <Form submit="Save harvest" onSubmit={async (v) => {
         await api(`/plants/${plantId}/harvests`, 'POST', { harvestedOn: v.harvestedOn, weightGrams: num(v.weightGrams), estimatedValue: num(v.estimatedValue) });
         setSaved(true);
       }}>
         <div className="grid2">
-          <Field label="Date"><input name="harvestedOn" type="date" defaultValue={today()} required /></Field>
-          <Field label="Weight (grams)"><input name="weightGrams" type="number" min="0.1" step="0.1" required /></Field>
-          <Field label="Estimated value"><input name="estimatedValue" type="number" min="0" step="0.01" /></Field>
+          <Field label={t('Date')}><input name="harvestedOn" type="date" defaultValue={today()} required /></Field>
+          <Field label={t('Weight (grams)')}><input name="weightGrams" type="number" min="0.1" step="0.1" required /></Field>
+          <Field label={t('Estimated value')}><input name="estimatedValue" type="number" min="0" step="0.01" /></Field>
         </div>
       </Form>
-      {saved && <p role="status">Harvest saved. See it on the garden page.</p>}
+      {saved && <p role="status">{t('Harvest saved. See it on the garden page.')}</p>}
     </details>
   );
 }
@@ -113,10 +114,10 @@ export function Harvest({ plantId }: { plantId: string }) {
 export function Qr({ plantId }: { plantId: string }) {
   const [src, setSrc] = useState('');
   return (
-    <section><h2>Plant label</h2>
-      {src ? <><img src={src} alt="QR code for this plant" width="200" height="200" /><p><a href={src} download="plant-qr.png">Download</a></p></>
-        : <button className="ghost" onClick={async () => setSrc(await QRCode.toDataURL(`${location.origin}/plants/${plantId}`, { margin: 2, width: 400 }))}>Show QR code</button>}
-      <small>Only people with access to this garden can open the plant after signing in.</small>
+    <section><h2>{t('Plant label')}</h2>
+      {src ? <><img src={src} alt={t('QR code for this plant')} width="200" height="200" /><p><a href={src} download="plant-qr.png">{t('Download')}</a></p></>
+        : <button className="ghost" onClick={async () => setSrc(await QRCode.toDataURL(`${location.origin}/plants/${plantId}`, { margin: 2, width: 400 }))}>{t('Show QR code')}</button>}
+      <small>{t('Only people with access to this garden can open the plant after signing in.')}</small>
     </section>
   );
 }
@@ -125,7 +126,7 @@ export function EditPlant({ passport, onSaved }: { passport: Passport; onSaved: 
   const p = passport.plant;
   const species = useLoad(() => api<Species[]>('/species'));
   return (
-    <details><summary>Edit details</summary>
+    <details><summary>{t('Edit details')}</summary>
       {species.data && <Form submit="Save changes" reset={false} onSubmit={async (v) => {
         await api(`/plants/${p.id}`, 'PUT', {
           nickname: v.nickname, speciesId: v.speciesId || null, status: v.status, acquiredOn: v.acquiredOn || null,
@@ -135,18 +136,18 @@ export function EditPlant({ passport, onSaved }: { passport: Passport; onSaved: 
         onSaved();
       }}>
         <div className="grid2">
-          <Field label="Nickname"><input name="nickname" defaultValue={p.nickname} required /></Field>
-          <Field label="Species"><select name="speciesId" defaultValue={p.speciesId ?? ''}><option value="">Not sure</option>{species.data.map((s) => <option key={s.id} value={s.id}>{s.commonName}</option>)}</select></Field>
-          <Field label="Status"><select name="status" defaultValue={p.status}><Options values={['ACTIVE', 'HARVESTED', 'LOST', 'GIVEN_AWAY']} /></select></Field>
-          <Field label="Acquired"><input name="acquiredOn" type="date" defaultValue={p.acquiredOn ?? ''} /></Field>
-          <Field label="Planted"><input name="plantedOn" type="date" defaultValue={p.plantedOn ?? ''} /></Field>
-          <Field label="Cost"><input name="purchaseCost" type="number" min="0" step="0.01" defaultValue={p.purchaseCost ?? ''} /></Field>
-          <Field label="Pot size (L)"><input name="containerLitres" type="number" min="0.1" step="0.1" defaultValue={p.containerLitres ?? ''} /></Field>
-          <Field label="Nursery"><input name="sourceNursery" defaultValue={p.sourceNursery ?? ''} /></Field>
-          <Field label="Location"><input name="locationNote" defaultValue={p.locationNote ?? ''} /></Field>
-          <Field label="Soil mix"><input name="soilMix" defaultValue={p.soilMix ?? ''} /></Field>
+          <Field label={t('Nickname')}><input name="nickname" defaultValue={p.nickname} required /></Field>
+          <Field label={t('Species')}><select name="speciesId" defaultValue={p.speciesId ?? ''}><option value="">{t('Not sure')}</option>{species.data.map((s) => <option key={s.id} value={s.id}>{s.commonName}</option>)}</select></Field>
+          <Field label={t('Status')}><select name="status" defaultValue={p.status}><Options values={['ACTIVE', 'HARVESTED', 'LOST', 'GIVEN_AWAY']} /></select></Field>
+          <Field label={t('Acquired')}><input name="acquiredOn" type="date" defaultValue={p.acquiredOn ?? ''} /></Field>
+          <Field label={t('Planted')}><input name="plantedOn" type="date" defaultValue={p.plantedOn ?? ''} /></Field>
+          <Field label={t('Cost')}><input name="purchaseCost" type="number" min="0" step="0.01" defaultValue={p.purchaseCost ?? ''} /></Field>
+          <Field label={t('Pot size (L)')}><input name="containerLitres" type="number" min="0.1" step="0.1" defaultValue={p.containerLitres ?? ''} /></Field>
+          <Field label={t('Nursery')}><input name="sourceNursery" defaultValue={p.sourceNursery ?? ''} /></Field>
+          <Field label={t('Location')}><input name="locationNote" defaultValue={p.locationNote ?? ''} /></Field>
+          <Field label={t('Soil mix')}><input name="soilMix" defaultValue={p.soilMix ?? ''} /></Field>
         </div>
-        <Field label="Notes"><textarea name="notes" defaultValue={p.notes ?? ''} /></Field>
+        <Field label={t('Notes')}><textarea name="notes" defaultValue={p.notes ?? ''} /></Field>
       </Form>}
     </details>
   );

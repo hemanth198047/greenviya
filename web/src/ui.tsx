@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 export function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
@@ -17,7 +18,7 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
 
 export function State({ data, error, children }: { data: unknown; error: string; children: () => ReactNode }) {
   if (error) return <p className="error" role="alert">{error}</p>;
-  if (data === undefined) return <p className="muted" role="status">Loading…</p>;
+  if (data === undefined) return <p className="muted" role="status">{t('Loading…')}</p>;
   return <>{children()}</>;
 }
 
@@ -53,7 +54,7 @@ export function Form({ onSubmit, submit, children, reset = true }: {
     <form onSubmit={handle} className="form">
       {children}
       {error && <p className="error" role="alert">{error}</p>}
-      <button type="submit" disabled={busy}>{busy ? 'Saving…' : submit}</button>
+      <button type="submit" disabled={busy}>{busy ? t('Saving…') : submit}</button>
     </form>
   );
 }

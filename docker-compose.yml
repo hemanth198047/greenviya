@@ -26,6 +26,7 @@ services:
       WEB_URL: ${WEB_URL:-http://localhost:8081}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       PLUS_PRICE_MINOR: ${PLUS_PRICE_MINOR:-0}
+      API_DOCS: ${API_DOCS:-false}
       ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
       PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-none}
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}

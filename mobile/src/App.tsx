@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
 import { hasSession, logout, restore } from './api';
+import { loadLanguage, setLanguage, t as tr } from './i18n';
 import { claim, clearOffline, sync } from './offline';
 import { disablePush } from './push';
 import { Gardens } from './screens/Gardens';
@@ -15,6 +16,8 @@ const TABS = ['Today', 'My Garden', 'More'] as const;
 export default function App() {
   const c = useColorScheme() === 'dark' ? dark : light;
   const [state, setState] = useState<'checking' | 'out' | 'in'>('checking');
+  const [lang, setLang] = useState('en');
+  useEffect(() => { void loadLanguage().then(setLang); }, []);
   const [tab, setTab] = useState<(typeof TABS)[number]>('Today');
   useEffect(() => {
     // Without a connection a stored session still opens the saved data.
@@ -29,7 +32,7 @@ export default function App() {
   }, [state]);
   return (
     <Theme.Provider value={c}>
-      <View style={[s.screen, { backgroundColor: c.bg }]}>
+      <View key={lang} style={[s.screen, { backgroundColor: c.bg }]}>
         <StatusBar style="auto" />
         {state === 'checking' && <ActivityIndicator color={c.green} />}
         {state === 'out' && <SignIn onDone={() => setState('in')} />}
@@ -37,12 +40,14 @@ export default function App() {
           <View style={s.body}>
             {tab === 'Today' && <Today />}
             {tab === 'My Garden' && <Gardens />}
-            {tab === 'More' && <More onSignOut={async () => { await disablePush(); await clearOffline(); await logout(); setTab('Today'); setState('out'); }} />}
+            {tab === 'More' && <More onLanguage={(code) => { void setLanguage(code).then(() => setLang(code)); }}
+              onDeleted={async () => { await clearOffline(); await logout(); setTab('Today'); setState('out'); }}
+              onSignOut={async () => { await disablePush(); await clearOffline(); await logout(); setTab('Today'); setState('out'); }} />}
           </View>
           <View accessibilityRole="tablist" style={[s.tabs, { backgroundColor: c.card }]}>
             {TABS.map((t) => (
               <Pressable key={t} accessibilityRole="tab" accessibilityState={{ selected: t === tab }} onPress={() => setTab(t)} style={s.tab}>
-                <Text style={{ color: t === tab ? c.green : c.muted, fontWeight: t === tab ? '700' : '400' }}>{t}</Text>
+                <Text style={{ color: t === tab ? c.green : c.muted, fontWeight: t === tab ? '700' : '400' }}>{tr(t)}</Text>
               </Pressable>
             ))}
           </View>

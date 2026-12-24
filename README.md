@@ -5,7 +5,7 @@ Grow Life. Restore Nature. Together.
 ## Run with Docker
     cp .env.example .env      # set JWT_SECRET and DB_PASSWORD
     docker compose up --build
-Web: http://localhost:8081 · API docs: http://localhost:8080/swagger-ui.html
+Web: http://localhost:8081 · API docs (set API_DOCS=true): http://localhost:8080/swagger-ui.html
 
 ## Run for development
 Needs Java 21, Maven, Node 22 and PostgreSQL 16.

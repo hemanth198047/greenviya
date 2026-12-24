@@ -3,6 +3,7 @@ import { Image, Text } from 'react-native';
 import { api } from '../api';
 import { newRef, record, useCached } from '../offline';
 import { Button, Card, Chips, Input, Screen, nice, takePhoto, useAction, useTheme } from '../ui';
+import { t } from '../i18n';
 
 interface Garden { id: string; name: string; gardenType: string; sunlight: string; role: string; plantCount: number }
 interface Plant { id: string; nickname: string; commonName: string | null; status: string }
@@ -27,25 +28,25 @@ function PlantView({ id, canEdit, back }: { id: string; canEdit: boolean; back: 
       {p.data?.schedules.map((s) => <Card key={s.id} title={nice(s.careType)} lines={[`Next on ${s.nextDue}`]} />)}
       {canEdit && plant && <>
         <Chips values={['WATER', 'FERTILIZE', 'PRUNE', 'REPOT', 'INSPECT', 'FLOWERING', 'NOTE']} value={kind} onChange={setKind} />
-        <Input label="Note (optional)" value={note} onChangeText={setNote} maxLength={1000} />
-        <Button title="Record" disabled={busy} onPress={() => run(async () => {
+        <Input label={t('Note (optional)')} value={note} onChangeText={setNote} maxLength={1000} />
+        <Button title={t('Record')} disabled={busy} onPress={() => run(async () => {
           const ref = newRef();
           const how = await record({ ref, path: `/plants/${id}/events`, label: `${nice(kind)} ${plant.nickname}`, body: { eventType: kind, note: note.trim() || null, occurredAt: new Date().toISOString(), clientRef: ref } });
           setNote('');
-          if (how === 'queued') return 'Saved on this phone; it will be sent later.';
+          if (how === 'queued') return t('Saved on this phone; it will be sent later.');
           await p.reload();
           return 'Recorded.';
         })} />
-        <Button title="Take a photo" disabled={busy} onPress={() => run(async () => {
+        <Button title={t('Take a photo')} disabled={busy} onPress={() => run(async () => {
           const uri = await takePhoto();
           if (!uri) return;
           setPreview(uri);
           const how = await record({ ref: newRef(), path: `/plants/${id}/photos`, label: `Photo of ${plant.nickname}`, body: {}, photo: uri });
           return how === 'sent' ? 'Photo added to the timeline.' : 'Photo saved on this phone; it will be sent later.';
         })} />
-        {!!preview && <Image source={{ uri: preview }} accessibilityLabel="Last photo taken" style={{ width: '100%', height: 220, borderRadius: 16 }} />}
+        {!!preview && <Image source={{ uri: preview }} accessibilityLabel={t('Last photo taken')} style={{ width: '100%', height: 220, borderRadius: 16 }} />}
       </>}
-      <Text style={{ color: c.ink, fontSize: 18, fontWeight: '600' }}>History</Text>
+      <Text style={{ color: c.ink, fontSize: 18, fontWeight: '600' }}>{t('History')}</Text>
       {p.data?.events.slice(0, 30).map((e) => <Card key={e.id} title={nice(e.eventType)} lines={[e.occurredAt.slice(0, 10), e.note]} />)}
     </Screen>
   );
@@ -66,10 +67,10 @@ function GardenView({ garden, back }: { garden: Garden; back: () => void }) {
     <Screen title={garden.name} back={back} note={message || plants.note} loading={plants.loading} onRefresh={plants.reload}>
       {plants.data?.map((p) => <Card key={p.id} title={p.nickname} lines={[p.commonName ?? 'Species not set']} onPress={() => setOpen(p.id)} />)}
       {canEdit && <>
-        <Input label="New plant nickname" value={name} onChangeText={setName} maxLength={100} />
-        <Input label={chosen ? `Species: ${chosen.commonName}` : 'Search species (optional)'} value={find} onChangeText={setFind} />
+        <Input label={t('New plant nickname')} value={name} onChangeText={setName} maxLength={100} />
+        <Input label={chosen ? `Species: ${chosen.commonName}` : t('Search species (optional)')} value={find} onChangeText={setFind} />
         {matches?.map((s) => <Button key={s.id} quiet title={s.commonName} onPress={() => { setChosen(s); setFind(''); }} />)}
-        <Button title="Add plant" disabled={busy || !name.trim()} onPress={() => run(async () => {
+        <Button title={t('Add plant')} disabled={busy || !name.trim()} onPress={() => run(async () => {
           await api(`/gardens/${garden.id}/plants`, 'POST', { nickname: name.trim(), speciesId: chosen?.id ?? null, status: 'ACTIVE' });
           setName('');
           setChosen(undefined);
@@ -89,12 +90,12 @@ export function Gardens() {
   const { message, busy, run } = useAction();
   if (open) return <GardenView garden={open} back={() => { setOpen(undefined); void gardens.reload(); }} />;
   return (
-    <Screen title="My Garden" note={message || gardens.note} loading={gardens.loading} onRefresh={gardens.reload}>
+    <Screen title={t('My Garden')} note={message || gardens.note} loading={gardens.loading} onRefresh={gardens.reload}>
       {gardens.data?.map((g) => <Card key={g.id} title={g.name} lines={[`${nice(g.gardenType)} · ${nice(g.sunlight)} sun · ${g.plantCount} plant(s)`]} onPress={() => setOpen(g)} />)}
-      <Input label="New garden name" value={name} onChangeText={setName} maxLength={100} />
+      <Input label={t('New garden name')} value={name} onChangeText={setName} maxLength={100} />
       <Chips values={['BALCONY', 'INDOOR', 'TERRACE', 'KITCHEN', 'COMMUNITY']} value={type} onChange={setType} />
       <Chips values={['LOW', 'PARTIAL', 'FULL']} value={sun} onChange={setSun} />
-      <Button title="Create garden" disabled={busy || !name.trim()} onPress={() => run(async () => {
+      <Button title={t('Create garden')} disabled={busy || !name.trim()} onPress={() => run(async () => {
         await api('/gardens', 'POST', { name: name.trim(), gardenType: type, sunlight: sun });
         setName('');
         await gardens.reload();

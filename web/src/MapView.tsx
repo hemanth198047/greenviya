@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
+import { t } from './i18n';
 
 const TILES = import.meta.env.VITE_MAP_TILE_URL as string | undefined;
 export interface Pin { id: string; lat: number; lon: number; title: string }
@@ -19,6 +20,6 @@ export function MapView({ pins }: { pins: Pin[] }) {
     map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lon])), { padding: [30, 30], maxZoom: 13 });
     return () => { map.remove(); };
   }, [pins]);
-  if (!TILES) return <p className="muted">The map is not configured on this server.</p>;
-  return pins.length ? <div ref={el} className="map" role="region" aria-label="Map" /> : null;
+  if (!TILES) return <p className="muted">{t('The map is not configured on this server.')}</p>;
+  return pins.length ? <div ref={el} className="map" role="region" aria-label={t('Map')} /> : null;
 }

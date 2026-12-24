@@ -90,3 +90,7 @@ fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 0; }
 @media print { body:has(.labels) * { visibility: hidden; } body:has(.labels) .labels, body:has(.labels) .labels * { visibility: visible; } body:has(.labels) .labels { position: absolute; top: 0; left: 0; right: 0; } }
 .plan { width: 100%; max-height: 60vh; margin: .6rem 0; cursor: crosshair; }
 .chart { width: 100%; max-height: 120px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: .5rem; z-index: 2000; background: var(--surface); padding: .6rem 1rem; border-radius: 999px; }
+main:focus { outline: none; }
+.legal h2 { font-size: 1.1rem; }

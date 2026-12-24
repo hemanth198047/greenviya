@@ -4,6 +4,7 @@ import { ApiError, api } from './api';
 import { enqueue, type Pending } from './offline';
 import type { Due } from './types';
 import { Empty, date, label } from './ui';
+import { t } from './i18n';
 
 export function DueList({ items, onChange }: { items: Due[]; onChange: () => void }) {
   const [error, setError] = useState('');
@@ -26,7 +27,7 @@ export function DueList({ items, onChange }: { items: Due[]; onChange: () => voi
       setBusy('');
     }
   }
-  if (!items.length) return <Empty title="Nothing due"><p>Your plants are up to date.</p></Empty>;
+  if (!items.length) return <Empty title={t('Nothing due')}><p>{t('Your plants are up to date.')}</p></Empty>;
   return (
     <ul className="list">
       {error && <li className="error" role="alert">{error}</li>}
@@ -34,7 +35,7 @@ export function DueList({ items, onChange }: { items: Due[]; onChange: () => voi
         <li key={d.scheduleId}>
           <div>
             <strong>{label(d.careType)} <Link to={`/plants/${d.plantId}`}>{d.plantName}</Link></strong>
-            <small>{d.gardenName} · due {date(d.dueOn)} · {d.reason}</small>
+            <small>{d.gardenName}{' '}{t('· due')}{' '}{date(d.dueOn)} · {d.reason}</small>
             {d.advice && <small className="advice">{d.advice}</small>}
           </div>
           <div className="actions">
@@ -47,9 +48,9 @@ export function DueList({ items, onChange }: { items: Due[]; onChange: () => voi
                 </button>
               ))
             ) : (
-              <button disabled={busy === d.scheduleId} onClick={() => act(d, 'complete', { clientRef: crypto.randomUUID() })}>Done</button>
+              <button disabled={busy === d.scheduleId} onClick={() => act(d, 'complete', { clientRef: crypto.randomUUID() })}>{t('Done')}</button>
             )}
-            <button className="ghost" disabled={busy === d.scheduleId} onClick={() => act(d, 'snooze', { days: 1 })}>Tomorrow</button>
+            <button className="ghost" disabled={busy === d.scheduleId} onClick={() => act(d, 'snooze', { days: 1 })}>{t('Tomorrow')}</button>
           </div>
         </li>
       ))}

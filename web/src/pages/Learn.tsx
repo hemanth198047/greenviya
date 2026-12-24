@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { Form, State, date, label, useLoad } from '../ui';
+import { t } from '../i18n';
 
 interface Course { id: string; title: string; level: string; summary: string; reviewStatus: string; lessons: number; completed: number; bestScore: number | null; questions: number }
 interface Detail {
@@ -15,12 +16,12 @@ export function AcademyPage() {
   const { data, error } = useLoad(() => api<Course[]>('/academy/courses'));
   return (
     <>
-      <h1>Nature Academy</h1>
-      <p className="muted">Starter courses, not yet expert reviewed.</p>
-      <Link className="button" to="/kids">Green Kids</Link>
+      <h1>{t('Nature Academy')}</h1>
+      <p className="muted">{t('Starter courses, not yet expert reviewed.')}</p>
+      <Link className="button" to="/kids">{t('Green Kids')}</Link>
       <State data={data} error={error}>{() => <div className="cards">{data!.map((c) => (
         <Link key={c.id} to={`/learn/${c.id}`} className="card"><h3>{c.title}</h3><p>{c.summary}</p>
-          <small>{label(c.level)} · {c.completed} of {c.lessons} lessons{c.bestScore != null && ` · best quiz ${c.bestScore}/${c.questions}`}</small></Link>
+          <small>{label(c.level)} · {c.completed}{' '}{t('of')}{' '}{c.lessons}{' '}{t('lessons')}{c.bestScore != null && ` · best quiz ${c.bestScore}/${c.questions}`}</small></Link>
       ))}</div>}</State>
     </>
   );
@@ -40,11 +41,11 @@ export function CoursePage() {
           {d.lessons.map((l, i) => (
             <details key={l.id}><summary>{l.completed ? '✓ ' : ''}{i + 1}. {l.title}</summary>
               <p className="pre">{l.body}</p>
-              {!l.completed && <button onClick={async () => { await api(`/academy/lessons/${l.id}/complete`, 'PUT'); reload(); }}>Mark as read</button>}
+              {!l.completed && <button onClick={async () => { await api(`/academy/lessons/${l.id}/complete`, 'PUT'); reload(); }}>{t('Mark as read')}</button>}
             </details>
           ))}
-          <section><h2>Quiz</h2>
-            <p className="muted">70% or more passes.</p>
+          <section><h2>{t('Quiz')}</h2>
+            <p className="muted">{t('70% or more passes.')}</p>
             <Form submit="Check answers" reset={false} onSubmit={async (v) => {
               const r = await api<{ score: number; total: number; passed: boolean }>(`/academy/courses/${id}/quiz`, 'POST', { answers: d.quiz.map((q) => Number(v[q.id])) });
               setResult(`${r.score} of ${r.total}. ${r.passed ? 'Passed.' : 'Read the lessons again and retry.'}`);
@@ -55,10 +56,10 @@ export function CoursePage() {
             {result && <p className="banner" role="status">{result}</p>}
           </section>
           {d.certificate && <section className="certificate">
-            <h2>Certificate of completion</h2>
-            <p><b>{d.certificate.learner}</b> completed <b>{d.certificate.course}</b> on {date(d.certificate.passedAt)}.</p>
-            <small>A Greenviya learning record, not an accredited qualification.</small>
-            <button className="ghost" onClick={() => window.print()}>Print</button>
+            <h2>{t('Certificate of completion')}</h2>
+            <p><b>{d.certificate.learner}</b>{' '}{t('completed')}{' '}<b>{d.certificate.course}</b>{' '}{t('on')}{' '}{date(d.certificate.passedAt)}.</p>
+            <small>{t('A Greenviya learning record, not an accredited qualification.')}</small>
+            <button className="ghost" onClick={() => window.print()}>{t('Print')}</button>
           </section>}
         </>
       );

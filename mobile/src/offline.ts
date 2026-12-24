@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File, Paths } from 'expo-file-system';
 import { useCallback, useEffect, useState } from 'react';
@@ -119,7 +120,7 @@ export function useCached<T>(path: string) {
       await AsyncStorage.setItem(CACHE + path, JSON.stringify(fresh));
     } catch (e) {
       const saved = e instanceof ApiError ? null : await AsyncStorage.getItem(CACHE + path);
-      if (saved) { setData(JSON.parse(saved) as T); setNote('Offline: showing the saved copy.'); }
+      if (saved) { setData(JSON.parse(saved) as T); setNote(t('Offline: showing the saved copy.')); }
       else setNote(e instanceof ApiError ? e.message : 'Offline, and nothing saved for this yet.');
     } finally {
       setLoading(false);

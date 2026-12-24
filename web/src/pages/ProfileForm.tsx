@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import type { Profile } from '../types';
 import { Field, Form, Options, num, text } from '../ui';
-import { LANGUAGES, language, setLanguage } from '../i18n';
+import { LANGUAGES, language, setLanguage, t } from '../i18n';
 
 /** Used both for onboarding and later edits. Location is only read when the person asks. */
 export function ProfileForm({ profile, onSaved, submit }: { profile: Profile; onSaved: () => void; submit: string }) {
@@ -30,27 +30,27 @@ export function ProfileForm({ profile, onSaved, submit }: { profile: Profile; on
       onSaved();
     }}>
       <div className="grid2">
-        <Field label="I am a"><input name="personas" defaultValue={profile.personas} placeholder="Home gardener, student" /></Field>
-        <Field label="Gardening experience"><select name="experience" defaultValue={profile.experience ?? 'BEGINNER'}><Options values={['NONE', 'BEGINNER', 'INTERMEDIATE', 'EXPERT']} /></select></Field>
-        <Field label="Space"><select name="spaceType" defaultValue={profile.spaceType ?? 'BALCONY'}><Options values={['INDOOR', 'BALCONY', 'TERRACE', 'OUTDOOR']} /></select></Field>
-        <Field label="Area (square metres)"><input name="spaceAreaSqm" type="number" min="0" step="0.5" defaultValue={profile.spaceAreaSqm ?? ''} /></Field>
-        <Field label="Sunlight"><select name="sunlight" defaultValue={profile.sunlight ?? 'PARTIAL'}><Options values={['LOW', 'PARTIAL', 'FULL']} /></select></Field>
-        <Field label="Water availability"><select name="waterAvailability" defaultValue={profile.waterAvailability ?? 'MODERATE'}><Options values={['SCARCE', 'MODERATE', 'ABUNDANT']} /></select></Field>
-        <Field label="Soil type, if known"><input name="soilType" defaultValue={profile.soilType ?? ''} /></Field>
-        <Field label="Budget"><input name="budget" type="number" min="0" defaultValue={profile.budget ?? ''} /></Field>
-        <Field label="Currency"><input name="currency" defaultValue={profile.currency} minLength={3} maxLength={3} required /></Field>
-        <Field label="Minutes per week"><input name="minutesPerWeek" type="number" min="0" defaultValue={profile.minutesPerWeek ?? ''} /></Field>
-        <Field label="City or area"><input name="locationName" defaultValue={profile.locationName ?? ''} /></Field>
-        <Field label="Time zone"><input name="timeZone" defaultValue={zone} required /></Field>
-        <Field label="Units"><select name="units" defaultValue={profile.units}><Options values={['METRIC', 'IMPERIAL']} /></select></Field>
-        <Field label="Language"><select name="language" defaultValue={profile.language}>{LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></Field>
+        <Field label={t('I am a')}><input name="personas" defaultValue={profile.personas} placeholder={t('Home gardener, student')} /></Field>
+        <Field label={t('Gardening experience')}><select name="experience" defaultValue={profile.experience ?? 'BEGINNER'}><Options values={['NONE', 'BEGINNER', 'INTERMEDIATE', 'EXPERT']} /></select></Field>
+        <Field label={t('Space')}><select name="spaceType" defaultValue={profile.spaceType ?? 'BALCONY'}><Options values={['INDOOR', 'BALCONY', 'TERRACE', 'OUTDOOR']} /></select></Field>
+        <Field label={t('Area (square metres)')}><input name="spaceAreaSqm" type="number" min="0" step="0.5" defaultValue={profile.spaceAreaSqm ?? ''} /></Field>
+        <Field label={t('Sunlight')}><select name="sunlight" defaultValue={profile.sunlight ?? 'PARTIAL'}><Options values={['LOW', 'PARTIAL', 'FULL']} /></select></Field>
+        <Field label={t('Water availability')}><select name="waterAvailability" defaultValue={profile.waterAvailability ?? 'MODERATE'}><Options values={['SCARCE', 'MODERATE', 'ABUNDANT']} /></select></Field>
+        <Field label={t('Soil type, if known')}><input name="soilType" defaultValue={profile.soilType ?? ''} /></Field>
+        <Field label={t('Budget')}><input name="budget" type="number" min="0" defaultValue={profile.budget ?? ''} /></Field>
+        <Field label={t('Currency')}><input name="currency" defaultValue={profile.currency} minLength={3} maxLength={3} required /></Field>
+        <Field label={t('Minutes per week')}><input name="minutesPerWeek" type="number" min="0" defaultValue={profile.minutesPerWeek ?? ''} /></Field>
+        <Field label={t('City or area')}><input name="locationName" defaultValue={profile.locationName ?? ''} /></Field>
+        <Field label={t('Time zone')}><input name="timeZone" defaultValue={zone} required /></Field>
+        <Field label={t('Units')}><select name="units" defaultValue={profile.units}><Options values={['METRIC', 'IMPERIAL']} /></select></Field>
+        <Field label={t('Language')}><select name="language" defaultValue={profile.language}>{LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></Field>
       </div>
-      <Field label="Interests"><input name="interests" defaultValue={profile.interests} placeholder="Herbs, butterflies" /></Field>
-      <Field label="Environmental goals"><input name="goals" defaultValue={profile.goals} placeholder="Grow food, support pollinators" /></Field>
-      <label className="check"><input type="checkbox" name="hasChildren" defaultChecked={profile.hasChildren} /> Children at home</label>
-      <label className="check"><input type="checkbox" name="hasPets" defaultChecked={profile.hasPets} /> Pets at home</label>
+      <Field label={t('Interests')}><input name="interests" defaultValue={profile.interests} placeholder={t('Herbs, butterflies')} /></Field>
+      <Field label={t('Environmental goals')}><input name="goals" defaultValue={profile.goals} placeholder={t('Grow food, support pollinators')} /></Field>
+      <label className="check"><input type="checkbox" name="hasChildren" defaultChecked={profile.hasChildren} />{' '}{t('Children at home')}</label>
+      <label className="check"><input type="checkbox" name="hasPets" defaultChecked={profile.hasPets} />{' '}{t('Pets at home')}</label>
       <div>
-        <button type="button" className="ghost" onClick={locate}>Use my location for weather</button>
+        <button type="button" className="ghost" onClick={locate}>{t('Use my location for weather')}</button>
         <small className="muted"> {pos.lat != null ? `Saved to about 1 km: ${pos.lat}, ${pos.lon}` : 'Optional'}</small>
         {geoError && <p className="error">{geoError}</p>}
       </div>

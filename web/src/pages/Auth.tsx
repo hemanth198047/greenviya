@@ -15,8 +15,8 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
     <main className="auth">
       <img src="/icon.svg" alt="" width="56" height="56" />
       <h1>Greenviya</h1>
-      <p className="muted">Grow Life. Restore Nature. Together.</p>
-      <select aria-label="Language" value={lang} onChange={(e) => { setLanguage(e.target.value); setLang(e.target.value); }}>
+      <p className="muted">{t('Grow Life. Restore Nature. Together.')}</p>
+      <select aria-label={t('Language')} value={lang} onChange={(e) => { setLanguage(e.target.value); setLang(e.target.value); }}>
         {LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
       </select>
       <Form key={String(register)} submit={t(register ? 'Create account' : 'Sign in')} reset={false}
@@ -33,8 +33,8 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
         {register && <label className="check"><input type="checkbox" name="adultConfirmed" required /> {t('I am 18 or older')}</label>}
       </Form>
       {config.data?.googleClientId && <GoogleButton clientId={config.data.googleClientId} onDone={onDone} />}
-      {!register && config.data?.emailEnabled && <button className="link" onClick={() => setForgot(!forgot)}>Forgot your password?</button>}
-      {forgot && !register && (sent ? <p role="status">If that address has an account, a reset link is on its way.</p> : (
+      {!register && config.data?.emailEnabled && <button className="link" onClick={() => setForgot(!forgot)}>{t('Forgot your password?')}</button>}
+      {forgot && !register && (sent ? <p role="status">{t('If that address has an account, a reset link is on its way.')}</p> : (
         <Form submit="Email me a reset link" onSubmit={async (v) => { await api('/auth/forgot', 'POST', v); setSent(true); }}>
           <Field label={t('Email')}><input name="email" type="email" required autoComplete="email" /></Field>
         </Form>
@@ -42,6 +42,7 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
       <button className="link" onClick={() => setRegister(!register)}>
         {t(register ? 'I already have an account' : 'Create a new account')}
       </button>
+      <p><small><a href="/privacy">{t('Privacy policy')}</a> · <a href="/terms">{t('Terms of use')}</a></small></p>
     </main>
   );
 }

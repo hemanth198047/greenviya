@@ -1,4 +1,8 @@
 # Changelog
+## 0.10.0 (24 Dec 2026)
+Batch 10: Hindi and Kannada across web and mobile screens, mobile account deletion, privacy/terms/deletion pages,
+sign-in hardening, security headers, API documentation off by default, accessibility basics, store preparation,
+first automated tests and Dependabot.
 ## 0.9.0 (24 Dec 2026)
 Batch 9: mobile gardens, plants, care records, camera, tasks, journal, observations, encyclopedia, alerts, tree
 inspections and an offline send queue. Records sent twice are stored once.
