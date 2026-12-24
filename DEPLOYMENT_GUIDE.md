@@ -1,0 +1,4 @@
+# Deployment
+`docker compose up --build` runs database, API and web. For production add: HTTPS in front (then
+`SECURE_COOKIES=true`), managed PostgreSQL with backups and restore drills, secrets manager, log shipping and
+uptime monitoring. Docker images have not been built or verified yet.

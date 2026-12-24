@@ -1,0 +1,33 @@
+spring:
+  application.name: greenviya
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/greenviya}
+    username: ${DB_USER:greenviya}
+    password: ${DB_PASSWORD:greenviya}
+  flyway.enabled: true
+  servlet.multipart:
+    max-file-size: 8MB
+    max-request-size: 9MB
+server:
+  port: ${PORT:8080}
+  error.include-message: never
+  # Honour X-Forwarded-For from the reverse proxy (private addresses only) for rate limiting.
+  forward-headers-strategy: native
+management.endpoints.web.exposure.include: health
+app:
+  product-name: ${PRODUCT_NAME:Greenviya}
+  tagline: ${PRODUCT_TAGLINE:Grow Life. Restore Nature. Together.}
+  security:
+    # Required. At least 32 characters. Generate with: openssl rand -base64 48
+    jwt-secret: ${JWT_SECRET:}
+    access-token-minutes: 15
+    refresh-token-days: 30
+    secure-cookies: ${SECURE_COOKIES:true}
+    auth-requests-per-minute: 20
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  weather:
+    # open-meteo (free tier is NON-COMMERCIAL only) | none
+    provider: ${WEATHER_PROVIDER:none}
+    base-url: ${WEATHER_BASE_URL:https://api.open-meteo.com}
+    api-key: ${WEATHER_API_KEY:}
+    cache-minutes: 60

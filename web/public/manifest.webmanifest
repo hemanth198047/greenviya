@@ -1,0 +1,5 @@
+{
+  "name": "Greenviya", "short_name": "Greenviya", "description": "Grow Life. Restore Nature. Together.",
+  "start_url": "/", "display": "standalone", "background_color": "#f7f4ec", "theme_color": "#1f4d36",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

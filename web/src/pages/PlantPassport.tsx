@@ -1,0 +1,57 @@
+import { useNavigate, useParams } from 'react-router-dom';
+import { api } from '../api';
+import type { Passport } from '../types';
+import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
+
+export function PlantPage() {
+  const { id } = useParams();
+  const nav = useNavigate();
+  const { data, error, reload } = useLoad(() => api<Passport>(`/plants/${id}`), [id]);
+  return (
+    <State data={data} error={error}>{() => {
+      const { plant: p, schedules, events, measurements } = data!;
+      return (
+        <>
+          <h1>{p.nickname}</h1>
+          <p className="muted">{p.commonName ? <>{p.commonName} · <i>{p.scientificName}</i></> : 'Species not set'} · {p.gardenName}</p>
+          {(p.toxicToPets || p.toxicToHumans) && (
+            <p className="banner warn">Toxic to {[p.toxicToPets && 'pets', p.toxicToHumans && 'people'].filter(Boolean).join(' and ')}. {p.toxicityNote}</p>
+          )}
+          <dl className="facts">
+            <dt>Plant ID</dt><dd><code>{p.id}</code></dd>
+            <dt>Planted</dt><dd>{p.plantedOn ?? '—'}</dd>
+            <dt>Pot</dt><dd>{p.containerLitres ? `${p.containerLitres} L` : '—'}</dd>
+            <dt>Nursery</dt><dd>{p.sourceNursery ?? '—'}</dd>
+            <dt>Cost</dt><dd>{p.purchaseCost ?? '—'}</dd>
+          </dl>
+          <section><h2>Care schedule</h2>
+            <ul className="list">{schedules.map((s) => <li key={s.id}><strong>{label(s.careType)} · {date(s.nextDue)}</strong><small>{s.reason}</small></li>)}</ul>
+          </section>
+          <section><h2>History</h2>
+            {events.length ? <ul className="list">{events.map((e) => <li key={e.id}><strong>{label(e.eventType)}</strong><small>{new Date(e.occurredAt).toLocaleString()} {e.note}</small></li>)}</ul> : <Empty title="No care recorded yet" />}
+            <details><summary>Record something</summary>
+              <Form submit="Save record" onSubmit={async (v) => { await api(`/plants/${id}/events`, 'POST', { eventType: v.eventType, note: text(v.note), clientRef: crypto.randomUUID() }); reload(); }}>
+                <Field label="What happened"><select name="eventType"><Options values={['NOTE', 'WATER', 'FERTILIZE', 'REPOT', 'PRUNE', 'DISEASE', 'TREATMENT', 'FLOWERING', 'FRUITING', 'PROPAGATE', 'INSPECT']} /></select></Field>
+                <Field label="Note"><textarea name="note" maxLength={1000} /></Field>
+              </Form>
+            </details>
+          </section>
+          <section><h2>Growth</h2>
+            {measurements.length > 0 && <table><thead><tr><th>Date</th><th>Height (cm)</th><th>Spread (cm)</th></tr></thead>
+              <tbody>{measurements.map((m) => <tr key={m.id}><td>{m.measuredOn}</td><td>{m.heightCm ?? '—'}</td><td>{m.spreadCm ?? '—'}</td></tr>)}</tbody></table>}
+            <details><summary>Add measurement</summary>
+              <Form submit="Save measurement" onSubmit={async (v) => { await api(`/plants/${id}/measurements`, 'POST', { measuredOn: v.measuredOn, heightCm: num(v.heightCm), spreadCm: num(v.spreadCm) }); reload(); }}>
+                <Field label="Date"><input name="measuredOn" type="date" defaultValue={today()} required /></Field>
+                <Field label="Height (cm)"><input name="heightCm" type="number" min="0" step="0.1" /></Field>
+                <Field label="Spread (cm)"><input name="spreadCm" type="number" min="0" step="0.1" /></Field>
+              </Form>
+            </details>
+          </section>
+          <button className="danger" onClick={async () => {
+            if (confirm('Delete this plant and its history? This cannot be undone.')) { await api(`/plants/${id}`, 'DELETE'); nav(`/gardens/${p.gardenId}`); }
+          }}>Delete plant</button>
+        </>
+      );
+    }}</State>
+  );
+}
