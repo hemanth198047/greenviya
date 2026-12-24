@@ -1,4 +1,12 @@
 # Changelog
+
+## 0.17.0 (24 Dec 2026)
+- Two-step sign-in with authenticator codes and recovery codes; `ADMIN_MFA_REQUIRED` for administrators.
+- Ten specialist assistants, each limited to the records its job needs.
+- `AI_MODEL_<TASK>` picks a model per task.
+- Checkout for all paid plans, billing history with plans, commission statements, retention figures.
+- Recommendations use climate and plants already owned.
+Not formally tested.
 ## 0.16.1 (24 Dec 2026)
 NFC tag writing, composting and water guides, Plus checkout no longer replaces a larger plan, Hindi and Kannada for the
 new screens, updated documentation.

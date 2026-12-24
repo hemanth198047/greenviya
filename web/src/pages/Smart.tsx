@@ -1,3 +1,4 @@
+import { Specialists } from './Security';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
@@ -53,6 +54,7 @@ export function CompanionPage() {
   return (
     <>
       <h1>{t('Nature companion')}</h1>
+      <Specialists />
       <p className="muted">{t('Answers can be wrong. Your question, plant list and due tasks are sent to the AI service this server uses.')}</p>
       <State data={history.data} error={history.error}>{() => history.data!.length ? (
         <ul className="list">{history.data!.map((m, i) => <li key={i}><div><small>{m.role === 'user' ? 'You' : 'Companion'}</small><p className="pre">{m.content}</p>{m.role !== 'user' && <ReadAloud text={m.content} />}</div></li>)}</ul>

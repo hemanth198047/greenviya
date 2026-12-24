@@ -293,6 +293,16 @@ b16("Plant identification service", "Pl@ntNet as an alternative", ["Needs a key;
 b16("Citizen science", "Links, and iNaturalist and eBird sightings", ["Off until configured; never verified live"])
 b16("Timeline", "Journal, care and plants in one list")
 
+f("platform", 'Two-step sign-in', 'Authenticator codes, one-time recovery codes, optional requirement for administrators', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Specialist assistants', "Ten narrow assistants with fixed read-only access to the person's own records", phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Model by task', 'AI_MODEL_<TASK> chooses another model of the same service', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Paid plan checkout', 'Every paid plan can be priced and bought', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Billing history', 'Payments listed with their plan', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Commission statements', 'Monthly totals for sellers and administrators; settlement recorded', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Retention figures', 'Week 2 and week 5 activity for consented accounts', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Climate in recommendations', 'Climate from onboarding affects plant suggestions', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Existing plants in recommendations', 'Plants already owned are marked and ranked lower', phase="17", fe="Implemented", be="Implemented", db="Implemented")
+f("platform", 'Mobile two-step sign-in', 'Code entry on the mobile sign-in screen', phase="17", fe="Implemented", be="Implemented", db="Implemented")
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

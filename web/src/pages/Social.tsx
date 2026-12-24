@@ -1,3 +1,4 @@
+import { CommissionStatements, Retention } from './Security';
 import { useState } from 'react';
 import { api } from '../api';
 import { prepareImage } from '../image';
@@ -107,6 +108,7 @@ export function SellerTools({ businessId }: { businessId: string }) {
           <label className="check"><input type="checkbox" name="locate" /> {t('I am at the business now: use this location')}</label>
         </Form>
       </details>
+      <CommissionStatements path={`${base}/commission`} />
       <Slots businessId={businessId} owner />
     </>
   );
@@ -162,6 +164,8 @@ export function Operations() {
         <Form submit={t('Add restriction')} onSubmit={async (v) => { await api('/admin/restricted-species', 'POST', v); restricted.reload(); }}>
           <div className="grid2"><Field label={t('Name')}><input name="term" required maxLength={80} /></Field><Field label={t('Reason')}><input name="reason" required maxLength={300} /></Field></div>
         </Form></details>
+      <CommissionStatements path="/admin/commission" admin />
+      <Retention />
       <details><summary>{t('Send an announcement')}</summary>
         <Form submit={t('Send to everyone')} onSubmit={async (v) => { if (confirm(t('Send this to every account?'))) await api('/admin/announcements', 'POST', v); }}>
           <Field label={t('Title')}><input name="title" required maxLength={100} /></Field>

@@ -24,11 +24,14 @@ public class AiGateway {
     private final JsonMapper json;
 
     private final AppProperties.Ai fallback;
+    private final org.springframework.core.env.Environment env;
     private static final java.util.Set<String> CACHED = java.util.Set.of("JOURNAL_SUMMARY", "AGENT_PLAN", "LAYOUT");
 
     public AiGateway(JdbcClient db, AppProperties props, List<AiProvider> providers, JsonMapper json,
             @Value("${AI_FALLBACK_PROVIDER:none}") String provider, @Value("${AI_FALLBACK_BASE_URL:}") String baseUrl,
-            @Value("${AI_FALLBACK_API_KEY:}") String apiKey, @Value("${AI_FALLBACK_MODEL:}") String model) {
+            @Value("${AI_FALLBACK_API_KEY:}") String apiKey, @Value("${AI_FALLBACK_MODEL:}") String model,
+            org.springframework.core.env.Environment env) {
+        this.env = env;
         this.fallback = new AppProperties.Ai(provider, baseUrl, apiKey, model, 0);
         this.db = db;
         this.config = props.ai();
@@ -41,11 +44,15 @@ public class AiGateway {
                 .filter(p -> !config.model().isBlank())
                 .orElseThrow(() -> new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                         "AI features are not configured on this server"));
+        // AI_MODEL_<TASK> picks another model of the same service for that task, e.g. a cheaper one for summaries.
+        String chosen = env.getProperty("AI_MODEL_" + feature, "").trim();
+        var use = chosen.isEmpty() ? config
+                : new AppProperties.Ai(config.provider(), config.baseUrl(), config.apiKey(), chosen, config.dailyLimit());
         boolean consent = db.sql("select ai_consent from profiles where user_id = ?").param(userId)
                 .query(Boolean.class).single();
         if (!consent) throw new ApiException(HttpStatus.FORBIDDEN, "Turn on AI features in Settings first");
         // An identical repeat of a summary or plan within a day costs nothing and uses no quota.
-        String cacheKey = CACHED.contains(feature) && request.jpeg() == null ? hash(userId + "|" + feature + "|" + config.model()
+        String cacheKey = CACHED.contains(feature) && request.jpeg() == null ? hash(userId + "|" + feature + "|" + use.model()
                 + "|" + request.system() + "|" + request.turns()) : null;
         if (cacheKey != null) {
             var hit = db.sql("select reply from ai_cache where key = ? and created_at > now() - interval '1 day'")
@@ -54,7 +61,7 @@ public class AiGateway {
         }
         // Reserve before calling so concurrent requests cannot exceed the daily limit by much.
         long usageId = db.sql("insert into ai_usage(user_id, feature, provider, model) values (?,?,?,?) returning id")
-                .params(userId, feature, provider.id(), config.model()).query(Long.class).single();
+                .params(userId, feature, provider.id(), use.model()).query(Long.class).single();
         long used = db.sql("select count(*) from ai_usage where user_id = ? and created_at > now() - interval '1 day'")
                 .param(userId).query(Long.class).single();
         if (used > dailyLimit(userId)) {
@@ -63,7 +70,7 @@ public class AiGateway {
         }
         AiProvider.Reply reply;
         try {
-            reply = provider.complete(request, config);
+            reply = provider.complete(request, use);
         } catch (RuntimeException e) {
             log.warn("AI call failed: {}", e.getClass().getSimpleName());
             reply = tryFallback(request, usageId);

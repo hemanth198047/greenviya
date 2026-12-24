@@ -11,6 +11,8 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [adult, setAdult] = useState(false);
+  const [needCode, setNeedCode] = useState(false);
+  const [code, setCode] = useState('');
   const { message, busy, run } = useAction();
   return (
     <Screen title="Greenviya">
@@ -20,11 +22,17 @@ export function SignIn({ onDone }: { onDone: () => void }) {
       {register && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <Switch accessibilityLabel={t('I am 18 or older')} value={adult} onValueChange={setAdult} /><Text style={{ color: c.ink }}>{t('I am 18 or older')}</Text>
       </View>}
+      {!register && needCode && <Input label={t('Code from your app, or a recovery code')} autoCapitalize="characters" value={code} onChangeText={setCode} maxLength={20} />}
       {!!message && <Text style={{ color: c.ink }}>{message}</Text>}
       <Button title={register ? t('Create account') : t('Sign in')} disabled={busy} onPress={() => run(async () => {
-        await signIn(register ? '/auth/register' : '/auth/login', register
-          ? { email: email.trim(), password, displayName: name.trim(), adultConfirmed: adult }
-          : { email: email.trim(), password });
+        try {
+          await signIn(register ? '/auth/register' : '/auth/login', register
+            ? { email: email.trim(), password, displayName: name.trim(), adultConfirmed: adult }
+            : { email: email.trim(), password, code: code.trim() || undefined });
+        } catch (e) {
+          if ((e as Error).message.includes('authenticator')) setNeedCode(true);
+          throw e;
+        }
         onDone();
       })} />
       <Button quiet title={register ? t('I already have an account') : t('Create a new account')} onPress={() => setRegister(!register)} />

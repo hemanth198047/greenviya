@@ -163,6 +163,22 @@ class ApiIT {
     }
 
     @Test
+    void twoStepSignInAndNewAreasAreGuarded() throws Exception {
+        String me = register();
+        for (String path : new String[] {"/specialists", "/me/billing", "/account/mfa", "/recommendations"}) {
+            assertEquals(200, call(me, "GET", path, null).status(), path);
+        }
+        assertEquals(503, call(me, "POST", "/specialists/care", "{\"question\":\"what now\"}").status(), "no AI configured");
+        assertEquals(404, call(me, "POST", "/specialists/nothing", "{\"question\":\"x\"}").status());
+        for (String path : new String[] {"/admin/commission", "/admin/retention"}) {
+            assertEquals(404, call(me, "GET", path, null).status(), path);
+        }
+        String secret = call(me, "POST", "/account/mfa/setup", null).body().get("secret").asString();
+        assertEquals(400, call(me, "POST", "/account/mfa/confirm", "{\"code\":\"abc\"}").status());
+        org.junit.jupiter.api.Assertions.assertTrue(secret.length() >= 32);
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

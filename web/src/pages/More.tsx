@@ -1,3 +1,4 @@
+import { TwoStep } from './Security';
 import { AiSettings, Timeline } from './Platform';
 import { SpaceSection, ThemeChoice } from './Extras';
 import { AnalyticsChoice } from './Social';
@@ -111,6 +112,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
       <AnalyticsChoice />
       <ThemeChoice />
       <AiSettings />
+      <TwoStep />
       <SpaceSection />
       <Field label={tr('Appearance')}><select value={theme} onChange={(e) => {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;

@@ -9,6 +9,7 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
   const [register, setRegister] = useState(false);
   const [forgot, setForgot] = useState(false);
   const [sent, setSent] = useState(false);
+  const [needCode, setNeedCode] = useState(false);
   const config = useLoad(() => api<{ emailEnabled: boolean; googleClientId: string }>('/config/public'));
   const [lang, setLang] = useState(language);
   return (
@@ -21,7 +22,12 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
       </select>
       <Form key={String(register)} submit={t(register ? 'Create account' : 'Sign in')} reset={false}
         onSubmit={async (v) => {
-          await signIn(register ? '/auth/register' : '/auth/login', register ? { ...v, adultConfirmed: v.adultConfirmed === 'on' } : v);
+          try {
+            await signIn(register ? '/auth/register' : '/auth/login', register ? { ...v, adultConfirmed: v.adultConfirmed === 'on' } : v);
+          } catch (e) {
+            if ((e as Error).message.includes('authenticator')) setNeedCode(true);
+            throw e;
+          }
           onDone();
         }}>
         {register && <Field label={t('Your name')}><input name="displayName" required maxLength={80} autoComplete="name" /></Field>}
@@ -30,6 +36,7 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
           <input name="password" type="password" required minLength={register ? 10 : 1} maxLength={72}
             autoComplete={register ? 'new-password' : 'current-password'} />
         </Field>
+        {!register && needCode && <Field label={t('Code from your app, or a recovery code')}><input name="code" maxLength={20} autoComplete="one-time-code" autoFocus /></Field>}
         {register && <label className="check"><input type="checkbox" name="adultConfirmed" required /> {t('I am 18 or older')}</label>}
       </Form>
       {config.data?.googleClientId && <GoogleButton clientId={config.data.googleClientId} onDone={onDone} />}

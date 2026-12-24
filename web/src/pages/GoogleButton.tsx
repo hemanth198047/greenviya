@@ -20,7 +20,12 @@ export function GoogleButton({ clientId, onDone }: { clientId: string; onDone: (
       if (!google || !slot.current) return;
       google.accounts.id.initialize({
         client_id: clientId,
-        callback: (r) => { signIn('/auth/google', { credential: r.credential, adultConfirmed: adult.current }).then(onDone).catch((e: Error) => setError(e.message)); },
+        callback: (r) => { const send = (code?: string) => signIn('/auth/google', { credential: r.credential, adultConfirmed: adult.current, code }).then(onDone);
+          send().catch((e: Error) => {
+            if (!e.message.includes('authenticator')) return setError(e.message);
+            const code = prompt(e.message);
+            if (code) send(code).catch((x: Error) => setError(x.message));
+          }); },
       });
       google.accounts.id.renderButton(slot.current, { theme: 'outline', size: 'large', text: 'continue_with' });
     };

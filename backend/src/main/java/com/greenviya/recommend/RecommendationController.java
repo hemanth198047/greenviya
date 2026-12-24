@@ -47,6 +47,9 @@ public class RecommendationController {
         boolean smallSpace = indoor || "BALCONY".equals(c.spaceType()) || c.spaceType() == null;
         boolean novice = c.experience() == null || "NONE".equals(c.experience()) || "BEGINNER".equals(c.experience());
 
+        record Space(String climate, String existingPlants) {}
+        Space space = db.sql("select climate, coalesce(existing_plants, '') as existing_plants from profiles where user_id = ?")
+                .param(me).query(Space.class).single();
         List<Scored> out = new ArrayList<>();
         for (Species s : db.sql("select * from species").query(Species.class).list()) {
             if (level(s.sunlight()) > level(light)) continue;
@@ -83,6 +86,24 @@ public class RecommendationController {
                 score += 3;
             }
             if ("LOW_MAINTENANCE".equals(goal)) score += Math.min(s.waterIntervalDays(), 10);
+            if ("DRY".equals(space.climate()) && s.waterIntervalDays() >= 5) {
+                reasons.add("Copes with dry spells");
+                score += 2;
+            }
+            if ("TROPICAL".equals(space.climate()) && s.maxTempC() != null && s.maxTempC() < 32) {
+                cautions.add("May struggle in tropical heat");
+                score -= 2;
+            }
+            if ("HIGHLAND".equals(space.climate()) || "CONTINENTAL".equals(space.climate())) {
+                if (s.minTempC() != null && s.minTempC() > 8) {
+                    cautions.add("Needs protection from cold nights");
+                    score -= 2;
+                }
+            }
+            if (space.existingPlants().toLowerCase().contains(s.commonName().toLowerCase())) {
+                cautions.add("You said you already have this");
+                score -= 4;
+            }
             if (s.pollinatorFriendly()) reasons.add("Supports pollinators");
             if (s.edible()) reasons.add("Gives you food");
             if ((c.hasPets() && s.toxicToPets() == null) || (c.hasChildren() && s.toxicToHumans() == null)) {

@@ -37,9 +37,11 @@ public class AuthService {
     private final AccountEmails emails;
     private final GoogleSignIn google;
     private final LoginThrottle throttle;
+    private final Mfa mfa;
 
     public AuthService(JdbcClient db, PasswordEncoder passwords, JwtEncoder jwt, AppProperties props, Audit audit,
-                       AccountEmails emails, GoogleSignIn google, LoginThrottle throttle) {
+                       AccountEmails emails, GoogleSignIn google, LoginThrottle throttle, Mfa mfa) {
+        this.mfa = mfa;
         this.throttle = throttle;
         this.emails = emails;
         this.google = google;
@@ -71,7 +73,7 @@ public class AuthService {
     }
 
     @Transactional
-    public Session login(String email, String password) {
+    public Session login(String email, String password, String code) {
         throttle.check(email);
         var user = db.sql("select id, password_hash from users where lower(email) = lower(?)")
                 .param(email.trim()).query(UserRow.class).optional();
@@ -80,6 +82,11 @@ public class AuthService {
         if (user.isEmpty() || !ok) {
             throttle.failed(email);
             throw ApiException.unauthorized("Email or password is incorrect");
+        }
+        // Asked for only after the password is right, and counted like a wrong password.
+        if (mfa.enabled(user.get().id()) && !mfa.accepts(user.get().id(), code)) {
+            if (code != null && !code.isBlank()) throttle.failed(email);
+            throw ApiException.unauthorized("Enter the code from your authenticator app, or a recovery code");
         }
         throttle.succeeded(email);
         if (db.sql("select suspended_at is not null from users where id = ?").param(user.get().id())
@@ -96,7 +103,7 @@ public class AuthService {
      * sessions are discarded.
      */
     @Transactional
-    public Session google(String credential, boolean adultConfirmed) {
+    public Session google(String credential, boolean adultConfirmed, String code) {
         var token = google.verify(credential);
         String email = token.getClaimAsString("email").toLowerCase(Locale.ROOT);
         String sub = token.getSubject();
@@ -123,6 +130,10 @@ public class AuthService {
         UUID id;
         if (found.isPresent()) {
             if (found.get().suspended()) throw new ApiException(HttpStatus.FORBIDDEN, "This account is suspended");
+            UUID existing = found.get().id();
+            if (mfa.enabled(existing) && !mfa.accepts(existing, code)) {
+                throw ApiException.unauthorized("Enter the code from your authenticator app, or a recovery code");
+            }
             id = found.get().id();
         } else {
             if (!adultConfirmed) throw ApiException.bad("Confirm that you are 18 or older to create an account");

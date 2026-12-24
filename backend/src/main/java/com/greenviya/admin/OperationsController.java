@@ -68,6 +68,22 @@ public class OperationsController {
                 "averageMillis", requestLog.averageMillis());
     }
 
+    /** Of people who joined in a week and agreed to be counted, how many did something one and four weeks later. */
+    @GetMapping("/retention")
+    List<Map<String, Object>> retention() {
+        return db.sql("""
+                with joined as (select u.id, u.created_at from users u join profiles p on p.user_id = u.id
+                    where p.analytics_consent and u.created_at > now() - interval '12 weeks'),
+                  did as (select user_id, occurred_at as at from care_events union all select user_id, created_at from ai_usage
+                    union all select user_id, created_at from journal_entries)
+                select date_trunc('week', j.created_at)::date::text as week, count(*) as joined,
+                  count(*) filter (where exists(select 1 from did d where d.user_id = j.id
+                    and d.at >= j.created_at + interval '7 days' and d.at < j.created_at + interval '14 days')) as week1,
+                  count(*) filter (where exists(select 1 from did d where d.user_id = j.id
+                    and d.at >= j.created_at + interval '28 days' and d.at < j.created_at + interval '35 days')) as week4
+                from joined j group by 1 order by 1 desc""").query().listOfRows();
+    }
+
     @GetMapping("/system")
     Map<String, Object> system() {
         Map<String, Object> out = new LinkedHashMap<>();

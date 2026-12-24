@@ -24,7 +24,11 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
     private final JdbcClient db;
     private final Admins admins;
 
-    public AccessGate(JdbcClient db, Admins admins) {
+    private final boolean adminMfaRequired;
+
+    public AccessGate(JdbcClient db, Admins admins,
+            @org.springframework.beans.factory.annotation.Value("${ADMIN_MFA_REQUIRED:false}") boolean adminMfaRequired) {
+        this.adminMfaRequired = adminMfaRequired;
         this.db = db;
         this.admins = admins;
     }
@@ -55,6 +59,10 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
         if (admin != null && !admins.is(user) && (admin.value().isEmpty() || !db.sql(
                 "select exists(select 1 from staff_roles where user_id = ? and role = ?)").params(user, admin.value())
                 .query(Boolean.class).single())) throw ApiException.notFound("Page");
+        if (admin != null && adminMfaRequired && !db.sql("select mfa_enabled from users where id = ?").param(user)
+                .query(Boolean.class).single()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Turn on two-step sign-in in Settings to use this");
+        }
         if (has(method, AdultOnly.class) && !flags.adult()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Confirm that you are 18 or older to use this");
         }
@@ -73,7 +81,7 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
             case "places" -> "places";
             case "observations" -> "biodiversity";
             case "kids" -> "kids";
-            case "companion", "identifications", "agent" -> "ai";
+            case "companion", "identifications", "agent", "specialists", "identify" -> "ai";
             default -> null;
         };
     }
