@@ -2,5 +2,5 @@ version: 2
 updates:
   - { package-ecosystem: maven, directory: /backend, schedule: { interval: weekly } }
   - { package-ecosystem: npm, directory: /web, schedule: { interval: weekly } }
-  - { package-ecosystem: npm, directory: /mobile, schedule: { interval: monthly } }
+  # Mobile versions follow the Expo SDK; upgrade them together with `npx expo install --fix`.
   - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }
