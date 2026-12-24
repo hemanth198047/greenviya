@@ -85,7 +85,7 @@ export function JournalPage() {
 
 export function NotificationsPage() {
   const list = useLoad(() => api<{ id: string; title: string; body: string; readAt: string | null; createdAt: string }[]>('/notifications'));
-  const prefs = useLoad(() => api<{ plantCare: boolean; weather: boolean; quietStart: number; quietEnd: number }>('/notifications/preferences'));
+  const prefs = useLoad(() => api<{ plantCare: boolean; weather: boolean; activityReminders: boolean; quietStart: number; quietEnd: number }>('/notifications/preferences'));
   return (
     <>
       <h1>Notifications</h1>
@@ -95,9 +95,10 @@ export function NotificationsPage() {
       ))}</ul> : <Empty title="All quiet" />}</State>
       <section><h2>Preferences</h2>
         <State data={prefs.data} error={prefs.error}>{() => (
-          <Form submit="Save preferences" reset={false} onSubmit={async (v) => api('/notifications/preferences', 'PUT', { plantCare: v.plantCare === 'on', weather: v.weather === 'on', quietStart: Number(v.quietStart), quietEnd: Number(v.quietEnd) })}>
+          <Form submit="Save preferences" reset={false} onSubmit={async (v) => api('/notifications/preferences', 'PUT', { plantCare: v.plantCare === 'on', weather: v.weather === 'on', activityReminders: v.activityReminders === 'on', quietStart: Number(v.quietStart), quietEnd: Number(v.quietEnd) })}>
             <label className="check"><input type="checkbox" name="plantCare" defaultChecked={prefs.data!.plantCare} /> Plant care</label>
             <label className="check"><input type="checkbox" name="weather" defaultChecked={prefs.data!.weather} /> Weather alerts</label>
+            <label className="check"><input type="checkbox" name="activityReminders" defaultChecked={prefs.data!.activityReminders} /> Volunteer activity reminders</label>
             <div className="grid2"><Field label="Quiet from (hour)"><input name="quietStart" type="number" min="0" max="23" defaultValue={prefs.data!.quietStart} /></Field>
               <Field label="Quiet until (hour)"><input name="quietEnd" type="number" min="0" max="23" defaultValue={prefs.data!.quietEnd} /></Field></div>
           </Form>

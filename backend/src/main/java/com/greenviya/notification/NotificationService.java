@@ -4,6 +4,9 @@ import com.greenviya.care.CareService;
 import com.greenviya.common.UserClock;
 import com.greenviya.weather.WeatherService;
 import java.time.LocalTime;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,7 +17,8 @@ import org.springframework.stereotype.Service;
 /** In-app notifications. Deduplication keys keep the volume to one per topic per day. */
 @Service
 public class NotificationService {
-    public record Preferences(boolean plantCare, boolean weather, int quietStart, int quietEnd) {}
+    public record Preferences(boolean plantCare, boolean weather, boolean activityReminders, int quietStart, int quietEnd) {}
+    private record Upcoming(UUID id, String title, OffsetDateTime startsAt, String meetingPoint) {}
     private record Location(Double latitude, Double longitude) {}
 
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
@@ -32,7 +36,7 @@ public class NotificationService {
     }
 
     public Preferences preferences(UUID userId) {
-        return db.sql("select plant_care, weather, quiet_start, quiet_end from notification_preferences where user_id = ?")
+        return db.sql("select plant_care, weather, activity_reminders, quiet_start, quiet_end from notification_preferences where user_id = ?")
                 .param(userId).query(Preferences.class).single();
     }
 
@@ -47,6 +51,7 @@ public class NotificationService {
                 add(userId, "PLANT_CARE", "Plant care today", due + " care task(s) are due.", "care:" + today);
             }
         }
+        if (prefs.activityReminders()) remindActivities(userId);
         if (prefs.weather()) {
             db.sql("select latitude, longitude from profiles where user_id = ? and latitude is not null "
                     + "and longitude is not null").param(userId).query(Location.class).optional()
@@ -54,6 +59,19 @@ public class NotificationService {
                             .forEach(a -> add(userId, "WEATHER", "Weather alert: " + a.type(),
                                     a.date() + ": " + a.message(), "weather:" + a.type() + ":" + a.date())));
         }
+    }
+
+    /** One reminder for each activity the person has a place on that starts within two days. */
+    private void remindActivities(UUID userId) {
+        var when = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.ENGLISH).withZone(clock.zone(userId));
+        db.sql("select a.id, a.title, a.starts_at, a.meeting_point from signups s join activities a on a.id = s.activity_id "
+                + "where s.user_id = ? and s.status = 'REGISTERED' and a.starts_at > now() "
+                + "and a.starts_at <= now() + interval '48 hours'")
+                .param(userId).query(Upcoming.class).list()
+                .forEach(a -> add(userId, "ACTIVITY", "Volunteer activity coming up",
+                        a.title() + " on " + when.format(a.startsAt())
+                                + (a.meetingPoint() == null ? "" : ". Meet at: " + a.meetingPoint()),
+                        "activity:" + a.id()));
     }
 
     static boolean quiet(int hour, int start, int end) {

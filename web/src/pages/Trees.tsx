@@ -1,4 +1,6 @@
+import QRCode from 'qrcode';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api, fetchBlob } from '../api';
 import { Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 import type { Site } from './Sites';
@@ -15,16 +17,41 @@ async function download(projectId: string) {
   URL.revokeObjectURL(url);
 }
 
+/** Printable QR labels. Scanning one opens that tree for someone who may see it. */
+function Labels({ projectId, trees }: { projectId: string; trees: Tree[] }) {
+  const [labels, setLabels] = useState<{ tag: string; species: string; src: string }[]>([]);
+  async function make() {
+    setLabels(await Promise.all(trees.slice(0, 100).map(async (t) => ({
+      tag: t.tag, species: t.speciesName,
+      src: await QRCode.toDataURL(`${location.origin}/projects/${projectId}?tree=${encodeURIComponent(t.tag)}`, { margin: 2, width: 240 }),
+    }))));
+  }
+  return (
+    <>
+      <div className="actions">
+        <button className="ghost" onClick={make}>Make QR labels{trees.length > 100 ? ' (first 100)' : ''}</button>
+        {labels.length > 0 && <button onClick={() => window.print()}>Print</button>}
+      </div>
+      {labels.length > 0 && <div className="labels">{labels.map((l) => (
+        <figure key={l.tag}><img src={l.src} alt={`QR label for ${l.tag}`} width="120" height="120" /><figcaption><strong>{l.tag}</strong> {l.species}</figcaption></figure>
+      ))}</div>}
+    </>
+  );
+}
+
 function TreeList({ projectId, manage, onChange }: { projectId: string; manage: boolean; onChange: () => void }) {
   const [due, setDue] = useState(false);
   const [open, setOpen] = useState('');
+  const [params, setParams] = useSearchParams();
+  const tag = params.get('tree');
   const trees = useLoad(() => api<Tree[]>(`/projects/${projectId}/trees?due=${due}`), [projectId, due]);
   const sites = useLoad(() => api<Site[]>(`/projects/${projectId}/sites`), [projectId]);
   return (
     <>
       <label className="check"><input type="checkbox" checked={due} onChange={(e) => setDue(e.target.checked)} /> Only trees due for a check</label>
+      {tag && <p className="banner">Showing tree {tag}. <button className="link" onClick={() => setParams({})}>Show all</button></p>}
       <State data={trees.data} error={trees.error}>{() => trees.data!.length ? (
-        <ul className="list">{trees.data!.map((t) => (
+        <ul className="list">{trees.data!.filter((t) => !tag || t.tag === tag).map((t) => (
           <li key={t.id}>
             <div><strong>{t.tag}</strong> {t.speciesName}
               <small>Planted {date(t.plantedOn)}{t.lastChecked ? ` · checked ${date(t.lastChecked)}: ${t.alive ? 'alive' : 'dead'}${t.health ? `, ${label(t.health)}` : ''}${t.heightCm != null ? `, ${t.heightCm} cm` : ''}` : ' · never checked'}</small>
@@ -46,6 +73,7 @@ function TreeList({ projectId, manage, onChange }: { projectId: string; manage: 
         ))}</ul>
       ) : <p className="muted">{due ? 'Nothing is due.' : 'No trees registered yet.'}</p>}</State>
       {manage && <>
+        {trees.data && trees.data.length > 0 && <Labels projectId={projectId} trees={trees.data} />}
         <button className="ghost" onClick={() => download(projectId).catch((e: Error) => alert(e.message))}>Download CSV</button>
         <Form submit="Register trees" onSubmit={async (v) => {
           await api(`/projects/${projectId}/trees`, 'POST', { siteId: v.siteId || null, speciesName: v.speciesName, tagPrefix: v.tagPrefix, count: Number(v.count), plantedOn: v.plantedOn, latitude: num(v.latitude), longitude: num(v.longitude) });

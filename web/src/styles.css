@@ -84,3 +84,7 @@ fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 0; }
 .memory button { font-size: 2rem; aspect-ratio: 1; border-radius: 16px; }
 .certificate { border: 3px double var(--green); border-radius: 16px; padding: 1.2rem; text-align: center; }
 .evidence { max-width: 100%; border-radius: 12px; display: block; }
+.labels { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; margin: .8rem 0; }
+.labels figure { margin: 0; text-align: center; background: #fff; color: #000; border: 1px dashed #999; padding: .4rem; break-inside: avoid; }
+/* When tree labels are showing, print only the labels. */
+@media print { body:has(.labels) * { visibility: hidden; } body:has(.labels) .labels, body:has(.labels) .labels * { visibility: visible; } body:has(.labels) .labels { position: absolute; top: 0; left: 0; right: 0; } }

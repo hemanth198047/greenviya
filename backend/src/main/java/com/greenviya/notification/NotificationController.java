@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 public class NotificationController {
     public record Item(UUID id, String category, String title, String body, OffsetDateTime readAt,
             OffsetDateTime createdAt) {}
-    record Prefs(boolean plantCare, boolean weather, @Min(0) @Max(23) int quietStart, @Min(0) @Max(23) int quietEnd) {}
+    record Prefs(boolean plantCare, boolean weather, Boolean activityReminders, @Min(0) @Max(23) int quietStart, @Min(0) @Max(23) int quietEnd) {}
 
     private final JdbcClient db;
     private final NotificationService service;
@@ -50,8 +50,8 @@ public class NotificationController {
 
     @PutMapping("/preferences")
     NotificationService.Preferences update(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Prefs p) {
-        db.sql("update notification_preferences set plant_care=?, weather=?, quiet_start=?, quiet_end=? where user_id=?")
-                .params(p.plantCare(), p.weather(), p.quietStart(), p.quietEnd(), Current.id(jwt)).update();
+        db.sql("update notification_preferences set plant_care=?, weather=?, activity_reminders=coalesce(?, activity_reminders), quiet_start=?, quiet_end=? where user_id=?")
+                .params(p.plantCare(), p.weather(), p.activityReminders(), p.quietStart(), p.quietEnd(), Current.id(jwt)).update();
         return preferences(jwt);
     }
 }
