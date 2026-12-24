@@ -62,6 +62,30 @@ class ApiIT {
     }
 
     @Test
+    void grasslandCannotBePlantedWithoutAnIndependentExpert() throws Exception {
+        String lead = register();
+        String project = call(lead, "POST", "/projects", "{\"name\":\"P\",\"goal\":\"g\",\"category\":\"TREE_PLANTING\",\"visibility\":\"PUBLIC\"}")
+                .body().get("id").asString();
+        String base = "/projects/" + project;
+        var site = call(lead, "POST", base + "/sites", "{\"name\":\"S\",\"boundary\":[[12.0,77.0],[12.0,77.0005],[12.0005,77.0005]]}");
+        String siteId = site.body().get("id").asString();
+        String trees = "{\"siteId\":\"" + siteId + "\",\"speciesName\":\"Neem\",\"tagPrefix\":\"N\",\"count\":1,\"plantedOn\":\"2026-01-01\"}";
+        assertEquals(400, call(lead, "POST", base + "/trees", trees).status(), "not assessed");
+        String assessment = base + "/sites/" + siteId + "/assessment";
+        assertEquals(204, call(lead, "PUT", assessment, "{\"ecosystem\":\"GRASSLAND\",\"permission\":\"OWNED\"}").status());
+        assertEquals(400, call(lead, "POST", base + "/trees", trees).status(), "needs an expert");
+        assertEquals(204, call(lead, "PUT", assessment, "{\"ecosystem\":\"DEGRADED\",\"permission\":\"PENDING\"}").status());
+        assertEquals(400, call(lead, "POST", base + "/trees", trees).status(), "no permission");
+        assertEquals(204, call(lead, "PUT", assessment, "{\"ecosystem\":\"DEGRADED\",\"permission\":\"GRANTED\"}").status());
+        assertEquals(201, call(lead, "POST", base + "/trees", trees).status());
+        assertEquals(200, call(lead, "GET", base + "/survival", null).status());
+        assertEquals(1, call(lead, "GET", base + "/stages", null).body().get("planted").asInt());
+        assertEquals(403, call(lead, "GET", "/reviews/pending", null).status());
+        assertEquals(204, call(lead, "POST", base + "/template", "{\"template\":\"CLEANUP\"}").status());
+        assertEquals(5, call(lead, "GET", base + "/plan-board", null).body().get("milestones").size());
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

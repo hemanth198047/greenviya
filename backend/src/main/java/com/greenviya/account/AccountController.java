@@ -55,6 +55,9 @@ public class AccountController {
         sections.put("expenses", "select * from expenses where garden_id in (" + MY_GARDENS + ")");
         sections.put("soilTests", "select * from soil_tests where garden_id in (" + MY_GARDENS + ")");
         sections.put("compost", "select * from compost_batches where garden_id in (" + MY_GARDENS + ")");
+        sections.put("volunteerProfile", "select * from volunteer_profiles where user_id = :u");
+        sections.put("treeCare", "select * from tree_events where recorded_by = :u");
+        sections.put("siteReviews", "select * from site_reviews where requested_by = :u or reviewer_id = :u");
         sections.put("tasks", "select * from tasks where user_id = :u");
         sections.put("journal", "select * from journal_entries where user_id = :u");
         sections.put("notifications", "select * from notifications where user_id = :u");

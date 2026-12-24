@@ -13,6 +13,7 @@ import { DesignerPage } from './pages/Designer';
 import { EncyclopediaPage, SpeciesDetailPage } from './pages/Encyclopedia';
 import { GoalsPage } from './pages/Engage';
 import { HelpPage } from './pages/Help';
+import { ReviewsPage } from './pages/Restoration';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/Legal';
 import { ResetPage, VerifyPage } from './pages/Recovery';
 import { OfflinePage } from './OfflinePage';
@@ -58,6 +59,7 @@ export function App() {
     document.getElementById('content')?.focus();
   }, [pathname]);
   const [admin, setAdmin] = useState(false);
+  const [expert, setExpert] = useState(false);
   const [off, setOff] = useState<string[]>([]);
   useEffect(() => { api<{ disabledFeatures: string[] }>('/config/public').then((c) => setOff(c.disabledFeatures)).catch(() => {}); }, [auth]);
   const [kids, setKids] = useState(() => localStorage.getItem('gv-kids') === '1');
@@ -71,7 +73,7 @@ export function App() {
   }, [auth]);
   useEffect(() => {
     if (auth !== 'in') { setAdmin(false); return; }
-    api<{ admin: boolean }>('/me/id').then((m) => setAdmin(m.admin)).catch(() => {});
+    api<{ admin: boolean; expert: boolean }>('/me/id').then((m) => { setAdmin(m.admin); setExpert(m.expert); }).catch(() => {});
   }, [auth]);
   useEffect(() => {
     setSignedOutHandler(() => setAuth('out'));
@@ -95,6 +97,7 @@ export function App() {
       <nav aria-label={t('Main')}>
         <span className="brand">Greenviya</span>
         {NAV.filter(([to]) => !off.includes(FEATURE[to] ?? '')).map(([to, name]) => <NavLink key={to} to={to} end={to === '/'}>{t(name)}</NavLink>)}
+        {expert && <NavLink to="/reviews">{t('Expert review')}</NavLink>}
         {admin && <NavLink to="/admin">{t('Admin')}</NavLink>}
       </nav>
       <main id="content" tabIndex={-1}>
@@ -128,6 +131,7 @@ export function App() {
           <Route path="/quotes" element={<AdultGate><QuotesPage /></AdultGate>} />
           <Route path="/orders" element={<AdultGate><OrdersPage /></AdultGate>} />
           <Route path="/selling" element={<AdultGate><SellingPage /></AdultGate>} />
+          <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/learn" element={<AcademyPage />} />
           <Route path="/learn/:id" element={<CoursePage />} />

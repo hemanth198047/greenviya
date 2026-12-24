@@ -63,7 +63,9 @@ public class ProfileController {
     Map<String, Object> id(@AuthenticationPrincipal Jwt jwt) {
         boolean adult = db.sql("select adult_confirmed_at is not null from users where id = ?")
                 .param(Current.id(jwt)).query(Boolean.class).single();
-        return Map.of("id", Current.id(jwt), "adultConfirmed", adult, "admin", admins.is(Current.id(jwt)));
+        boolean expert = db.sql("select coalesce(expert_field, '') <> '' from users where id = ?")
+                .param(Current.id(jwt)).query(Boolean.class).single();
+        return Map.of("id", Current.id(jwt), "adultConfirmed", adult, "admin", admins.is(Current.id(jwt)), "expert", expert);
     }
 
     record AdultConfirmation(@NotNull @jakarta.validation.constraints.AssertTrue Boolean adultConfirmed) {}

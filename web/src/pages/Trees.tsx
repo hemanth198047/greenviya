@@ -5,6 +5,7 @@ import { api, fetchBlob } from '../api';
 import { Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
 import type { Site } from './Sites';
 import { t as tr } from '../i18n';
+import { Survival, TreeCare } from './Restoration';
 
 interface Tree { id: string; tag: string; speciesName: string; plantedOn: string; lastChecked: string | null; alive: boolean | null; health: string | null; heightCm: number | null }
 interface Summary { registered: number; checked: number; alive: number; dead: number; dueForCheck: number }
@@ -58,6 +59,7 @@ function TreeList({ projectId, manage, onChange }: { projectId: string; manage: 
               <small>{tr('Planted')}{' '}{date(t.plantedOn)}{t.lastChecked ? ` · checked ${date(t.lastChecked)}: ${t.alive ? 'alive' : 'dead'}${t.health ? `, ${label(t.health)}` : ''}${t.heightCm != null ? `, ${t.heightCm} cm` : ''}` : ' · never checked'}</small>
             </div>
             <button className="ghost" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? '' : t.id)}>{tr('Record a check')}</button>
+            {open === t.id && <TreeCare projectId={projectId} treeId={t.id} dead={t.alive === false} manage={manage} onChange={() => { trees.reload(); onChange(); }} />}
             {open === t.id && <Form submit="Save check" onSubmit={async (v) => {
               await api(`/projects/${projectId}/trees/${t.id}/checks`, 'POST', { checkedOn: v.checkedOn, alive: v.alive === 'yes', health: v.health || null, heightCm: num(v.heightCm), notes: text(v.notes) });
               setOpen(''); trees.reload(); onChange();
@@ -85,7 +87,7 @@ function TreeList({ projectId, manage, onChange }: { projectId: string; manage: 
             <Field label={tr('How many')}><input name="count" type="number" min={1} max={500} defaultValue={1} required /></Field>
             <Field label={tr('Tag prefix (letters, numbers, -)')}><input name="tagPrefix" required maxLength={20} pattern="[A-Za-z0-9\-]+" /></Field>
             <Field label={tr('Planted on')}><input name="plantedOn" type="date" max={today()} defaultValue={today()} required /></Field>
-            <Field label={tr('Site')}><select name="siteId"><option value="">{tr('Not set')}</option>{sites.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>
+            <Field label={tr('Site')}><select name="siteId" required><option value="">{tr('Choose')}</option>{sites.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>
             <Field label={tr('Latitude')}><input name="latitude" type="number" step="any" min={-90} max={90} /></Field>
             <Field label={tr('Longitude')}><input name="longitude" type="number" step="any" min={-180} max={180} /></Field>
           </div>
@@ -110,6 +112,7 @@ export function Trees({ projectId, manage, participant, target }: { projectId: s
           </div>
         );
       }}</State>
+      <Survival projectId={projectId} manage={manage} version={sum.data?.registered ?? 0} />
       {participant ? <TreeList projectId={projectId} manage={manage} onChange={sum.reload} /> : <p className="muted">{tr('Individual trees are visible to project participants.')}</p>}
     </section>
   );

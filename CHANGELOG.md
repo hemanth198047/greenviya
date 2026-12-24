@@ -1,4 +1,8 @@
 # Changelog
+## 0.11.0 (24 Dec 2026)
+Batch 11: site assessment and planting safeguards, expert review, native species suggestions, tree care log,
+caretakers, replacements, survival reports, tree stages, milestones, risks, templates, volunteer skills and jobs.
+**Behaviour change:** trees can only be registered against an assessed site with permission.
 ## 0.10.0 (24 Dec 2026)
 Batch 10: Hindi and Kannada across web and mobile screens, mobile account deletion, privacy/terms/deletion pages,
 sign-in hardening, security headers, API documentation off by default, accessibility basics, store preparation,

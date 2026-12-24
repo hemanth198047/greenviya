@@ -3,6 +3,7 @@ import { api } from '../api';
 import { MapView } from '../MapView';
 import { Field, Form, State, num, text, useLoad } from '../ui';
 import { t as tr } from '../i18n';
+import { Safeguards } from './Restoration';
 
 export interface Site { id: string; name: string; boundary: number[][]; areaSqm: number; soilNotes: string | null; waterSource: string | null; accessNotes: string | null }
 interface Plan { id: string; name: string; spacingM: number; usablePercent: number; totalTrees: number; estimatedCost: number | null; currency: string; species: { name: string; sharePercent: number; trees: number; nativeRange: string | null; reviewStatus: string | null }[] }
@@ -73,6 +74,7 @@ export function Sites({ projectId, manage, participant }: { projectId: string; m
             {s.soilNotes && <p>{tr('Soil:')}{' '}{s.soilNotes}</p>}
             {s.waterSource && <p>{tr('Water:')}{' '}{s.waterSource}</p>}
             {s.accessNotes && <p>{tr('Access:')}{' '}{s.accessNotes}</p>}
+            {participant && <details><summary>{tr('Assessment and safeguards')}</summary><Safeguards base={`/projects/${projectId}/sites/${s.id}`} manage={manage} /></details>}
             <button className="ghost" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? '' : s.id)}>{tr('Planting plans')}</button>
             {open === s.id && <Builder base={`/projects/${projectId}/sites/${s.id}`} manage={manage} />}
           </article>

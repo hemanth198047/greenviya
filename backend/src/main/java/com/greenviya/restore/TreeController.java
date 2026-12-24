@@ -56,8 +56,10 @@ public class TreeController {
 
     private final JdbcClient db;
     private final ProjectAccess access;
+    private final Safeguards safeguards;
 
-    public TreeController(JdbcClient db, ProjectAccess access) {
+    public TreeController(JdbcClient db, ProjectAccess access, Safeguards safeguards) {
+        this.safeguards = safeguards;
         this.db = db;
         this.access = access;
     }
@@ -94,10 +96,10 @@ public class TreeController {
     void register(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID projectId, @Valid @RequestBody Input in) {
         UUID me = Current.id(jwt);
         access.requireManager(me, projectId);
-        if (in.siteId() != null && !db.sql("select exists(select 1 from sites where id = ? and project_id = ?)")
-                .params(in.siteId(), projectId).query(Boolean.class).single()) throw ApiException.notFound("Site");
-        // Serialise tag numbering per project.
+        // Serialise tag numbering and the per-site count for each project.
         db.sql("select id from projects where id = ? for update").param(projectId).query(UUID.class).single();
+        long onSite = db.sql("select count(*) from trees where site_id = ?").param(in.siteId()).query(Long.class).single();
+        safeguards.requirePlantable(projectId, in.siteId(), onSite + in.count());
         int last = db.sql("select coalesce(max(substring(tag from '-([0-9]+)$')::int), 0) from trees "
                 + "where project_id = ? and regexp_replace(tag, '-[0-9]+$', '') = ?")
                 .params(projectId, in.tagPrefix()).query(Integer.class).single();

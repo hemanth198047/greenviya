@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import { Empty, Field, Form, State, date, label, text, useLoad } from '../ui';
 import { t } from '../i18n';
+import { Jobs, VolunteerProfile } from './Restoration';
 
 interface Activity { id: string; title: string; startsAt: string; meetingPoint: string | null; safetyNotes: string | null; capacity: number; registered: number; myStatus: string | null }
 interface Volunteer { userId: string; displayName: string; status: string; attended: boolean; hours: number | null }
@@ -43,6 +44,7 @@ export function Activities({ projectId, manage }: { projectId: string; manage: b
               {a.myStatus && !started && <button className="ghost" onClick={() => act(a.id, 'DELETE')}>{t('Cancel my place')}</button>}
               {manage && <button className="link" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? '' : a.id)}>{t('Volunteers')}</button>}
             </div>
+            {(manage || a.myStatus === 'REGISTERED') && <details><summary>{t('Jobs and equipment')}</summary><Jobs activityId={a.id} manage={manage} /></details>}
             {open === a.id && <Attendance activityId={a.id} started={started} />}
           </article>
         );
@@ -69,6 +71,7 @@ export function VolunteeringPage() {
   return (
     <>
       <h1>{t('My volunteering')}</h1>
+      <VolunteerProfile />
       <State data={data} error={error}>{() => data!.length ? (
         <article className="card">
           <h3>{t('Participation record')}</h3>

@@ -181,6 +181,25 @@ b10("Store preparation", "Icons, splash, build profiles, listing and data safety
 b10("Automated test starter", "Unit and HTTP rule tests run in CI", ["Covers only a small part of the features"])
 b10("Dependency update checks", "Weekly Dependabot configuration")
 
+# ---- Batch 11 (restoration)
+def b11(feature, desc, issues=()):
+    f("restoration", feature, desc, phase=4, issues=list(issues), fe="Implemented", be="Implemented", db="Implemented")
+
+b11("Site assessment", "Ecosystem, land history, vegetation, threats, rainfall and permission")
+b11("Planting safeguards", "No planting without assessment and permission; expert approval for grassland, wetland, forest and large sites", ["Relies on honest assessment; no map-based check"])
+b11("Expert review", "Administrator-named experts approve or reject; project members cannot review their own", ["Qualifications are checked by the administrator, not the system"])
+b11("Native species suggestions", "Catalogue trees native to a named region", ["Catalogue is small and unreviewed; broad regions only"])
+b11("Tree care log", "Watering, mulching, protection and other care")
+b11("Caretakers", "Name a participant for each tree")
+b11("Tree replacement", "Replacement linked to the dead tree")
+b11("Survival reports", "30, 90, 180, 365 days and yearly, with CSV")
+b11("Tree stages", "Pledged, purchased, planted, verified, surviving, lost, replaced")
+b11("Milestones", "Dates and dependencies")
+b11("Risk register", "Likelihood, impact and mitigation")
+b11("Project templates", "Tree planting, community garden, cleanup")
+b11("Volunteer profile", "Skills, availability and area")
+b11("Activity jobs", "Task assignment and equipment")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

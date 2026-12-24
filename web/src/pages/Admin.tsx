@@ -119,6 +119,8 @@ function AuditLog() {
   );
 }
 
+import { Experts } from './Restoration';
+
 export function AdminPage() {
-  return <><h1>{t('Administration')}</h1><SupportQueue /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><AuditLog /></>;
+  return <><h1>{t('Administration')}</h1><SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><AuditLog /></>;
 }

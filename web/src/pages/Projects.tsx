@@ -8,6 +8,7 @@ import { Impact } from './ProjectImpact';
 import { Sites } from './Sites';
 import { Trees } from './Trees';
 import { t } from '../i18n';
+import { PlanBoard } from './Restoration';
 
 export interface Project { id: string; organization: string | null; name: string; goal: string; description: string | null; category: string; locality: string | null; visibility: string; status: string; targetTrees: number | null }
 export interface Detail { project: Project; role: 'LEAD' | 'MANAGER' | 'CHECKER' | null; participant: boolean }
@@ -104,6 +105,7 @@ export function ProjectPage() {
           ) : <p className="muted">{t('Status:')}{' '}{label(p.status)}</p>}
           <Sites projectId={id} manage={manage} participant={participant} />
           <Trees projectId={id} manage={manage} participant={participant} target={p.targetTrees} />
+          {participant && <PlanBoard projectId={id} manage={manage} />}
           <Activities projectId={id} manage={manage} />
           <Impact projectId={id} manage={manage} checker={role === 'CHECKER'} participant={participant} />
           <Updates id={id} manage={manage} />

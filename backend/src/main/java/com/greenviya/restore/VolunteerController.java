@@ -14,6 +14,7 @@ import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.Size;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -34,6 +35,11 @@ public class VolunteerController {
             String name, double hours) {}
     record Input(@NotBlank @Size(max = 120) String title, @NotNull @Future OffsetDateTime startsAt,
             @Size(max = 200) String meetingPoint, @Size(max = 1000) String safetyNotes, @Min(1) @Max(5000) int capacity) {}
+    public record Profile(@NotNull @Size(max = 300) String skills, @NotNull @Size(max = 300) String availability,
+            @NotNull @Size(max = 120) String locality) {}
+    public record Job(UUID id, String title, String equipment, UUID assigneeId, String assignee, boolean done) {}
+    record NewJob(@NotBlank @Size(max = 160) String title, @Size(max = 300) String equipment) {}
+    record Assign(UUID userId) {}
     record Attendance(@Positive @DecimalMax("24") double hours) {}
 
     private final JdbcClient db;
@@ -143,5 +149,88 @@ public class VolunteerController {
                 + "join projects p on p.id = a.project_id join users u on u.id = s.user_id "
                 + "where s.user_id = ? and s.attended order by a.starts_at desc")
                 .param(Current.id(jwt)).query(Participation.class).list();
+    }
+
+    @GetMapping("/volunteer-profile")
+    Profile profile(@AuthenticationPrincipal Jwt jwt) {
+        return db.sql("select skills, availability, locality from volunteer_profiles where user_id = ?")
+                .param(Current.id(jwt)).query(Profile.class).optional().orElse(new Profile("", "", ""));
+    }
+
+    /** Shown to managers of projects the volunteer signs up for, and to nobody else. */
+    @PutMapping("/volunteer-profile")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveProfile(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Profile in) {
+        db.sql("insert into volunteer_profiles(user_id, skills, availability, locality) values (?,?,?,?) on conflict (user_id) "
+                + "do update set skills = excluded.skills, availability = excluded.availability, locality = excluded.locality")
+                .params(Current.id(jwt), in.skills().trim(), in.availability().trim(), in.locality().trim()).update();
+    }
+
+    @GetMapping("/activities/{id}/volunteer-profiles")
+    List<Map<String, Object>> profiles(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        access.requireManager(Current.id(jwt), projectOf(id));
+        return db.sql("select s.user_id as \"userId\", p.skills, p.availability, p.locality from signups s "
+                + "join volunteer_profiles p on p.user_id = s.user_id where s.activity_id = ?").param(id).query().listOfRows();
+    }
+
+    /** The team and registered volunteers see the job list. */
+    @GetMapping("/activities/{id}/jobs")
+    List<Job> jobs(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        requireInvolved(Current.id(jwt), id);
+        return db.sql("select j.id, j.title, j.equipment, j.assignee_id, u.display_name as assignee, j.done "
+                + "from activity_tasks j left join users u on u.id = j.assignee_id where j.activity_id = ? order by j.title")
+                .param(id).query(Job.class).list();
+    }
+
+    private boolean manages(UUID userId, UUID projectId) {
+        String role = access.role(userId, projectId);
+        return "LEAD".equals(role) || "MANAGER".equals(role);
+    }
+
+    private boolean registered(UUID userId, UUID activityId) {
+        return db.sql("select exists(select 1 from signups where activity_id = ? and user_id = ? and status = 'REGISTERED')")
+                .params(activityId, userId).query(Boolean.class).single();
+    }
+
+    private void requireInvolved(UUID me, UUID activityId) {
+        UUID project = projectOf(activityId);
+        access.requireReadable(me, project);
+        if (!manages(me, project) && !registered(me, activityId)) throw ApiException.forbidden();
+    }
+
+    @PostMapping("/activities/{id}/jobs")
+    @ResponseStatus(HttpStatus.CREATED)
+    void addJob(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody NewJob in) {
+        access.requireManager(Current.id(jwt), projectOf(id));
+        db.sql("insert into activity_tasks(activity_id, title, equipment) values (?,?,?)")
+                .params(id, in.title().trim(), in.equipment()).update();
+    }
+
+    /** A volunteer may take a free job or give up their own. A manager may give it to anyone registered. */
+    @PutMapping("/activities/{id}/jobs/{jobId}/assignee")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void assign(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID jobId, @RequestBody Assign in) {
+        UUID me = Current.id(jwt);
+        requireInvolved(me, id);
+        boolean manager = manages(me, projectOf(id));
+        UUID current = db.sql("select assignee_id from activity_tasks where id = ? and activity_id = ?").params(jobId, id)
+                .query((rs, n) -> java.util.Optional.ofNullable(rs.getObject(1, UUID.class))).optional()
+                .orElseThrow(() -> ApiException.notFound("Job")).orElse(null);
+        if (!manager && !((in.userId() == null && me.equals(current)) || (me.equals(in.userId()) && current == null))) {
+            throw ApiException.forbidden();
+        }
+        if (in.userId() != null && !registered(in.userId(), id) && !manages(in.userId(), projectOf(id))) {
+            throw ApiException.bad("Only registered volunteers and managers can take a job");
+        }
+        db.sql("update activity_tasks set assignee_id = ? where id = ?").params(in.userId(), jobId).update();
+    }
+
+    @PostMapping("/activities/{id}/jobs/{jobId}/done")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void done(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID jobId) {
+        UUID me = Current.id(jwt);
+        requireInvolved(me, id);
+        if (db.sql("update activity_tasks set done = true where id = ? and activity_id = ? and (assignee_id = ? or ?)")
+                .params(jobId, id, me, manages(me, projectOf(id))).update() == 0) throw ApiException.forbidden();
     }
 }
