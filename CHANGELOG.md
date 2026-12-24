@@ -1,4 +1,8 @@
 # Changelog
+## 0.7.0 (24 Dec 2026)
+Batch 7: password reset, email confirmation, Google sign-in and email summaries (need configuration), Plus purchase and
+billing history, badges, challenges, flashcards, a story, support requests, feature switches, and administrator editing
+of plants, articles and challenges.
 ## 0.6.0 (24 Dec 2026)
 Batch 6: web offline care queue, phone push (needs configuration), garden designer with a simple 3D view, plant
 encyclopedia, Free/Plus plans without billing, garden sensors, care insights, planning agent (needs AI), browser voice

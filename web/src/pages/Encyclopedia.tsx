@@ -27,7 +27,18 @@ export function EncyclopediaPage() {
           </Link>
         ))}</div>
       ) : <Empty title="No matches" />}</State>
+      <Articles />
     </>
+  );
+}
+
+function Articles() {
+  const { data } = useLoad(() => api<{ id: string; topic: string; title: string; body: string; source: string }[]>('/articles'));
+  if (!data?.length) return null;
+  return (
+    <section><h2>Nature articles</h2>{data.map((a) => (
+      <details key={a.id}><summary>{a.title} · {label(a.topic)}</summary><p className="pre">{a.body}</p><small>Source: {a.source}</small></details>
+    ))}</section>
   );
 }
 

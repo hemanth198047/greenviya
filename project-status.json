@@ -1,6 +1,6 @@
 {
   "product": "Greenviya",
-  "lastUpdated": "2026-12-24T14:24:06+00:00",
+  "lastUpdated": "2026-12-24T14:41:57+00:00",
   "features": [
     {
       "module": "auth",
@@ -22,7 +22,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "onboarding",
@@ -43,7 +43,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "profile",
@@ -62,7 +62,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "gardens",
@@ -83,7 +83,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "gardens",
@@ -104,7 +104,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "species",
@@ -125,7 +125,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "plants",
@@ -146,7 +146,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "plants",
@@ -165,7 +165,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "care",
@@ -184,7 +184,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "care",
@@ -203,7 +203,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "weather",
@@ -224,7 +224,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "journal",
@@ -243,7 +243,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "notifications",
@@ -264,7 +264,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "dashboard",
@@ -283,7 +283,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "web",
@@ -302,7 +302,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "photos",
@@ -325,7 +325,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "ai",
@@ -348,7 +348,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "ai",
@@ -371,7 +371,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "ai",
@@ -395,7 +395,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "health",
@@ -417,7 +417,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "recommend",
@@ -438,7 +438,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "growing",
@@ -459,7 +459,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "growing",
@@ -480,7 +480,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "impact",
@@ -501,7 +501,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "account",
@@ -523,7 +523,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "plants",
@@ -542,7 +542,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "mobile",
@@ -564,7 +564,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -585,7 +585,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -606,7 +606,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -627,7 +627,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -648,7 +648,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -669,7 +669,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -690,7 +690,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -711,7 +711,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "community",
@@ -730,7 +730,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "explore",
@@ -752,7 +752,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "explore",
@@ -775,7 +775,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "biodiversity",
@@ -797,7 +797,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "biodiversity",
@@ -818,7 +818,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "biodiversity",
@@ -837,7 +837,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "academy",
@@ -859,7 +859,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "kids",
@@ -882,7 +882,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "auth",
@@ -903,7 +903,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -924,7 +924,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -946,7 +946,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -968,7 +968,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -990,7 +990,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -1011,7 +1011,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "notification",
@@ -1032,7 +1032,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -1053,7 +1053,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "restore",
@@ -1074,7 +1074,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "org",
@@ -1096,7 +1096,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "org",
@@ -1117,7 +1117,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "market",
@@ -1138,7 +1138,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "market",
@@ -1160,7 +1160,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "market",
@@ -1181,7 +1181,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "market",
@@ -1202,7 +1202,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "payments",
@@ -1227,7 +1227,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "payments",
@@ -1248,7 +1248,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "csr",
@@ -1270,7 +1270,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "admin",
@@ -1292,7 +1292,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "admin",
@@ -1313,7 +1313,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "admin",
@@ -1334,7 +1334,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "admin",
@@ -1355,7 +1355,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "offline",
@@ -1379,7 +1379,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "push",
@@ -1403,7 +1403,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "design",
@@ -1425,7 +1425,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "encyclopedia",
@@ -1446,7 +1446,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "plan",
@@ -1467,7 +1467,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "iot",
@@ -1490,7 +1490,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "agent",
@@ -1514,7 +1514,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "voice",
@@ -1536,7 +1536,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "3d",
@@ -1557,7 +1557,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "insights",
@@ -1579,7 +1579,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "i18n",
@@ -1602,7 +1602,7 @@
       ],
       "remainingWork": "Translate remaining screens, review, localise server messages",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     },
     {
       "module": "ios",
@@ -1624,7 +1624,275 @@
       ],
       "remainingWork": "Native build, device run, store setup",
       "evidence": "",
-      "lastUpdated": "2026-12-24T14:24:06+00:00"
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "auth",
+      "feature": "Password reset",
+      "description": "Emailed single-use link; ends all sessions",
+      "phase": 1,
+      "priority": "P1",
+      "developmentStatus": "Requires external configuration",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Requires external configuration",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [
+        "SMTP server"
+      ],
+      "knownIssues": [
+        "Never sent through a real mail provider",
+        "Web only"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "auth",
+      "feature": "Email verification",
+      "description": "Emailed confirmation link and resend",
+      "phase": 1,
+      "priority": "P1",
+      "developmentStatus": "Requires external configuration",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Requires external configuration",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [
+        "SMTP server"
+      ],
+      "knownIssues": [
+        "Unverified accounts are not restricted",
+        "Web only"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "auth",
+      "feature": "Google sign-in",
+      "description": "Server-checked Google ID token; safe account linking",
+      "phase": 1,
+      "priority": "P1",
+      "developmentStatus": "Requires external configuration",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Requires external configuration",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [
+        "Google OAuth client"
+      ],
+      "knownIssues": [
+        "Needs GOOGLE_CLIENT_ID and email",
+        "Never run against Google",
+        "Web only"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "notifications",
+      "feature": "Email summaries",
+      "description": "Daily or weekly summary of unread notices",
+      "phase": 1,
+      "priority": "P1",
+      "developmentStatus": "Requires external configuration",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Requires external configuration",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [
+        "SMTP server"
+      ],
+      "knownIssues": [
+        "Never sent through a real mail provider"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "billing",
+      "feature": "Plus purchase and billing history",
+      "description": "30 days at a time by hosted payment page",
+      "phase": 2,
+      "priority": "P1",
+      "developmentStatus": "Requires external configuration",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Requires external configuration",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [
+        "Razorpay",
+        "PLUS_PRICE_MINOR"
+      ],
+      "knownIssues": [
+        "No automatic renewal, invoices, tax or refunds for subscriptions",
+        "Never run against Razorpay",
+        "Billing records are deleted with the account"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "engage",
+      "feature": "Badges",
+      "description": "Progress badges from own records",
+      "phase": 2,
+      "priority": "P1",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "engage",
+      "feature": "Challenges",
+      "description": "Opt-in dated challenges with progress",
+      "phase": 2,
+      "priority": "P1",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Individual only; no teams"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "learn",
+      "feature": "Flashcards",
+      "description": "Plant flashcards from the catalogue",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Not required",
+      "databaseStatus": "Not required",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Web only"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "kids",
+      "feature": "Interactive story",
+      "description": "A short branching nature story",
+      "phase": 3,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Not required",
+      "databaseStatus": "Not required",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "One story"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "support",
+      "feature": "Support requests",
+      "description": "Member requests and administrator replies",
+      "phase": 5,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No attachments or email replies"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "admin",
+      "feature": "Feature flags",
+      "description": "Switch eight areas off for everyone",
+      "phase": 5,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Menu updates on reload"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
+    },
+    {
+      "module": "admin",
+      "feature": "Catalogue and article management",
+      "description": "Edit plants, publish sourced articles, add challenges",
+      "phase": 5,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Courses cannot be edited",
+        "Articles are plain text; none are written yet"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T14:41:57+00:00"
     }
   ]
 }

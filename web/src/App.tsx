@@ -11,6 +11,9 @@ import { CommunityPage, GroupPage } from './pages/Community';
 import { ExitKids, KidsPage } from './pages/Kids';
 import { DesignerPage } from './pages/Designer';
 import { EncyclopediaPage, SpeciesDetailPage } from './pages/Encyclopedia';
+import { GoalsPage } from './pages/Engage';
+import { HelpPage } from './pages/Help';
+import { ResetPage, VerifyPage } from './pages/Recovery';
 import { OfflinePage } from './OfflinePage';
 import { clearOffline, hasOfflineData, sync } from './offline';
 import { t } from './i18n';
@@ -34,12 +37,16 @@ const OrdersPage = lazy(() => market().then((m) => ({ default: m.OrdersPage })))
 const SellingPage = lazy(() => market().then((m) => ({ default: m.SellingPage })));
 const AdminPage = lazy(() => import('./pages/Admin').then((m) => ({ default: m.AdminPage })));
 
-const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/explore', 'Explore'], ['/identify', 'Identify'], ['/grow', 'What to grow'], ['/companion', 'Companion'], ['/community', 'Community'], ['/projects', 'Projects'], ['/organizations', 'Organisations'], ['/market', 'Market'], ['/places', 'Places'], ['/biodiversity', 'Biodiversity'], ['/learn', 'Learn'], ['/impact', 'My Impact'], ['/journal', 'Journal'], ['/notifications', 'Alerts'], ['/settings', 'Settings']];
+// Menu entries an administrator can switch off. The server refuses their requests as well.
+const FEATURE: Record<string, string> = { '/community': 'community', '/market': 'market', '/projects': 'projects', '/organizations': 'organizations', '/places': 'places', '/biodiversity': 'biodiversity', '/companion': 'ai', '/identify': 'ai' };
+const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/explore', 'Explore'], ['/identify', 'Identify'], ['/grow', 'What to grow'], ['/companion', 'Companion'], ['/community', 'Community'], ['/projects', 'Projects'], ['/organizations', 'Organisations'], ['/market', 'Market'], ['/places', 'Places'], ['/biodiversity', 'Biodiversity'], ['/learn', 'Learn'], ['/impact', 'My Impact'], ['/journal', 'Journal'], ['/goals', 'Badges'], ['/help', 'Help'], ['/notifications', 'Alerts'], ['/settings', 'Settings']];
 
 export function App() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out'>('checking');
   const nav = useNavigate();
   const [admin, setAdmin] = useState(false);
+  const [off, setOff] = useState<string[]>([]);
+  useEffect(() => { api<{ disabledFeatures: string[] }>('/config/public').then((c) => setOff(c.disabledFeatures)).catch(() => {}); }, [auth]);
   const [kids, setKids] = useState(() => localStorage.getItem('gv-kids') === '1');
   const childMode = (on: boolean) => { if (on) localStorage.setItem('gv-kids', '1'); else localStorage.removeItem('gv-kids'); setKids(on); };
   useEffect(() => {
@@ -57,6 +64,8 @@ export function App() {
     setSignedOutHandler(() => setAuth('out'));
     refreshSession().then((ok) => setAuth(ok ? 'in' : 'out'));
   }, []);
+  if (location.pathname === '/reset') return <ResetPage />;
+  if (location.pathname === '/verify') return <VerifyPage />;
   if (auth === 'checking') return <p className="muted center" role="status">Loading…</p>;
   if (auth === 'out') {
     if (!navigator.onLine && hasOfflineData() && !kids) return <OfflinePage />;
@@ -68,7 +77,7 @@ export function App() {
     <div className="shell">
       <nav aria-label="Main">
         <span className="brand">Greenviya</span>
-        {NAV.map(([to, name]) => <NavLink key={to} to={to} end={to === '/'}>{t(name)}</NavLink>)}
+        {NAV.filter(([to]) => !off.includes(FEATURE[to] ?? '')).map(([to, name]) => <NavLink key={to} to={to} end={to === '/'}>{t(name)}</NavLink>)}
         {admin && <NavLink to="/admin">Admin</NavLink>}
       </nav>
       <main>
@@ -104,6 +113,8 @@ export function App() {
           <Route path="/learn" element={<AcademyPage />} />
           <Route path="/learn/:id" element={<CoursePage />} />
           <Route path="/kids" element={<KidsPage onStartKidsMode={() => childMode(true)} />} />
+          <Route path="/goals" element={<GoalsPage />} />
+          <Route path="/help" element={<HelpPage />} />
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/settings" element={<SettingsPage onSignOut={async () => { clearOffline(); await signOut(); nav('/'); setAuth('out'); }} />} />

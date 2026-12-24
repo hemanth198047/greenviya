@@ -4,6 +4,7 @@ import { DueList } from '../DueList';
 import type { Due, Profile } from '../types';
 import { Empty, Field, Form, State, date, label, text, today, useLoad } from '../ui';
 import { AccountSection } from './Account';
+import { BillingSection, EmailStatus } from './Account2';
 import { ProfileForm } from './ProfileForm';
 
 interface Task { id: string; title: string; dueOn: string; completedAt: string | null }
@@ -62,7 +63,7 @@ export function JournalPage() {
 
 export function NotificationsPage() {
   const list = useLoad(() => api<{ id: string; title: string; body: string; readAt: string | null; createdAt: string }[]>('/notifications'));
-  const prefs = useLoad(() => api<{ plantCare: boolean; weather: boolean; activityReminders: boolean; quietStart: number; quietEnd: number }>('/notifications/preferences'));
+  const prefs = useLoad(() => api<{ plantCare: boolean; weather: boolean; activityReminders: boolean; quietStart: number; quietEnd: number; emailDigest: string }>('/notifications/preferences'));
   return (
     <>
       <h1>Notifications</h1>
@@ -72,10 +73,11 @@ export function NotificationsPage() {
       ))}</ul> : <Empty title="All quiet" />}</State>
       <section><h2>Preferences</h2>
         <State data={prefs.data} error={prefs.error}>{() => (
-          <Form submit="Save preferences" reset={false} onSubmit={async (v) => api('/notifications/preferences', 'PUT', { plantCare: v.plantCare === 'on', weather: v.weather === 'on', activityReminders: v.activityReminders === 'on', quietStart: Number(v.quietStart), quietEnd: Number(v.quietEnd) })}>
+          <Form submit="Save preferences" reset={false} onSubmit={async (v) => api('/notifications/preferences', 'PUT', { plantCare: v.plantCare === 'on', weather: v.weather === 'on', activityReminders: v.activityReminders === 'on', quietStart: Number(v.quietStart), quietEnd: Number(v.quietEnd), emailDigest: v.emailDigest })}>
             <label className="check"><input type="checkbox" name="plantCare" defaultChecked={prefs.data!.plantCare} /> Plant care</label>
             <label className="check"><input type="checkbox" name="weather" defaultChecked={prefs.data!.weather} /> Weather alerts</label>
             <label className="check"><input type="checkbox" name="activityReminders" defaultChecked={prefs.data!.activityReminders} /> Volunteer activity reminders</label>
+            <Field label="Email summary (needs a confirmed address)"><select name="emailDigest" defaultValue={prefs.data!.emailDigest}><option value="NONE">Off</option><option value="DAILY">Daily</option><option value="WEEKLY">Weekly</option></select></Field>
             <div className="grid2"><Field label="Quiet from (hour)"><input name="quietStart" type="number" min="0" max="23" defaultValue={prefs.data!.quietStart} /></Field>
               <Field label="Quiet until (hour)"><input name="quietEnd" type="number" min="0" max="23" defaultValue={prefs.data!.quietEnd} /></Field></div>
           </Form>
@@ -98,7 +100,9 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
       }}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Field>
       <State data={data} error={error}>{() => <><p className="muted">{data!.email}</p><ProfileForm profile={data!} submit="Save profile" onSaved={reload} /></>}</State>
       {me.data && <p className="muted">Account ID: <code>{me.data.id}</code></p>}
-      {plan.data && <p className="muted">Plan: {label(plan.data.plan)} · {plan.data.aiRequestsPerDay} AI requests a day. Paid subscriptions are not on sale.</p>}
+      {plan.data && <p className="muted">Plan: {label(plan.data.plan)} · {plan.data.aiRequestsPerDay} AI requests a day.</p>}
+      <EmailStatus />
+      <BillingSection />
       <AccountSection onDeleted={onSignOut} />
       <button className="ghost" onClick={onSignOut}>Sign out</button>
     </>

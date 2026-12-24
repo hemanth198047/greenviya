@@ -89,6 +89,10 @@ public class AccountController {
         sections.put("childProfiles", "select nickname, age_band from kid_profiles where user_id = :u");
         sections.put("sensorDevices", "select name, garden_id from iot_devices where garden_id in (" + MY_GARDENS + ")");
 
+        sections.put("subscriptionPayments", "select amount_minor, status, created_at, paid_at, period_end from subscription_payments where user_id = :u");
+        sections.put("challenges", "select c.title from challenge_members m join challenges c on c.id = m.challenge_id where m.user_id = :u");
+        sections.put("supportRequests", "select t.subject, t.status, m.from_staff, m.body, m.created_at from support_tickets t join ticket_messages m on m.ticket_id = t.id where t.user_id = :u");
+
         UUID me = Current.id(jwt);
         StringBuilder out = new StringBuilder("{");
         sections.forEach((name, query) -> {

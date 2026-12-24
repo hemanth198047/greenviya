@@ -116,6 +116,24 @@ b6("insights", "Predictive intelligence", "Soil dry-out estimate and observed ca
 b6("i18n", "Localization", "Hindi and Kannada navigation and sign-in", 6, ["Partial: all other text is English", "Not reviewed by native speakers", "Web only"], status="In progress", be="Not required", db="Not required", remaining="Translate remaining screens, review, localise server messages")
 b6("ios", "iOS application", "Shared Expo app with iOS configuration", 6, ["JavaScript bundle exports; native app never built or run", "Needs macOS or EAS build and an Apple developer account"], status="In progress", be="Not required", db="Not required", integ="Requires external configuration", remaining="Native build, device run, store setup")
 
+# ---- Batch 7
+def b7(module, feature, desc, phase, issues=(), **kw):
+    f(module, feature, desc, phase=phase, issues=issues, **kw)
+
+mail = dict(status="Requires external configuration", integ="Requires external configuration", deps=["SMTP server"])
+b7("auth", "Password reset", "Emailed single-use link; ends all sessions", 1, ["Never sent through a real mail provider", "Web only"], **mail)
+b7("auth", "Email verification", "Emailed confirmation link and resend", 1, ["Unverified accounts are not restricted", "Web only"], **mail)
+b7("auth", "Google sign-in", "Server-checked Google ID token; safe account linking", 1, ["Needs GOOGLE_CLIENT_ID and email", "Never run against Google", "Web only"], status="Requires external configuration", integ="Requires external configuration", deps=["Google OAuth client"])
+b7("notifications", "Email summaries", "Daily or weekly summary of unread notices", 1, ["Never sent through a real mail provider"], **mail)
+b7("billing", "Plus purchase and billing history", "30 days at a time by hosted payment page", 2, ["No automatic renewal, invoices, tax or refunds for subscriptions", "Never run against Razorpay", "Billing records are deleted with the account"], status="Requires external configuration", integ="Requires external configuration", deps=["Razorpay", "PLUS_PRICE_MINOR"])
+b7("engage", "Badges", "Progress badges from own records", 2)
+b7("engage", "Challenges", "Opt-in dated challenges with progress", 2, ["Individual only; no teams"])
+b7("learn", "Flashcards", "Plant flashcards from the catalogue", 3, ["Web only"], be="Not required", db="Not required")
+b7("kids", "Interactive story", "A short branching nature story", 3, ["One story"], be="Not required", db="Not required")
+b7("support", "Support requests", "Member requests and administrator replies", 5, ["No attachments or email replies"])
+b7("admin", "Feature flags", "Switch eight areas off for everyone", 5, ["Menu updates on reload"])
+b7("admin", "Catalogue and article management", "Edit plants, publish sourced articles, add challenges", 5, ["Courses cannot be edited", "Articles are plain text; none are written yet"])
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

@@ -1,10 +1,15 @@
 import { useState } from 'react';
-import { signIn } from '../api';
+import { api, signIn } from '../api';
+import { useLoad } from '../ui';
+import { GoogleButton } from './GoogleButton';
 import { LANGUAGES, language, setLanguage, t } from '../i18n';
 import { Field, Form } from '../ui';
 
 export function AuthPage({ onDone }: { onDone: () => void }) {
   const [register, setRegister] = useState(false);
+  const [forgot, setForgot] = useState(false);
+  const [sent, setSent] = useState(false);
+  const config = useLoad(() => api<{ emailEnabled: boolean; googleClientId: string }>('/config/public'));
   const [lang, setLang] = useState(language);
   return (
     <main className="auth">
@@ -27,6 +32,13 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
         </Field>
         {register && <label className="check"><input type="checkbox" name="adultConfirmed" required /> {t('I am 18 or older')}</label>}
       </Form>
+      {config.data?.googleClientId && <GoogleButton clientId={config.data.googleClientId} onDone={onDone} />}
+      {!register && config.data?.emailEnabled && <button className="link" onClick={() => setForgot(!forgot)}>Forgot your password?</button>}
+      {forgot && !register && (sent ? <p role="status">If that address has an account, a reset link is on its way.</p> : (
+        <Form submit="Email me a reset link" onSubmit={async (v) => { await api('/auth/forgot', 'POST', v); setSent(true); }}>
+          <Field label={t('Email')}><input name="email" type="email" required autoComplete="email" /></Field>
+        </Form>
+      ))}
       <button className="link" onClick={() => setRegister(!register)}>
         {t(register ? 'I already have an account' : 'Create a new account')}
       </button>

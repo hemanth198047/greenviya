@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 /** In-app notifications. Deduplication keys keep the volume to one per topic per day. */
 @Service
 public class NotificationService {
-    public record Preferences(boolean plantCare, boolean weather, boolean activityReminders, int quietStart, int quietEnd) {}
+    public record Preferences(boolean plantCare, boolean weather, boolean activityReminders, int quietStart, int quietEnd, String emailDigest) {}
     private record Upcoming(UUID id, String title, OffsetDateTime startsAt, String meetingPoint) {}
     private record Location(Double latitude, Double longitude) {}
 
@@ -39,7 +39,7 @@ public class NotificationService {
     }
 
     public Preferences preferences(UUID userId) {
-        return db.sql("select plant_care, weather, activity_reminders, quiet_start, quiet_end from notification_preferences where user_id = ?")
+        return db.sql("select plant_care, weather, activity_reminders, quiet_start, quiet_end, email_digest from notification_preferences where user_id = ?")
                 .param(userId).query(Preferences.class).single();
     }
 

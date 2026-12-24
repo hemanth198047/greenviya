@@ -46,7 +46,7 @@ export async function api<T = void>(path: string, method = 'GET', body?: unknown
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
-export async function signIn(path: '/auth/login' | '/auth/register', body: unknown) {
+export async function signIn(path: '/auth/login' | '/auth/register' | '/auth/google', body: unknown) {
   const res = await api<{ accessToken: string }>(path, 'POST', body);
   accessToken = res.accessToken;
 }

@@ -34,6 +34,7 @@ public class AuthController {
                     @NotNull(message = "is required: you must be 18 or older") @AssertTrue(message = "is required: you must be 18 or older") Boolean adultConfirmed) {}
     record Login(@NotBlank @Size(max = 254) String email, @NotBlank @Size(max = 72) String password) {}
     record Refresh(String refreshToken) {}
+    record Google(@NotBlank @Size(max = 4000) String credential, boolean adultConfirmed) {}
 
     private static final String COOKIE = "gv_refresh";
     private final AuthService auth;
@@ -54,6 +55,12 @@ public class AuthController {
     ResponseEntity<Map<String, Object>> login(@Valid @RequestBody Login r,
             @RequestHeader(value = "X-Client", required = false) String client) {
         return respond(auth.login(r.email(), r.password()), client);
+    }
+
+    @PostMapping("/google")
+    ResponseEntity<Map<String, Object>> google(@Valid @RequestBody Google r,
+            @RequestHeader(value = "X-Client", required = false) String client) {
+        return respond(auth.google(r.credential(), r.adultConfirmed()), client);
     }
 
     @PostMapping("/refresh")

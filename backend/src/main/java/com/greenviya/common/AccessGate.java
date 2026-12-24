@@ -45,11 +45,33 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
         if (flags.suspended() && !request.getRequestURI().startsWith("/api/v1/account/")) {
             throw new ApiException(HttpStatus.FORBIDDEN, "This account is suspended");
         }
+        String feature = feature(request.getRequestURI());
+        if (feature != null && db.sql("select exists(select 1 from feature_flags where key = ? and not enabled)")
+                .param(feature).query(Boolean.class).single()) {
+            throw ApiException.notFound("Page");
+        }
         if (has(method, AdminOnly.class) && !admins.is(user)) throw ApiException.notFound("Page");
         if (has(method, AdultOnly.class) && !flags.adult()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Confirm that you are 18 or older to use this");
         }
         return true;
+    }
+
+    /** Which switchable feature a path belongs to. Payment webhooks are never switched off. */
+    static String feature(String uri) {
+        String[] parts = uri.split("/");
+        if (parts.length < 4) return null;
+        return switch (parts[3]) {
+            case "groups", "feed", "posts" -> "community";
+            case "market" -> "market";
+            case "projects", "activities", "volunteering" -> "projects";
+            case "organizations" -> "organizations";
+            case "places" -> "places";
+            case "observations" -> "biodiversity";
+            case "kids" -> "kids";
+            case "companion", "identifications", "agent" -> "ai";
+            default -> null;
+        };
     }
 
     private static boolean has(HandlerMethod method, Class<? extends Annotation> annotation) {

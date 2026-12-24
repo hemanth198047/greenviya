@@ -17,3 +17,7 @@ Built from the public documentation and checked only against a local stand-in. U
 ## Expo push (not verified)
 Set `PUSH_PROVIDER=expo`. The mobile app also needs an EAS project ID in `app.json` (`expo.extra.eas.projectId`) and
 FCM/APNs credentials in EAS. Notification titles and text pass through Expo, Google and Apple.
+
+## Email (SMTP), Google sign-in, Plus (not verified)
+Set `EMAIL_PROVIDER=smtp`, `SMTP_*`, `EMAIL_FROM`, `WEB_URL`. Google sign-in also needs `GOOGLE_CLIENT_ID` (web
+client, with the web origin authorised). Plus needs the Razorpay settings and `PLUS_PRICE_MINOR`.

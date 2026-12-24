@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api';
+import { Story } from './Story';
 import { Field, Form, Options, State, useLoad } from '../ui';
 
 interface Kid { id: string; nickname: string; ageBand: string; activities: number; days: number }
@@ -110,6 +111,7 @@ export function KidsPage({ onStartKidsMode }: { onStartKidsMode?: () => void }) 
         setHunted(next);
         if (next.length === HUNT.length) record('HUNT');
       }} /> {h}</label>)}</section>
+      <Story />
       <section><h2>Grow a seed</h2>
         <ol><li>Put damp cotton in a clear jar.</li><li>Press a green gram seed against the glass.</li><li>Keep it near a window and keep the cotton damp.</li><li>Draw what you see each day. Which comes first, the root or the shoot?</li></ol>
         {who && <button className="ghost" onClick={() => record('SEED')}>I planted my seed</button>}

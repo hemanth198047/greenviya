@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import { inr } from '../money';
+import { Articles, Catalogue, Flags, NewChallenge, SupportQueue } from './AdminContent';
 import { Empty, Field, Form, State, date, label, text, useLoad } from '../ui';
 
 const act = (p: Promise<unknown>, then: () => void) => p.then(then).catch((e: Error) => alert(e.message));
@@ -118,5 +119,5 @@ function AuditLog() {
 }
 
 export function AdminPage() {
-  return <><h1>Administration</h1><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><AuditLog /></>;
+  return <><h1>Administration</h1><SupportQueue /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><AuditLog /></>;
 }

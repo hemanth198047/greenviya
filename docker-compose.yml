@@ -17,6 +17,15 @@ services:
       DB_URL: jdbc:postgresql://db:5432/greenviya
       STORAGE_DIR: /app/data/uploads
       PUSH_PROVIDER: ${PUSH_PROVIDER:-none}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-none}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      WEB_URL: ${WEB_URL:-http://localhost:8081}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      PLUS_PRICE_MINOR: ${PLUS_PRICE_MINOR:-0}
       ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
       PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-none}
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}

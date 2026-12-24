@@ -35,7 +35,7 @@ public class PlanController {
 
     @GetMapping("/me/plan")
     Map<String, Object> mine(@AuthenticationPrincipal Jwt jwt) {
-        String plan = db.sql("select plan from users where id = ?").param(Current.id(jwt)).query(String.class).single();
+        String plan = db.sql("select case when plan_expires_at < now() then 'FREE' else plan end from users where id = ?").param(Current.id(jwt)).query(String.class).single();
         return Map.of("plan", plan, "aiRequestsPerDay", "PLUS".equals(plan) ? aiLimit * PLUS_AI_MULTIPLIER : aiLimit);
     }
 
@@ -43,7 +43,7 @@ public class PlanController {
     @PutMapping("/admin/users/{id}/plan")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void change(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody Change in) {
-        if (db.sql("update users set plan = ? where id = ?").params(in.plan(), id).update() == 0) {
+        if (db.sql("update users set plan = ?, plan_expires_at = null where id = ?").params(in.plan(), id).update() == 0) {
             throw ApiException.notFound("Account");
         }
         audit.log(Current.id(jwt), "PLAN_" + in.plan(), id.toString());

@@ -17,3 +17,6 @@
 - A phone stays registered for push if its session is ended remotely (suspension, expiry) until someone signs in and out on it.
 - Sensor readings are accepted once per metric per minute per device and are never pruned; there is no per-address limit on the device endpoint.
 - Password checks for leaving children's mode are rate limited in memory, per API instance.
+- Email links, Google sign-in and Plus purchase have only been exercised against local stand-ins or not at all.
+- Email is sent once, in the background, with no retry or bounce handling.
+- Subscription payment records are deleted with the account; check tax record-keeping duties before selling Plus.
