@@ -112,6 +112,7 @@ public class GardenController {
     }
 
     /** Returns a one-time code that the owner shares with the invitee. */
+    @com.greenviya.common.AdultOnly
     @PostMapping("/{id}/invitations")
     Map<String, String> invite(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
             @Valid @RequestBody Invite in) {
@@ -124,6 +125,7 @@ public class GardenController {
         return Map.of("code", code);
     }
 
+    @com.greenviya.common.AdultOnly
     @PostMapping("/invitations/accept")
     @Transactional
     Map<String, UUID> accept(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Accept in) {

@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 /** Reporting, blocking and group moderation. Content with three separate reports is hidden automatically. */
+@com.greenviya.common.AdultOnly
 @RestController
 @RequestMapping("/api/v1")
 public class ModerationController {

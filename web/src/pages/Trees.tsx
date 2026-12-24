@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { api, fetchBlob } from '../api';
+import { Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
+import type { Site } from './Sites';
+
+interface Tree { id: string; tag: string; speciesName: string; plantedOn: string; lastChecked: string | null; alive: boolean | null; health: string | null; heightCm: number | null }
+interface Summary { registered: number; checked: number; alive: number; dead: number; dueForCheck: number }
+
+async function download(projectId: string) {
+  const url = URL.createObjectURL(await fetchBlob(`/projects/${projectId}/trees/export`));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'trees.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function TreeList({ projectId, manage, onChange }: { projectId: string; manage: boolean; onChange: () => void }) {
+  const [due, setDue] = useState(false);
+  const [open, setOpen] = useState('');
+  const trees = useLoad(() => api<Tree[]>(`/projects/${projectId}/trees?due=${due}`), [projectId, due]);
+  const sites = useLoad(() => api<Site[]>(`/projects/${projectId}/sites`), [projectId]);
+  return (
+    <>
+      <label className="check"><input type="checkbox" checked={due} onChange={(e) => setDue(e.target.checked)} /> Only trees due for a check</label>
+      <State data={trees.data} error={trees.error}>{() => trees.data!.length ? (
+        <ul className="list">{trees.data!.map((t) => (
+          <li key={t.id}>
+            <div><strong>{t.tag}</strong> {t.speciesName}
+              <small>Planted {date(t.plantedOn)}{t.lastChecked ? ` · checked ${date(t.lastChecked)}: ${t.alive ? 'alive' : 'dead'}${t.health ? `, ${label(t.health)}` : ''}${t.heightCm != null ? `, ${t.heightCm} cm` : ''}` : ' · never checked'}</small>
+            </div>
+            <button className="ghost" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? '' : t.id)}>Record a check</button>
+            {open === t.id && <Form submit="Save check" onSubmit={async (v) => {
+              await api(`/projects/${projectId}/trees/${t.id}/checks`, 'POST', { checkedOn: v.checkedOn, alive: v.alive === 'yes', health: v.health || null, heightCm: num(v.heightCm), notes: text(v.notes) });
+              setOpen(''); trees.reload(); onChange();
+            }}>
+              <div className="grid2">
+                <Field label="Date"><input name="checkedOn" type="date" max={today()} defaultValue={today()} required /></Field>
+                <Field label="Alive?"><select name="alive"><option value="yes">Yes</option><option value="no">No</option></select></Field>
+                <Field label="Health"><select name="health"><option value="">Not judged</option><Options values={['GOOD', 'FAIR', 'POOR']} /></select></Field>
+                <Field label="Height (cm)"><input name="heightCm" type="number" min={0} step="0.1" /></Field>
+              </div>
+              <Field label="Notes"><input name="notes" maxLength={500} /></Field>
+            </Form>}
+          </li>
+        ))}</ul>
+      ) : <p className="muted">{due ? 'Nothing is due.' : 'No trees registered yet.'}</p>}</State>
+      {manage && <>
+        <button className="ghost" onClick={() => download(projectId).catch((e: Error) => alert(e.message))}>Download CSV</button>
+        <Form submit="Register trees" onSubmit={async (v) => {
+          await api(`/projects/${projectId}/trees`, 'POST', { siteId: v.siteId || null, speciesName: v.speciesName, tagPrefix: v.tagPrefix, count: Number(v.count), plantedOn: v.plantedOn, latitude: num(v.latitude), longitude: num(v.longitude) });
+          trees.reload(); onChange();
+        }}>
+          <div className="grid2">
+            <Field label="Species"><input name="speciesName" required maxLength={120} /></Field>
+            <Field label="How many"><input name="count" type="number" min={1} max={500} defaultValue={1} required /></Field>
+            <Field label="Tag prefix (letters, numbers, -)"><input name="tagPrefix" required maxLength={20} pattern="[A-Za-z0-9\-]+" /></Field>
+            <Field label="Planted on"><input name="plantedOn" type="date" max={today()} defaultValue={today()} required /></Field>
+            <Field label="Site"><select name="siteId"><option value="">Not set</option>{sites.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>
+            <Field label="Latitude"><input name="latitude" type="number" step="any" min={-90} max={90} /></Field>
+            <Field label="Longitude"><input name="longitude" type="number" step="any" min={-180} max={180} /></Field>
+          </div>
+        </Form>
+      </>}
+    </>
+  );
+}
+
+export function Trees({ projectId, manage, participant, target }: { projectId: string; manage: boolean; participant: boolean; target: number | null }) {
+  const sum = useLoad(() => api<Summary>(`/projects/${projectId}/trees/summary`), [projectId]);
+  return (
+    <section>
+      <h2>Trees</h2>
+      <State data={sum.data} error={sum.error}>{() => {
+        const s = sum.data!;
+        return (
+          <div className="stats">
+            <div><b>{s.registered}</b><span>registered{target != null ? ` of ${target}` : ''}</span></div>
+            <div><b>{s.checked ? `${Math.round((s.alive / s.checked) * 100)}%` : '–'}</b><span>alive, of {s.checked} checked</span></div>
+            <div><b>{s.dueForCheck}</b><span>due for a check</span></div>
+          </div>
+        );
+      }}</State>
+      {participant ? <TreeList projectId={projectId} manage={manage} onChange={sum.reload} /> : <p className="muted">Individual trees are visible to project participants.</p>}
+    </section>
+  );
+}

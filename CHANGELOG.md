@@ -1,4 +1,8 @@
 # Changelog
+## 0.4.0 (24 Dec 2026)
+Sign-up now requires confirming you are 18 or older (API field `adultConfirmed`). Batch 4: restoration projects, site
+boundaries, Forest Builder, tree lifecycle, volunteering, impact reporting with second-person review, organizations and
+school classes.
 ## 0.3.0 (24 Dec 2026)
 Batch 3: groups, posts, following, moderation, apartment proposals, task board and gardening days, shared expenses and
 shelf, nature places and maps, biodiversity observations with location protection, community identification, checklist,

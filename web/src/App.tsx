@@ -10,13 +10,19 @@ import { CompanionPage, IdentifyPage, ImpactPage, RecommendPage } from './pages/
 import { CommunityPage, GroupPage } from './pages/Community';
 import { KidsPage } from './pages/Kids';
 import { AcademyPage, CoursePage } from './pages/Learn';
+import { AdultGate } from './pages/AdultGate';
+import { OrganizationPage, OrganizationsPage } from './pages/Organizations';
 import { Empty } from './ui';
 
 // Loaded on demand so the map library is not part of the first download.
 const PlacesPage = lazy(() => import('./pages/Nature').then((m) => ({ default: m.PlacesPage })));
 const ObservationsPage = lazy(() => import('./pages/Nature').then((m) => ({ default: m.ObservationsPage })));
 
-const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/explore', 'Explore'], ['/identify', 'Identify'], ['/grow', 'What to grow'], ['/companion', 'Companion'], ['/community', 'Community'], ['/places', 'Places'], ['/biodiversity', 'Biodiversity'], ['/learn', 'Learn'], ['/impact', 'My Impact'], ['/journal', 'Journal'], ['/notifications', 'Alerts'], ['/settings', 'Settings']];
+const ProjectsPage = lazy(() => import('./pages/Projects').then((m) => ({ default: m.ProjectsPage })));
+const ProjectPage = lazy(() => import('./pages/Projects').then((m) => ({ default: m.ProjectPage })));
+const VolunteeringPage = lazy(() => import('./pages/Volunteering').then((m) => ({ default: m.VolunteeringPage })));
+
+const NAV = [['/', 'Home'], ['/gardens', 'My Garden'], ['/tasks', 'Tasks'], ['/explore', 'Explore'], ['/identify', 'Identify'], ['/grow', 'What to grow'], ['/companion', 'Companion'], ['/community', 'Community'], ['/projects', 'Projects'], ['/organizations', 'Organisations'], ['/places', 'Places'], ['/biodiversity', 'Biodiversity'], ['/learn', 'Learn'], ['/impact', 'My Impact'], ['/journal', 'Journal'], ['/notifications', 'Alerts'], ['/settings', 'Settings']];
 
 export function App() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out'>('checking');
@@ -47,10 +53,15 @@ export function App() {
           <Route path="/grow" element={<RecommendPage />} />
           <Route path="/companion" element={<CompanionPage />} />
           <Route path="/impact" element={<ImpactPage />} />
-          <Route path="/community" element={<CommunityPage />} />
-          <Route path="/community/:id" element={<GroupPage />} />
-          <Route path="/places" element={<PlacesPage />} />
-          <Route path="/biodiversity" element={<ObservationsPage />} />
+          <Route path="/community" element={<AdultGate><CommunityPage /></AdultGate>} />
+          <Route path="/community/:id" element={<AdultGate><GroupPage /></AdultGate>} />
+          <Route path="/places" element={<AdultGate><PlacesPage /></AdultGate>} />
+          <Route path="/biodiversity" element={<AdultGate><ObservationsPage /></AdultGate>} />
+          <Route path="/projects" element={<AdultGate><ProjectsPage /></AdultGate>} />
+          <Route path="/projects/:id" element={<AdultGate><ProjectPage /></AdultGate>} />
+          <Route path="/volunteering" element={<AdultGate><VolunteeringPage /></AdultGate>} />
+          <Route path="/organizations" element={<AdultGate><OrganizationsPage /></AdultGate>} />
+          <Route path="/organizations/:id" element={<AdultGate><OrganizationPage /></AdultGate>} />
           <Route path="/learn" element={<AcademyPage />} />
           <Route path="/learn/:id" element={<CoursePage />} />
           <Route path="/kids" element={<KidsPage />} />

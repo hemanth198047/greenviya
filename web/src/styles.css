@@ -83,3 +83,4 @@ fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 0; }
 .memory { display: grid; grid-template-columns: repeat(4, minmax(56px, 90px)); gap: .5rem; margin-bottom: 1rem; }
 .memory button { font-size: 2rem; aspect-ratio: 1; border-radius: 16px; }
 .certificate { border: 3px double var(--green); border-radius: 16px; padding: 1.2rem; text-align: center; }
+.evidence { max-width: 100%; border-radius: 12px; display: block; }

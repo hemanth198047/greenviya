@@ -41,7 +41,7 @@ f("health", "Plant health assessment", "Symptom rules, safe actions, history, fo
 f("recommend", "Plant recommendations", "What should I grow, with reasons", phase=2, issues=["Limited to the starter catalogue; sowing months assume peninsular India"])
 f("growing", "Kitchen gardening and harvests", "Harvest weight, value and expenses", phase=2, issues=["No growing plans or crop rotation"])
 f("growing", "Soil and composting", "Soil tests with pH guidance, compost batches", phase=2, issues=["No step-by-step guides"])
-f("impact", "Impact dashboard", "Personal user-reported totals, printable", phase=4, issues=["Community and organization views not built"])
+f("impact", "Impact dashboard", "Personal user-reported totals, printable", phase=4, issues=["Community view not built"])
 f("account", "Data export and account deletion", "JSON export; permanent deletion", issues=["Photo files are not in the export", "Shared gardens you own are deleted with the account"])
 f("plants", "Plant QR labels", "QR code opening the authorised profile", db="Not required", be="Not required")
 f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Type-checked only; never run on a device", "No camera, offline or push"])
@@ -53,7 +53,7 @@ def b3(module, feature, desc, issues=(), **kw):
 b3("community", "Green Community", "Public and private groups, roles and join codes", ["No group photos or challenges"])
 b3("community", "Posts and replies", "Updates, questions, announcements, exchange posts, helpful marks", ["Text only; no photos; no editing"])
 b3("community", "Following and feed", "Follow members and filter the feed", ["No public profiles or expert verification"])
-b3("community", "Moderation and safety", "Report, block, ban, auto-hide, anti-spam limits", ["No site-wide moderator screen yet", "No age gate at registration"])
+b3("community", "Moderation and safety", "Report, block, ban, auto-hide, anti-spam limits", ["No site-wide moderator screen yet", "Age is self-declared (18+), not verified"])
 b3("community", "Apartment gardening", "Proposals, votes and recorded approvals", ["No proposal photos or plans"])
 b3("community", "Collaborative garden management", "Task board and gardening days with RSVP", ["No group announcements by notification"])
 b3("community", "Shared expenses", "Record who paid what", ["No split or settlement calculation"])
@@ -65,6 +65,20 @@ b3("biodiversity", "Community identification", "Suggestions and agreement counts
 b3("biodiversity", "Checklist and seasonal trends", "Personal checklist and monthly counts", [])
 b3("academy", "Nature Academy", "Courses, lessons, quizzes, progress and certificates", ["Three short unreviewed courses", "No video or authoring tool"])
 b3("kids", "Green Kids", "Memory game, quiz, scavenger hunt, seed activity", ["No child profiles or parent/teacher controls; the rest of the app stays reachable"], status="In progress", be="Not started", db="Not started", remaining="Child profiles, parental controls, more activities")
+
+# ---- Batch 4
+def b4(module, feature, desc, issues=(), **kw):
+    f(module, feature, desc, phase=4, issues=issues, **kw)
+
+b4("auth", "Age confirmation", "18+ self-declaration at sign-up; required for features that connect people", ["Self-declared, not verified; no parental-consent path"])
+b4("restore", "Environmental projects", "Projects with goals, visibility, status, staff and updates", ["Editing details beyond status is not built"])
+b4("restore", "GIS capabilities", "Site boundaries, approximate area, map pins", ["No PostGIS, polygon drawing or layers", "Self-intersecting boundaries are not rejected"])
+b4("restore", "Forest Builder", "Tree counts per species from area and spacing, sapling cost", ["No suitability, layering or maintenance advice", "Only four tree species in the catalogue"])
+b4("restore", "Tree lifecycle management", "Tagged trees, repeated checks, survival, due list, CSV", ["No tree photos, QR labels or offline field entry", "Lists show at most 1000 trees"])
+b4("restore", "Volunteer management", "Activities with capacity and waitlist, attendance, hours, participation record", ["No reminders or skills matching"])
+b4("restore", "Impact verification", "Reported figures with evidence photo and second-person review", ["Not third-party certification; the project lead chooses the checker"])
+b4("org", "Organization dashboards", "Members, roles, join codes and totals across projects", ["Organizations are not verified", "No reports or exports"])
+b4("org", "School modules", "Classes, teams, activities and completion with no pupil accounts", ["No curriculum content or parent view"])
 
 # ---- Not built yet
 def todo(module, feature, phase):

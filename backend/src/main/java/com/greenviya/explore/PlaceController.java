@@ -20,6 +20,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 /** Nature places contributed by users; details are not independently verified. */
+@com.greenviya.common.AdultOnly
 @RestController
 @RequestMapping("/api/v1/places")
 public class PlaceController {

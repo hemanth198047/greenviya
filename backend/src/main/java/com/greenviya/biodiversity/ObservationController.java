@@ -32,6 +32,7 @@ import org.springframework.web.multipart.MultipartFile;
  * Wildlife and plant observations. Private unless shared. Other people never receive exact coordinates:
  * they are rounded to about 11 km. For sensitive species the coordinates, habitat and notes are withheld.
  */
+@com.greenviya.common.AdultOnly
 @RestController
 @RequestMapping("/api/v1/observations")
 public class ObservationController {

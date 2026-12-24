@@ -22,6 +22,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 /** Apartment and neighbourhood collaboration: proposals, tasks, events, costs and shared items. Members only. */
+@com.greenviya.common.AdultOnly
 @RestController
 @RequestMapping("/api/v1/groups/{groupId}")
 public class WorkspaceController {

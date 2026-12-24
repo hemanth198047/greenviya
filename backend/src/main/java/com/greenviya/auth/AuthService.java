@@ -49,7 +49,8 @@ public class AuthService {
         requireBcryptSafe(password);
         UUID id;
         try {
-            id = db.sql("insert into users(email, password_hash, display_name) values (?,?,?) returning id")
+            id = db.sql("insert into users(email, password_hash, display_name, adult_confirmed_at) "
+                    + "values (?,?,?, now()) returning id")
                     .params(email.trim().toLowerCase(Locale.ROOT), passwords.encode(password), displayName.trim())
                     .query(UUID.class).single();
         } catch (DuplicateKeyException e) {

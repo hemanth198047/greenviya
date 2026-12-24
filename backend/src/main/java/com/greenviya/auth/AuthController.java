@@ -4,7 +4,9 @@ import com.greenviya.common.ApiException;
 import com.greenviya.common.AppProperties;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.Duration;
 import java.util.HashMap;
@@ -28,7 +30,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     record Register(@NotBlank @Email @Size(max = 254) String email,
                     @NotBlank @Size(min = 10, max = 72) String password,
-                    @NotBlank @Size(max = 80) String displayName) {}
+                    @NotBlank @Size(max = 80) String displayName,
+                    @NotNull(message = "is required: you must be 18 or older") @AssertTrue(message = "is required: you must be 18 or older") Boolean adultConfirmed) {}
     record Login(@NotBlank @Size(max = 254) String email, @NotBlank @Size(max = 72) String password) {}
     record Refresh(String refreshToken) {}
 

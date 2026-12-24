@@ -55,8 +55,20 @@ public class ProfileController {
     }
 
     @GetMapping("/id")
-    Map<String, java.util.UUID> id(@AuthenticationPrincipal Jwt jwt) {
-        return Map.of("id", Current.id(jwt));
+    Map<String, Object> id(@AuthenticationPrincipal Jwt jwt) {
+        boolean adult = db.sql("select adult_confirmed_at is not null from users where id = ?")
+                .param(Current.id(jwt)).query(Boolean.class).single();
+        return Map.of("id", Current.id(jwt), "adultConfirmed", adult);
+    }
+
+    record AdultConfirmation(@NotNull @jakarta.validation.constraints.AssertTrue Boolean adultConfirmed) {}
+
+    /** For accounts created before sign-up asked for this. */
+    @org.springframework.web.bind.annotation.PostMapping("/confirm-adult")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    void confirmAdult(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody AdultConfirmation in) {
+        db.sql("update users set adult_confirmed_at = coalesce(adult_confirmed_at, now()) where id = ?")
+                .param(Current.id(jwt)).update();
     }
 
     /** Saving the profile also completes onboarding. */

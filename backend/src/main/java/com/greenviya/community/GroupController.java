@@ -20,6 +20,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+@com.greenviya.common.AdultOnly
 @RestController
 @RequestMapping("/api/v1/groups")
 public class GroupController {

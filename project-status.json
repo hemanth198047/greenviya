@@ -1,6 +1,6 @@
 {
   "product": "Greenviya",
-  "lastUpdated": "2026-12-24T12:46:55+00:00",
+  "lastUpdated": "2026-12-24T13:35:13+00:00",
   "features": [
     {
       "module": "auth",
@@ -22,7 +22,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "onboarding",
@@ -43,7 +43,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "profile",
@@ -62,7 +62,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "gardens",
@@ -83,7 +83,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "gardens",
@@ -104,7 +104,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "species",
@@ -125,7 +125,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "plants",
@@ -146,7 +146,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "plants",
@@ -165,7 +165,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "care",
@@ -184,7 +184,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "care",
@@ -203,7 +203,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "weather",
@@ -224,7 +224,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "journal",
@@ -243,7 +243,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "notifications",
@@ -264,7 +264,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "dashboard",
@@ -283,7 +283,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "web",
@@ -304,7 +304,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "photos",
@@ -327,7 +327,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "ai",
@@ -350,7 +350,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "ai",
@@ -373,7 +373,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "ai",
@@ -397,7 +397,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "health",
@@ -419,7 +419,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "recommend",
@@ -440,7 +440,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "growing",
@@ -461,7 +461,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "growing",
@@ -482,7 +482,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "impact",
@@ -499,11 +499,11 @@
       "securityReviewStatus": "Not started",
       "dependencies": [],
       "knownIssues": [
-        "Community and organization views not built"
+        "Community view not built"
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "account",
@@ -525,7 +525,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "plants",
@@ -544,7 +544,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "mobile",
@@ -566,7 +566,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -587,7 +587,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -608,7 +608,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -629,7 +629,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -647,11 +647,11 @@
       "dependencies": [],
       "knownIssues": [
         "No site-wide moderator screen yet",
-        "No age gate at registration"
+        "Age is self-declared (18+), not verified"
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -672,7 +672,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -693,7 +693,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -714,7 +714,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "community",
@@ -733,7 +733,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "explore",
@@ -755,7 +755,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "explore",
@@ -778,7 +778,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "biodiversity",
@@ -800,7 +800,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "biodiversity",
@@ -821,7 +821,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "biodiversity",
@@ -840,7 +840,7 @@
       "knownIssues": [],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "academy",
@@ -862,7 +862,7 @@
       ],
       "remainingWork": "Testing and security review",
       "evidence": "Compiles and boots; not tested",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "kids",
@@ -883,7 +883,200 @@
       ],
       "remainingWork": "Child profiles, parental controls, more activities",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "auth",
+      "feature": "Age confirmation",
+      "description": "18+ self-declaration at sign-up; required for features that connect people",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Self-declared, not verified; no parental-consent path"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "restore",
+      "feature": "Environmental projects",
+      "description": "Projects with goals, visibility, status, staff and updates",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Editing details beyond status is not built"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "restore",
+      "feature": "GIS capabilities",
+      "description": "Site boundaries, approximate area, map pins",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No PostGIS, polygon drawing or layers",
+        "Self-intersecting boundaries are not rejected"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "restore",
+      "feature": "Forest Builder",
+      "description": "Tree counts per species from area and spacing, sapling cost",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No suitability, layering or maintenance advice",
+        "Only four tree species in the catalogue"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "restore",
+      "feature": "Tree lifecycle management",
+      "description": "Tagged trees, repeated checks, survival, due list, CSV",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No tree photos, QR labels or offline field entry",
+        "Lists show at most 1000 trees"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "restore",
+      "feature": "Volunteer management",
+      "description": "Activities with capacity and waitlist, attendance, hours, participation record",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No reminders or skills matching"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "restore",
+      "feature": "Impact verification",
+      "description": "Reported figures with evidence photo and second-person review",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Not third-party certification; the project lead chooses the checker"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "org",
+      "feature": "Organization dashboards",
+      "description": "Members, roles, join codes and totals across projects",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "Organizations are not verified",
+        "No reports or exports"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
+    },
+    {
+      "module": "org",
+      "feature": "School modules",
+      "description": "Classes, teams, activities and completion with no pupil accounts",
+      "phase": 4,
+      "priority": "P2",
+      "developmentStatus": "Implemented",
+      "frontendStatus": "Implemented",
+      "backendStatus": "Implemented",
+      "databaseStatus": "Implemented",
+      "integrationStatus": "Not required",
+      "testStatus": "Not started",
+      "securityReviewStatus": "Not started",
+      "dependencies": [],
+      "knownIssues": [
+        "No curriculum content or parent view"
+      ],
+      "remainingWork": "Testing and security review",
+      "evidence": "Compiles and boots; not tested",
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "offline-sync",
@@ -902,7 +1095,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "push-notifications",
@@ -921,7 +1114,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "garden-designer",
@@ -940,7 +1133,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "nature-encyclopedia",
@@ -959,7 +1152,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "subscription-foundation",
@@ -978,140 +1171,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "environmental-projects",
-      "feature": "Environmental projects",
-      "description": "Environmental projects",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "forest-builder",
-      "feature": "Forest Builder",
-      "description": "Forest Builder",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "tree-lifecycle-management",
-      "feature": "Tree lifecycle management",
-      "description": "Tree lifecycle management",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "volunteer-management",
-      "feature": "Volunteer management",
-      "description": "Volunteer management",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "gis-capabilities",
-      "feature": "GIS capabilities",
-      "description": "GIS capabilities",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "organization-dashboards",
-      "feature": "Organization dashboards",
-      "description": "Organization dashboards",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
-    },
-    {
-      "module": "school-modules",
-      "feature": "School modules",
-      "description": "School modules",
-      "phase": 4,
-      "priority": "P2",
-      "developmentStatus": "Not started",
-      "frontendStatus": "Not started",
-      "backendStatus": "Not started",
-      "databaseStatus": "Not started",
-      "integrationStatus": "Not required",
-      "testStatus": "Not started",
-      "securityReviewStatus": "Not started",
-      "dependencies": [],
-      "knownIssues": [],
-      "remainingWork": "Build",
-      "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "marketplace",
@@ -1130,7 +1190,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "nursery-portal",
@@ -1149,7 +1209,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "professional-services",
@@ -1168,7 +1228,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "payments",
@@ -1187,7 +1247,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "corporate-csr-and-ngo",
@@ -1206,7 +1266,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "admin-portal",
@@ -1225,7 +1285,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "product-analytics",
@@ -1244,7 +1304,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "smart-garden-iot",
@@ -1263,7 +1323,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "advanced-ai-agents",
@@ -1282,7 +1342,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "voice-companion",
@@ -1301,7 +1361,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "3d-visualization",
@@ -1320,7 +1380,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "predictive-intelligence",
@@ -1339,7 +1399,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "localization",
@@ -1358,7 +1418,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     },
     {
       "module": "ios-application",
@@ -1377,7 +1437,7 @@
       "knownIssues": [],
       "remainingWork": "Build",
       "evidence": "",
-      "lastUpdated": "2026-12-24T12:46:55+00:00"
+      "lastUpdated": "2026-12-24T13:35:13+00:00"
     }
   ]
 }

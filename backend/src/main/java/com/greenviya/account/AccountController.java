@@ -43,7 +43,7 @@ public class AccountController {
     @GetMapping(value = "/export", produces = "application/json")
     ResponseEntity<String> export(@AuthenticationPrincipal Jwt jwt) {
         Map<String, String> sections = new LinkedHashMap<>();
-        sections.put("account", "select email, display_name, created_at from users where id = :u");
+        sections.put("account", "select email, display_name, created_at, adult_confirmed_at from users where id = :u");
         sections.put("profile", "select * from profiles where user_id = :u");
         sections.put("ownedGardens", "select * from gardens where id in (" + MY_GARDENS + ")");
         sections.put("plants", "select * from plants where garden_id in (" + MY_GARDENS + ")");
@@ -71,6 +71,14 @@ public class AccountController {
         sections.put("placeVisits", "select * from place_visits where user_id = :u");
         sections.put("lessonProgress", "select * from lesson_progress where user_id = :u");
         sections.put("quizAttempts", "select * from quiz_attempts where user_id = :u");
+
+        sections.put("organizations", "select org_id, role, joined_at from org_members where user_id = :u");
+        sections.put("projectRoles", "select project_id, role from project_members where user_id = :u");
+        sections.put("projectUpdates", "select project_id, body, created_at from project_updates where author_id = :u");
+        sections.put("volunteering", "select activity_id, status, attended, hours from signups where user_id = :u");
+        sections.put("treesRegistered", "select * from trees where created_by = :u");
+        sections.put("treeChecks", "select * from tree_checks where checked_by = :u");
+        sections.put("impactClaims", "select project_id, claim_type, amount, period_end, method, status from impact_claims where submitted_by = :u");
 
         UUID me = Current.id(jwt);
         StringBuilder out = new StringBuilder("{");
@@ -111,8 +119,37 @@ public class AccountController {
                 db.sql("delete from groups where id = ?").param(group).update();
             }
         }
+        handOver(me, "org_members", "org_id", "OWNER", "ADMIN", "organizations");
+        handOver(me, "project_members", "project_id", "LEAD", "MANAGER", "projects");
+        // Free the person's volunteer places so waiting volunteers move up.
+        List<UUID> activities = db.sql("select activity_id from signups where user_id = ? and not attended and status = 'REGISTERED'")
+                .param(me).query(UUID.class).list();
+        db.sql("delete from signups where user_id = ?").param(me).update();
+        for (UUID activity : activities) {
+            db.sql("update signups set status = 'REGISTERED' where activity_id = :a and user_id = (select user_id from signups "
+                    + "where activity_id = :a and status = 'WAITLISTED' order by signed_at limit 1)").param("a", activity).update();
+        }
         db.sql("update shared_items set borrower_id = null where borrower_id = ?").param(me).update();
         db.sql("delete from users where id = ?").param(me).update();
         audit.log(me, "ACCOUNT_DELETED", null);
+    }
+
+    /**
+     * Passes ownership to a deputy, else another member. An organization or project left with nobody is
+     * deleted. Table and column names are constants above, never request data.
+     */
+    private void handOver(UUID me, String members, String key, String top, String deputy, String parent) {
+        List<UUID> owned = db.sql("select " + key + " from " + members + " where user_id = ? and role = ?")
+                .params(me, top).query(UUID.class).list();
+        for (UUID id : owned) {
+            var heir = db.sql("select user_id from " + members + " where " + key + " = ? and user_id <> ? "
+                    + "order by (role = ?) desc limit 1").params(id, me, deputy).query(UUID.class).optional();
+            if (heir.isPresent()) {
+                db.sql("update " + members + " set role = ? where " + key + " = ? and user_id = ?")
+                        .params(top, id, heir.get()).update();
+            } else {
+                db.sql("delete from " + parent + " where id = ?").param(id).update();
+            }
+        }
     }
 }
