@@ -41,7 +41,7 @@ public class TreeController {
             @DecimalMin("-180") @DecimalMax("180") Double longitude) {}
     record Check(@NotNull @PastOrPresent LocalDate checkedOn, @NotNull Boolean alive,
             @Pattern(regexp = "GOOD|FAIR|POOR") String health, @PositiveOrZero Double heightCm,
-            @Size(max = 500) String notes) {}
+            @Size(max = 500) String notes, @Size(max = 64) String clientRef) {}
 
     static final int CHECK_DAYS = 90;
     private static final String SELECT = """
@@ -119,8 +119,8 @@ public class TreeController {
                 .params(treeId, projectId).query(LocalDate.class).optional()
                 .orElseThrow(() -> ApiException.notFound("Tree"));
         if (in.checkedOn().isBefore(planted)) throw ApiException.bad("The check is dated before planting");
-        db.sql("insert into tree_checks(tree_id, checked_by, checked_on, alive, health, height_cm, notes) values (?,?,?,?,?,?,?)")
-                .params(treeId, me, in.checkedOn(), in.alive(), in.health(), in.heightCm(), in.notes()).update();
+        db.sql("insert into tree_checks(tree_id, checked_by, checked_on, alive, health, height_cm, notes, client_ref) values (?,?,?,?,?,?,?,?) on conflict (tree_id, client_ref) do nothing")
+                .params(treeId, me, in.checkedOn(), in.alive(), in.health(), in.heightCm(), in.notes(), in.clientRef()).update();
     }
 
     @GetMapping(value = "/export", produces = "text/csv")

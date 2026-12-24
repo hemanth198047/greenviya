@@ -23,7 +23,7 @@ public class JournalController {
     public record Entry(UUID id, UUID gardenId, UUID plantId, LocalDate entryDate, String title, String body,
             String tags) {}
     record Input(UUID gardenId, UUID plantId, @NotNull LocalDate entryDate, @NotBlank @Size(max = 150) String title,
-            @NotBlank @Size(max = 10000) String body, @Size(max = 300) String tags) {}
+            @NotBlank @Size(max = 10000) String body, @Size(max = 300) String tags, @Size(max = 64) String clientRef) {}
 
     private final JdbcClient db;
     private final GardenAccess access;
@@ -49,10 +49,10 @@ public class JournalController {
         UUID me = Current.id(jwt);
         if (in.gardenId() != null) access.require(me, in.gardenId(), GardenAccess.Role.VIEWER);
         if (in.plantId() != null) access.requirePlant(me, in.plantId(), GardenAccess.Role.VIEWER);
-        db.sql("insert into journal_entries(user_id, garden_id, plant_id, entry_date, title, body, tags) "
-                + "values (?,?,?,?,?,?,?)")
+        db.sql("insert into journal_entries(user_id, garden_id, plant_id, entry_date, title, body, tags, client_ref) "
+                + "values (?,?,?,?,?,?,?,?) on conflict (user_id, client_ref) do nothing")
                 .params(me, in.gardenId(), in.plantId(), in.entryDate(), in.title(), in.body(),
-                        in.tags() == null ? "" : in.tags())
+                        in.tags() == null ? "" : in.tags(), in.clientRef())
                 .update();
     }
 

@@ -5,15 +5,25 @@ const KEY = 'gv_refresh';
 let access: string | null = null;
 let refreshing: Promise<boolean> | null = null;
 
+/** The server answered and refused. Any other error means it could not be reached. */
+export class ApiError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
 async function send(path: string, method: string, body?: unknown) {
+  const form = body instanceof FormData;
   return fetch(`${BASE}/api/v1${path}`, {
     method,
     headers: {
-      'Content-Type': 'application/json', 'X-Client': 'mobile',
+      ...(form ? {} : { 'Content-Type': 'application/json' }), 'X-Client': 'mobile',
       ...(access ? { Authorization: `Bearer ${access}` } : {}),
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : form ? body : JSON.stringify(body),
   });
+}
+
+async function refuse(res: Response): Promise<never> {
+  throw new ApiError(res.status, (await res.json().catch(() => null))?.detail ?? `Request failed (${res.status})`);
 }
 
 async function keep(res: Response) {
@@ -36,9 +46,11 @@ export function restore(): Promise<boolean> {
   return refreshing;
 }
 
-export async function login(email: string, password: string) {
-  const res = await send('/auth/login', 'POST', { email, password });
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? 'Could not sign in');
+export const hasSession = async () => !!(await SecureStore.getItemAsync(KEY));
+
+export async function signIn(path: '/auth/login' | '/auth/register', body: unknown) {
+  const res = await send(path, 'POST', body);
+  if (!res.ok) await refuse(res);
   await keep(res);
 }
 
@@ -51,8 +63,8 @@ export async function logout() {
 
 export async function api<T = void>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let res = await send(path, method, body);
-  if (res.status === 401 && (await restore())) res = await send(path, method, body);
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? `Request failed (${res.status})`);
+  if (res.status === 401 && !path.startsWith('/auth/') && (await restore())) res = await send(path, method, body);
+  if (!res.ok) await refuse(res);
   const text = await res.text();
   return (text ? JSON.parse(text) : undefined) as T;
 }

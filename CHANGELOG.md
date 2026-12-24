@@ -1,4 +1,7 @@
 # Changelog
+## 0.9.0 (24 Dec 2026)
+Batch 9: mobile gardens, plants, care records, camera, tasks, journal, observations, encyclopedia, alerts, tree
+inspections and an offline send queue. Records sent twice are stored once.
 ## 0.8.0 (24 Dec 2026)
 Batch 8: basket, delivery stages and charge, returns, quotations, seller figures, drag-and-drop plan, layout
 suggestions, shopping list, sensor simulator and history charts.

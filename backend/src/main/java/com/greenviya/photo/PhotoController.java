@@ -47,15 +47,18 @@ public class PhotoController {
     @PostMapping("/plants/{plantId}/photos")
     @ResponseStatus(HttpStatus.CREATED)
     void upload(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID plantId, @RequestParam MultipartFile file,
-            @RequestParam(required = false) String caption) throws IOException {
+            @RequestParam(required = false) String caption,
+            @RequestParam(required = false) String clientRef) throws IOException {
         UUID me = Current.id(jwt);
         access.requirePlant(me, plantId, Role.EDITOR);
         if (caption != null && caption.length() > 200) throw ApiException.bad("Caption is too long");
+        if (clientRef != null && (clientRef.length() > 64 || db.sql("select exists(select 1 from photos where plant_id = ? and client_ref = ?)")
+                .params(plantId, clientRef).query(Boolean.class).single())) return;
         byte[] jpeg = ImageSanitizer.toCleanJpeg(file.getBytes());
         String key = UUID.randomUUID() + ".jpg";
         storage.put(key, jpeg);
-        db.sql("insert into photos(plant_id, user_id, file_key, caption, taken_on) values (?,?,?,?,?)")
-                .params(plantId, me, key, caption, clock.today(me)).update();
+        db.sql("insert into photos(plant_id, user_id, file_key, caption, taken_on, client_ref) values (?,?,?,?,?,?)")
+                .params(plantId, me, key, caption, clock.today(me), clientRef).update();
     }
 
     @GetMapping("/photos/{id}/content")

@@ -44,7 +44,7 @@ f("growing", "Soil and composting", "Soil tests with pH guidance, compost batche
 f("impact", "Impact dashboard", "Personal user-reported totals, printable", phase=4, issues=["Community view not built"])
 f("account", "Data export and account deletion", "JSON export; permanent deletion", issues=["Photo files are not in the export", "Shared gardens you own are deleted with the account"])
 f("plants", "Plant QR labels", "QR code opening the authorised profile", db="Not required", be="Not required")
-f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Never run on a device", "No camera or offline"])
+f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Never run on a device"])
 
 # ---- Batch 3
 def b3(module, feature, desc, issues=(), **kw):
@@ -103,7 +103,7 @@ def b6(module, feature, desc, phase, issues=(), **kw):
     f(module, feature, desc, phase=phase, issues=issues, **kw)
 
 ext = dict(status="Requires external configuration", integ="Requires external configuration")
-b6("offline", "Offline sync", "Web: saved due list and queued care completions, replayed once", 1, ["Care completions only; nothing else works offline", "A replayed completion is dated when it is sent", "Not in the mobile app", "Never exercised in a browser"], be="Not required", db="Not required")
+b6("offline", "Offline sync", "Web: saved due list and queued care completions, replayed once", 1, ["Care completions only; nothing else works offline", "A replayed completion is dated when it is sent", "Never exercised in a browser"], be="Not required", db="Not required")
 b6("push", "Push notifications", "Phone registration and delivery through Expo's push service", 1, ["Needs an EAS project ID and PUSH_PROVIDER=expo", "Never sent to the live service; delivery receipts are not checked"], deps=["Expo project and push credentials"], **ext)
 b6("design", "Garden designer", "To-scale 2D plan, saved designs, sun and toxicity warnings", 2, ["No drag to move; remove and place again", "No spacing or companion-planting rules"])
 b6("encyclopedia", "Nature encyclopedia", "Browse by category, detail pages, related plants", 2, ["Plants only; 28 unreviewed species"], be="Implemented")
@@ -148,6 +148,22 @@ b8("design", "Layout suggestions", "Rule-based arrangement and crowding warnings
 b8("design", "Shopping list and upkeep", "Quantities, pot sizes, soil, tools, schedule and own prices", 2, ["Not linked to marketplace listings"], be="Not required", db="Not required")
 b8("iot", "Sensor simulator", "Made-up readings for devices marked as simulated", 6)
 b8("iot", "Sensor history charts", "Seven days of soil, temperature and light", 6)
+
+# ---- Batch 9 (mobile)
+def b9(feature, desc, issues=()):
+    f("mobile", feature, desc, phase=1, issues=["Never run on a device or emulator", *issues], be="Implemented", db="Implemented")
+
+b9("Mobile sign-up and password reset request", "Create an account or ask for a reset link")
+b9("Mobile gardens and plants", "Create gardens, add plants, view passports", ["Cannot edit or delete"])
+b9("Mobile care recording", "Record care events and history")
+b9("Mobile camera", "Plant photos and observation photos", ["No photo gallery view or AI identification"])
+b9("Mobile tasks", "View, add and complete tasks")
+b9("Mobile journal", "Write and read entries")
+b9("Mobile observations", "Record nature observations", ["No location or maps"])
+b9("Mobile encyclopedia", "Browse and search plants, saved for offline")
+b9("Mobile alerts", "In-app notices")
+b9("Mobile tree inspections", "Record survival checks for project teams")
+b9("Mobile offline sync", "Saved lists, send queue, replay-safe records and clear status", ["Edits are not offered offline, so there is no conflict merging", "Photos wait in app storage until sent"])
 
 # ---- Not built yet
 def todo(module, feature, phase):

@@ -43,7 +43,7 @@ public class ObservationController {
             @Size(max = 120) String name, @NotNull @PastOrPresent OffsetDateTime observedAt,
             @DecimalMin("-90") @DecimalMax("90") Double latitude,
             @DecimalMin("-180") @DecimalMax("180") Double longitude, @Size(max = 200) String habitat,
-            @Size(max = 2000) String notes, boolean shared, boolean sensitive) {}
+            @Size(max = 2000) String notes, boolean shared, boolean sensitive, @Size(max = 64) String clientRef) {}
     record Identify(@NotBlank @Size(max = 120) String name) {}
     public record ChecklistEntry(String name, String taxonGroup, int sightings) {}
     public record Month(int month, int count) {}
@@ -98,11 +98,16 @@ public class ObservationController {
     @ResponseStatus(HttpStatus.CREATED)
     Map<String, UUID> create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Input in) {
         UUID me = Current.id(jwt);
+        if (in.clientRef() != null) {
+            var sent = db.sql("select id from observations where user_id = ? and client_ref = ?").params(me, in.clientRef())
+                    .query(UUID.class).optional();
+            if (sent.isPresent()) return Map.of("id", sent.get());
+        }
         safety.check(me, "observations", "user_id", 60, in.notes());
         UUID id = db.sql("insert into observations(user_id, taxon_group, name, observed_at, latitude, longitude, habitat, "
-                + "notes, shared, sensitive) values (?,?,?,?,?,?,?,?,?,?) returning id")
+                + "notes, shared, sensitive, client_ref) values (?,?,?,?,?,?,?,?,?,?,?) returning id")
                 .params(me, in.taxonGroup(), in.name(), in.observedAt(), in.latitude(), in.longitude(), in.habitat(),
-                        in.notes(), in.shared(), in.sensitive())
+                        in.notes(), in.shared(), in.sensitive(), in.clientRef())
                 .query(UUID.class).single();
         return Map.of("id", id);
     }
