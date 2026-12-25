@@ -1,3 +1,4 @@
+import { CourseEditor } from './Shared';
 import { CourseWork, PathList, Teaching } from './Extras';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -60,6 +61,7 @@ export function CoursePage() {
             {result && <p className="banner" role="status">{result}</p>}
           </section>
           <CourseWork courseId={d.course.id} onChange={reload} />
+          <Teacher course={d.course} lessons={d.lessons} done={reload} />
           {d.certificate && <section className="certificate">
             <h2>{t('Certificate of completion')}</h2>
             <p><b>{d.certificate.learner}</b>{' '}{t('completed')}{' '}<b>{d.certificate.course}</b>{' '}{t('on')}{' '}{date(d.certificate.passedAt)}.</p>
@@ -70,4 +72,9 @@ export function CoursePage() {
       );
     }}</State>
   );
+}
+
+function Teacher(props: Parameters<typeof CourseEditor>[0]) {
+  const mine = useLoad(() => api<{ id: string }[]>('/academy/teaching'), [props.course.id]);
+  return mine.data?.some((c) => c.id === props.course.id) ? <CourseEditor {...props} /> : null;
 }

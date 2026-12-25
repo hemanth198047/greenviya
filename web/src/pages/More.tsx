@@ -1,3 +1,4 @@
+import { PublicProfileSettings } from './Shared';
 import { TwoStep } from './Security';
 import { AiSettings, Timeline } from './Platform';
 import { SpaceSection, ThemeChoice } from './Extras';
@@ -114,6 +115,7 @@ export function SettingsPage({ onSignOut }: { onSignOut: () => void }) {
       <AiSettings />
       <TwoStep />
       <SpaceSection />
+      <PublicProfileSettings />
       <Field label={tr('Appearance')}><select value={theme} onChange={(e) => {
         const t = e.target.value; setTheme(t); localStorage.setItem('gv-theme', t); document.documentElement.dataset.theme = t;
       }}><option value="system">{tr('Match device')}</option><option value="light">{tr('Light')}</option><option value="dark">{tr('Dark')}</option></select></Field>

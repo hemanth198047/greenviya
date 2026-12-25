@@ -118,6 +118,40 @@ public class OrgController {
     }
 
     /** Totals across the organization's projects. Tree survival uses each tree's latest check. */
+    public record ReportRow(String name, String category, String status, long trees, long checked, long alive,
+            double volunteerHours, long checkedClaims) {}
+
+    @GetMapping(value = "/{id}/report.csv", produces = "text/csv")
+    org.springframework.http.ResponseEntity<String> report(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        access.require(Current.id(jwt), id, Role.ADMIN);
+        var rows = db.sql("""
+                with latest as (select distinct on (c.tree_id) c.tree_id, c.alive from tree_checks c
+                                order by c.tree_id, c.checked_on desc, c.created_at desc)
+                select p.name, p.category, p.status,
+                  (select count(*) from trees t where t.project_id = p.id) as trees,
+                  (select count(*) from trees t join latest l on l.tree_id = t.id where t.project_id = p.id) as checked,
+                  (select count(*) from trees t join latest l on l.tree_id = t.id where t.project_id = p.id and l.alive) as alive,
+                  (select coalesce(sum(s.hours), 0) from signups s join activities a on a.id = s.activity_id
+                     where s.attended and a.project_id = p.id)::float8 as volunteer_hours,
+                  (select count(*) from impact_claims i where i.project_id = p.id and i.status = 'CHECKED') as checked_claims
+                from projects p where p.org_id = :o order by p.name""").param("o", id).query(ReportRow.class).list();
+        StringBuilder csv = new StringBuilder("project,category,status,trees,trees_checked,trees_alive,volunteer_hours,checked_claims\n");
+        for (ReportRow r : rows) {
+            csv.append(cell(r.name())).append(',').append(r.category()).append(',').append(r.status()).append(',')
+                    .append(r.trees()).append(',').append(r.checked()).append(',').append(r.alive()).append(',')
+                    .append(r.volunteerHours()).append(',').append(r.checkedClaims()).append('\n');
+        }
+        return org.springframework.http.ResponseEntity.ok().header("Content-Disposition",
+                "attachment; filename=\"organisation-report.csv\"").body(csv.toString());
+    }
+
+    /** Quoted, and never readable as a spreadsheet formula. */
+    private static String cell(String value) {
+        String v = value == null ? "" : value;
+        if (!v.isEmpty() && "=+-@\t\r".indexOf(v.charAt(0)) >= 0) v = "'" + v;
+        return "\"" + v.replace("\"", "\"\"") + "\"";
+    }
+
     @GetMapping("/{id}/dashboard")
     Dashboard dashboard(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         access.require(Current.id(jwt), id, Role.MEMBER);

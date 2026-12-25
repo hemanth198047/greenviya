@@ -256,6 +256,40 @@ class ApiIT {
     }
 
     @Test
+    void batch22CommunityProfilesAndChallenges() throws Exception {
+        String owner = register(), member = register();
+        String id = call(member, "GET", "/me/id", null).body().get("id").asString();
+        assertEquals(404, call(owner, "GET", "/users/" + id + "/profile", null).status());
+        assertEquals(204, call(member, "PUT", "/me/public-profile", "{\"visible\":true,\"bio\":\"Grows chillies\"}").status());
+        assertEquals(200, call(owner, "GET", "/users/" + id + "/profile", null).status());
+
+        var group = call(owner, "POST", "/groups", "{\"name\":\"B22 " + UUID.randomUUID() + "\",\"groupType\":\"CLUB\",\"visibility\":\"PUBLIC\"}");
+        assertTrue2(group.status() < 300, group);
+        String g = group.body().get("id").asString();
+        assertTrue2(call(member, "POST", "/groups/" + g + "/join", "{}").status() < 300, group);
+        var made = call(owner, "POST", "/groups/" + g + "/challenges",
+                "{\"title\":\"Look around\",\"metric\":\"OBSERVATION\",\"target\":10,\"startsOn\":\"2026-01-01\",\"endsOn\":\"2027-12-31\"}");
+        assertEquals(201, made.status());
+        String c = call(member, "GET", "/groups/" + g + "/challenges", null).body().get(0).get("id").asString();
+        assertEquals(204, call(member, "PUT", "/groups/" + g + "/challenges/" + c + "/membership", null).status());
+        assertEquals(1, call(owner, "GET", "/groups/" + g + "/challenges", null).body().get(0).get("members").asInt());
+        assertEquals(201, call(owner, "POST", "/groups/" + g + "/posts", "{\"kind\":\"ANNOUNCEMENT\",\"body\":\"Meet on Sunday\"}").status());
+        assertTrue2(call(member, "GET", "/notifications", null).body().toString().contains("Meet on Sunday"), group);
+        assertEquals(200, call(member, "GET", "/volunteering/matches", null).status());
+        assertEquals(404, call(member, "GET", "/attachments/group/" + g, null).status());
+
+        var org = call(owner, "POST", "/organizations", "{\"name\":\"Org\",\"orgType\":\"NGO\"}");
+        var csv = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(java.net.URI.create(
+                "http://localhost:" + port + "/api/v1/organizations/" + org.body().get("id").asString() + "/report.csv"))
+                .header("Authorization", "Bearer " + owner).GET().build(), java.net.http.HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, csv.statusCode(), csv.body());
+    }
+
+    private void assertTrue2(boolean ok, Object context) {
+        org.junit.jupiter.api.Assertions.assertTrue(ok, String.valueOf(context));
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

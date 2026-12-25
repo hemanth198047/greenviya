@@ -1,3 +1,4 @@
+import { Picture } from './Shared';
 import QRCode from 'qrcode';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -72,6 +73,7 @@ function TreeList({ projectId, manage, onChange }: { projectId: string; manage: 
             <div><strong>{t.tag}</strong> {t.speciesName}
               <small>{tr('Planted')}{' '}{date(t.plantedOn)}{t.lastChecked ? ` · checked ${date(t.lastChecked)}: ${t.alive ? 'alive' : 'dead'}${t.health ? `, ${label(t.health)}` : ''}${t.heightCm != null ? `, ${t.heightCm} cm` : ''}` : ' · never checked'}</small>
             </div>
+            {open === t.id && <Picture kind="tree" id={t.id} canEdit />}
             <button className="ghost" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? '' : t.id)}>{tr('Record a check')}</button>
             {open === t.id && <TreeCare projectId={projectId} treeId={t.id} dead={t.alive === false} manage={manage} onChange={() => { trees.reload(); onChange(); }} />}
             {open === t.id && <Form submit="Save check" onSubmit={async (v) => {

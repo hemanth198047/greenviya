@@ -1,3 +1,4 @@
+import { OrgReport } from './Shared';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
@@ -144,6 +145,7 @@ export function OrganizationPage() {
               </div>
             );
           }}</State>
+          {o.role !== 'MEMBER' && <OrgReport orgId={id} />}
           {o.role !== 'MEMBER' && <Members org={o} />}
           {o.role !== 'MEMBER' && (o.orgType === 'SCHOOL' || o.orgType === 'COLLEGE') && <Classes orgId={id} />}
           {o.role !== 'MEMBER' && (o.orgType === 'COMPANY' || o.orgType === 'NGO') && <Programmes orgId={id} />}

@@ -151,6 +151,29 @@ public class VolunteerController {
                 .param(Current.id(jwt)).query(Participation.class).list();
     }
 
+    public record Match(UUID activityId, UUID projectId, String project, String activity, OffsetDateTime startsAt,
+            String locality, int score) {}
+
+    /** Open activities of public projects, ordered by how well place and skills fit the saved profile. */
+    @GetMapping("/volunteering/matches")
+    List<Match> matches(@AuthenticationPrincipal Jwt jwt) {
+        return db.sql("""
+                select a.id as activity_id, p.id as project_id, p.name as project, a.title as activity, a.starts_at,
+                  p.locality,
+                  ((case when coalesce(v.locality, '') <> '' and strpos(lower(coalesce(p.locality, '')), lower(v.locality)) > 0
+                      then 3 else 0 end)
+                   + (select count(*) from regexp_split_to_table(lower(coalesce(v.skills, '')), '[,;]+') w
+                      where length(trim(w)) > 2 and strpos(lower(a.title || ' ' || p.name || ' ' || p.goal), trim(w)) > 0))::int
+                     as score
+                from activities a join projects p on p.id = a.project_id and p.visibility = 'PUBLIC'
+                left join volunteer_profiles v on v.user_id = :u
+                where a.starts_at > now()
+                  and (select count(*) from signups s where s.activity_id = a.id and s.status = 'REGISTERED') < a.capacity
+                  and not exists(select 1 from signups s where s.activity_id = a.id and s.user_id = :u)
+                order by score desc, a.starts_at limit 20""")
+                .param("u", Current.id(jwt)).query(Match.class).list();
+    }
+
     @GetMapping("/volunteer-profile")
     Profile profile(@AuthenticationPrincipal Jwt jwt) {
         return db.sql("select skills, availability, locality from volunteer_profiles where user_id = ?")

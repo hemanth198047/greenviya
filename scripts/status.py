@@ -79,7 +79,7 @@ b4("restore", "Tree QR labels", "Printable labels that open the tree for partici
 b4("notification", "Volunteer activity reminders", "In-app reminder two days before an activity, with an off switch", ["In-app only; no push or email"])
 b4("restore", "Volunteer management", "Activities with capacity and waitlist, attendance, hours, participation record", ["No skills matching"])
 b4("restore", "Impact verification", "Reported figures with evidence photo and second-person review", ["Not third-party certification; the project lead chooses the checker"])
-b4("org", "Organization dashboards", "Members, roles, join codes and totals across projects", ["Organizations are not verified", "No reports or exports"])
+b4("org", "Organization dashboards", "Members, roles, join codes and totals across projects", ["Organizations are not verified", "CSV report only"])
 b4("org", "School modules", "Classes, teams, activities and completion with no pupil accounts", ["No curriculum content or parent view"])
 
 # ---- Batch 5
@@ -345,9 +345,23 @@ f("community", "Edit posts and comments", "Authors can correct their own text", 
 f("community", "Expense shares", "Equal split balances for a group", phase=21, fe="Implemented", be="Implemented", db="Implemented")
 f("market", "Edit businesses and reply to reviews", "Business editing and seller replies", phase=21, fe="Implemented", be="Implemented", db="Implemented")
 f("market", "Commission payment", "Sellers pay a month of commission by payment link", phase=21, fe="Implemented", be="Implemented", db="Implemented")
-f("knowledge", "Edit courses and lessons", "Teacher API for corrections", phase=21, fe="Not implemented", issues=["No screen yet"], be="Implemented", db="Implemented")
+f("knowledge", "Edit courses and lessons", "Teacher API for corrections", phase=21, fe="Implemented", be="Implemented", db="Implemented")
 f("platform", "Community impact totals", "Counts across public projects", phase=21, fe="Implemented", be="Implemented", db="Implemented")
 f("platform", "Sensor history pruning", "Old readings removed after SENSOR_KEEP_DAYS", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+
+f("community", "Group photo", "One picture per group", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("market", "Listing and business photos", "One picture each, shown to buyers", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("restoration", "Tree photos", "One picture per registered tree", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("platform", "Support attachments", "One picture per support request", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("community", "Announcement notices", "Group members are told about announcements", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("restoration", "Volunteer reminder email", "Sent with the in-app reminder when mail is set up", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("restoration", "Opportunity matching", "Open activities ordered by locality and skills", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("community", "Public profiles", "Opt-in page with name, bio and contributions", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("community", "Group challenges", "Team target counted from members who join", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("org", "Organisation report", "CSV of projects, trees and hours", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("market", "Order summary", "Printable record, not a tax invoice", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("market", "Quotation messages", "Buyer and seller talk about a quote", phase=22, fe="Implemented", be="Implemented", db="Implemented")
+f("knowledge", "Course editing screen", "Teachers correct courses and lessons", phase=22, fe="Implemented", be="Implemented", db="Implemented")
 
 # ---- Not built yet
 def todo(module, feature, phase):

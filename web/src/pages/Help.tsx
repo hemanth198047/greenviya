@@ -1,3 +1,4 @@
+import { Picture } from './Shared';
 import { useState } from 'react';
 import { api } from '../api';
 import { Empty, Field, Form, State, date, label, useLoad } from '../ui';
@@ -32,7 +33,7 @@ export function HelpPage() {
       </Form>
       <State data={tickets.data} error={tickets.error}>{() => tickets.data!.length ? <ul className="list">{tickets.data!.map((t) => (
         <li key={t.id}><div><button className="link" onClick={() => setOpen(open === t.id ? '' : t.id)}>{t.subject}</button>
-          <small>{label(t.status)} · {date(t.updatedAt)}</small>{open === t.id && <Thread base={`/support/${t.id}`} onSent={tickets.reload} />}</div></li>
+          <small>{label(t.status)} · {date(t.updatedAt)}</small>{open === t.id && <><Picture kind="ticket" id={t.id} canEdit /><Thread base={`/support/${t.id}`} onSent={tickets.reload} /></>}</div></li>
       ))}</ul> : <Empty title={tr('No requests yet')} />}</State>
     </>
   );

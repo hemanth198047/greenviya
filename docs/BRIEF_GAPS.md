@@ -1,5 +1,5 @@
 # What the brief asks for that is not built
-Updated on 25 Dec 2026 after batch 21, against `docs/MASTER_PROMPT.md`. A review by reading, not testing, so treat it
+Updated on 25 Dec 2026 after batch 22, against `docs/MASTER_PROMPT.md`. A review by reading, not testing, so treat it
 as a minimum. Nothing has been formally tested.
 
 ## Not built, or only partly
@@ -7,11 +7,10 @@ as a minimum. Nothing has been formally tested.
 |---|---|
 | 46 Languages | Tamil and Telugu cover navigation, sign-in and daily screens only. Spanish, French and German are not started. The brief places these in later phases |
 | 47 Monetisation | No purchase button inside the mobile app (the server can verify a store purchase). Commission is paid by the seller through a payment link, never run against Razorpay |
-| Photos | None for groups, listings, trees, businesses, support or proposals |
-| Community and projects | No group challenges, member notifications for announcements, public profiles, skills matching, volunteer reminders by push or email, organisation reports |
-| Market | No quote thread, availability calendar, multi-item orders in the web app, invoices |
+| Photos | One picture per item; no galleries |
+| Community and projects | No sponsor or CSR filing format beyond CSV |
+| Market | Appointment slots are a list, not a calendar; no tax invoices |
 | Garden tools | No map polygon drawing, drag-to-move designer, crop rotation, spacing and companion rules, soil and compost guides |
-| Screens | Course and lesson editing has no screen |
 | 51 Testing | Only a starter set; no browser, device, accessibility, performance or payment tests |
 | 52 Phase 7 | An actual deployment; store screenshots and artwork beyond a logo, social card and landing page |
 | Mobile | Marketplace, projects other than tree inspections, organisations, designer and Green Kids are web only |

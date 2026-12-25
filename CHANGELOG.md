@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.0 (25 Dec 2026)
+- Photos for groups, listings, businesses, trees and support requests.
+- Opt-in public profiles, group challenges, announcement notices.
+- Volunteer opportunity matching and reminder email.
+- Organisation CSV report, printable order summary, quotation messages, course editing screen.
+Not formally tested.
+
 ## 0.21.0 (25 Dec 2026)
 - Signing out ends access at once. Failed sign-ins are counted in the database. `REQUIRE_VERIFIED_EMAIL` is new.
 - Suspended people can appeal. Audit log search and CSV download.

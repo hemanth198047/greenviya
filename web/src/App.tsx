@@ -1,3 +1,4 @@
+import { OrderSummaryPage, ProfilePage } from './pages/Shared';
 import { AppealPage } from './pages/Open';
 import { MessagesPage } from './pages/Social';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
@@ -109,6 +110,8 @@ export function App() {
         <Suspense fallback={<p className="muted" role="status">{t('Loading…')}</p>}>
         <Routes>
           <Route path="/appeal" element={<AppealPage />} />
+          <Route path="/people/:id" element={<AdultGate><ProfilePage /></AdultGate>} />
+          <Route path="/orders/:id/summary" element={<AdultGate><OrderSummaryPage /></AdultGate>} />
           <Route path="/" element={<HomePage />} />
           <Route path="/onboarding" element={<Onboarding onDone={() => nav('/')} />} />
           <Route path="/gardens" element={<GardensPage />} />

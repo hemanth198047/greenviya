@@ -60,6 +60,8 @@ public class AccountController {
         sections.put("volunteerProfile", "select * from volunteer_profiles where user_id = :u");
         sections.put("treeCare", "select * from tree_events where recorded_by = :u");
         sections.put("siteReviews", "select * from site_reviews where requested_by = :u or reviewer_id = :u");
+        sections.put("publicProfile", "select public_profile, bio from users where id = :u");
+        sections.put("quoteMessages", "select quote_id, body, created_at from quote_messages where sender_id = :u");
         sections.put("placePhotos", "select id, place_id, created_at from place_photos where user_id = :u");
         sections.put("topicsWritten", "select * from topics where author_id = :u");
         sections.put("messagesSent", "select recipient_id, body, created_at from direct_messages where sender_id = :u");
@@ -128,7 +130,10 @@ public class AccountController {
             + "union select file_key from garden_photos where garden_id in (" + MY_GARDENS + ") "
             + "union select file_key from space_photos where user_id = :u "
             + "union select file_key from place_photos where user_id = :u "
-            + "union select file_key from post_photos where post_id in (select id from posts where author_id = :u)";
+            + "union select file_key from post_photos where post_id in (select id from posts where author_id = :u) "
+            + "union select file_key from attachments where business_id in (select id from businesses where owner_id = :u) "
+            + "or listing_id in (select l.id from listings l join businesses b on b.id = l.business_id where b.owner_id = :u) "
+            + "or ticket_id in (select id from support_tickets where user_id = :u)";
 
     /** The same data as /export plus the pictures, as one zip. */
     @GetMapping(value = "/export.zip", produces = "application/zip")

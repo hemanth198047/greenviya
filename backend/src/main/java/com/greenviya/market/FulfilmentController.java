@@ -66,6 +66,56 @@ public class FulfilmentController {
         return p;
     }
 
+    public record QuoteMessage(UUID id, boolean mine, String body, java.time.OffsetDateTime createdAt) {}
+    record QuoteText(@NotBlank @Size(max = 1000) String body) {}
+    public record Line(String title, long unitPriceMinor, int quantity) {}
+    private record Head(String businessName, String buyer, String status, String paymentStatus, long totalMinor,
+            long deliveryFeeMinor, String currency, java.time.OffsetDateTime createdAt) {}
+    public record Summary(UUID orderId, String businessName, String buyer, String status, String paymentStatus,
+            long totalMinor, long deliveryFeeMinor, String currency, java.time.OffsetDateTime createdAt, List<Line> items) {}
+
+    /** A printable record of an order. It is not a tax invoice. */
+    @GetMapping("/orders/{id}/summary")
+    Summary summary(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        parties(id, Current.id(jwt));
+        Head h = db.sql("select o.business_name, u.display_name as buyer, o.status, o.payment_status, o.total_minor, "
+                + "o.delivery_fee_minor, o.currency, o.created_at from orders o left join users u on u.id = o.buyer_id "
+                + "where o.id = ?").param(id).query(Head.class).single();
+        List<Line> items = db.sql("select title, unit_price_minor, quantity from order_items where order_id = ? order by title")
+                .param(id).query(Line.class).list();
+        return new Summary(id, h.businessName(), h.buyer(), h.status(), h.paymentStatus(), h.totalMinor(),
+                h.deliveryFeeMinor(), h.currency(), h.createdAt(), items);
+    }
+
+    private UUID quoteParty(UUID quoteId, UUID me) {
+        return db.sql("select case when q.buyer_id = :me then b.owner_id else q.buyer_id end from quote_requests q "
+                + "join businesses b on b.id = q.business_id where q.id = :q and (q.buyer_id = :me or b.owner_id = :me)")
+                .param("me", me).param("q", quoteId).query(UUID.class).optional()
+                .orElseThrow(() -> ApiException.notFound("Quotation"));
+    }
+
+    @GetMapping("/quotes/{id}/messages")
+    List<QuoteMessage> quoteMessages(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        UUID me = Current.id(jwt);
+        quoteParty(id, me);
+        return db.sql("select id, sender_id = :me as mine, body, created_at from quote_messages where quote_id = :q "
+                + "order by created_at limit 200").param("me", me).param("q", id).query(QuoteMessage.class).list();
+    }
+
+    @PostMapping("/quotes/{id}/messages")
+    @ResponseStatus(HttpStatus.CREATED)
+    void quoteMessage(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody QuoteText in) {
+        UUID me = Current.id(jwt);
+        UUID other = quoteParty(id, me);
+        if (db.sql("select count(*) from quote_messages where sender_id = ? and created_at > now() - interval '1 minute'")
+                .param(me).query(Integer.class).single() >= 10) {
+            throw ApiException.bad("Too many messages. Wait a minute.");
+        }
+        db.sql("insert into quote_messages(quote_id, sender_id, body) values (?,?,?)").params(id, me, in.body().trim()).update();
+        notifications.add(other, "ORDER", "Message about a quotation", "Open Quotations to read it.",
+                "quote:" + id + ":" + java.time.LocalDate.now());
+    }
+
     @GetMapping("/orders/{id}/tracking")
     @Transactional
     Tracking tracking(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {

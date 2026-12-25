@@ -1,3 +1,4 @@
+import { QuoteMessages } from './Shared';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
@@ -97,6 +98,7 @@ export function QuotesPage() {
         <article key={q.id} className="card">
           <h3>{selling ? q.buyer : q.businessName}</h3><small>{label(q.status)}</small><p className="pre">{q.details}</p>
           {q.priceMinor && <p><strong>{inr(q.priceMinor, q.currency)}</strong>{' '}{tr('valid until')}{' '}{date(q.validUntil!)}{q.quoteNote && ` · ${q.quoteNote}`}</p>}
+          <QuoteMessages quoteId={q.id} />
           {!selling && q.status === 'QUOTED' && <button onClick={async () => { if (confirm('Accept this price and create a booking?')) { await api(`/market/quotes/${q.id}/accept`, 'POST'); nav('/orders'); } }}>{tr('Accept')}</button>}
           {(q.status === 'REQUESTED' || q.status === 'QUOTED') && <button className="link" onClick={async () => { await api(`/market/quotes/${q.id}/decline`, 'POST'); list.reload(); }}>{tr('Decline')}</button>}
           {selling && (q.status === 'REQUESTED' || q.status === 'QUOTED') && (

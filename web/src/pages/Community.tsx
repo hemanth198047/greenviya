@@ -1,3 +1,4 @@
+import { GroupChallenges, Picture } from './Shared';
 import { Attachment, Exchanges } from './Social';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -40,7 +41,7 @@ function PostList({ posts, canAct, canModerate, reload }: { posts: Post[]; canAc
   return (
     <>{posts.map((p) => (
       <article key={p.id} className="card post">
-        <small><strong>{p.authorName}</strong> · <Link to={`/community/${p.groupId}`}>{p.groupName}</Link> · {label(p.kind)} · {date(p.createdAt)}</small>
+        <small><strong><Link to={`/people/${p.authorId}`}>{p.authorName}</Link></strong> · <Link to={`/community/${p.groupId}`}>{p.groupName}</Link> · {label(p.kind)} · {date(p.createdAt)}</small>
         <p className="pre">{p.body}</p>
         <Attachment path={`/posts/${p.id}/photo`} canAdd={p.authorId === me} />
         {p.kind === 'EXCHANGE' && canAct && <Exchanges postId={p.id} />}
@@ -147,6 +148,7 @@ export function GroupPage() {
         <h1>{g!.name}</h1>
         <p className="muted">{label(g!.groupType)} · {label(g!.visibility)} · {g!.memberCount}{' '}{tr('member(s)')}</p>
         {g!.description && <p>{g!.description}</p>}
+        <Picture kind="group" id={g!.id} canEdit={moderator} />
         {!g!.role && <button onClick={async () => { await api(`/groups/${id}/join`, 'POST'); group.reload(); }}>{tr('Join group')}</button>}
         {g!.role && <div className="actions">{['Posts', 'Workspace', 'People'].map((t) => <button key={t} className={tab === t ? '' : 'ghost'} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}</div>}
         {tab === 'Posts' && <>
@@ -158,6 +160,7 @@ export function GroupPage() {
         </>}
         {tab === 'Workspace' && g!.role && <Workspace groupId={g!.id} canDecide={moderator} />}
         {tab === 'People' && g!.role && <People group={g!} />}
+        {tab === 'Posts' && g!.role && <GroupChallenges groupId={g!.id} moderator={moderator} />}
         {g!.role === 'OWNER' && tab === 'People' && <button className="danger" onClick={async () => { if (confirm('Delete this group and everything in it? This cannot be undone.')) { await api(`/groups/${id}`, 'DELETE'); nav('/community'); } }}>{tr('Delete group')}</button>}
         {g!.role && g!.role !== 'OWNER' && <button className="link" onClick={async () => {
           if (!confirm('Leave this group?')) return;

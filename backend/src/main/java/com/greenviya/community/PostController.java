@@ -46,7 +46,10 @@ public class PostController {
     private final GroupAccess access;
     private final Safety safety;
 
-    public PostController(JdbcClient db, GroupAccess access, Safety safety) {
+    private final com.greenviya.notification.NotificationService notifications;
+
+    public PostController(JdbcClient db, GroupAccess access, Safety safety, com.greenviya.notification.NotificationService notifications) {
+        this.notifications = notifications;
         this.db = db;
         this.access = access;
         this.safety = safety;
@@ -78,6 +81,19 @@ public class PostController {
         if (duplicate) throw ApiException.bad("You already posted this today");
         db.sql("insert into posts(group_id, author_id, kind, body) values (?,?,?,?)")
                 .params(groupId, me, in.kind(), in.body().trim()).update();
+        if ("ANNOUNCEMENT".equals(in.kind())) announce(me, groupId, in.body().trim());
+    }
+
+    private void announce(UUID author, UUID groupId, String body) {
+        String title = "Announcement in " + db.sql("select name from groups where id = ?").param(groupId)
+                .query(String.class).single();
+        String text = body.length() > 200 ? body.substring(0, 200) + "…" : body;
+        String key = "announce:" + UUID.randomUUID();
+        db.sql("select m.user_id from group_members m where m.group_id = :g and m.user_id <> :a and not exists("
+                + "select 1 from blocks b where (b.blocker_id = m.user_id and b.blocked_id = :a) "
+                + "or (b.blocker_id = :a and b.blocked_id = m.user_id)) limit 2000")
+                .param("g", groupId).param("a", author).query(UUID.class).list()
+                .forEach(user -> notifications.add(user, "COMMUNITY", title, text, key));
     }
 
     @DeleteMapping("/posts/{id}")

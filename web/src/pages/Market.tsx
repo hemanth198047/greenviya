@@ -1,3 +1,4 @@
+import { Picture } from './Shared';
 import { BusinessEdit } from './Open';
 import { NearbySellers, Qualification, SellerTools, Slots } from './Social';
 import { useState } from 'react';
@@ -47,6 +48,7 @@ function ListingCard({ l, orderable }: { l: Listing; orderable: boolean }) {
   const [added, setAdded] = useState(false);
   return (
     <article className="card">
+      <Picture kind="listing" id={l.id} canEdit={false} />
       <h3>{l.title}</h3>
       <small>{label(l.kind)} · <Link to={`/market/${l.businessId}`}>{l.businessName}</Link>{l.locality ? ` · ${l.locality}` : ''}{l.rating ? ` · ★ ${l.rating.toFixed(1)}` : ''}</small>
       <p>{l.description}</p>
@@ -93,6 +95,7 @@ export function BusinessPage() {
         <>
           <h1>{b.name}</h1>
           <small>{b.kind === 'NURSERY' ? 'Nursery' : 'Service provider'}{b.locality ? ` · ${b.locality}` : ''}{b.rating ? ` · ★ ${b.rating.toFixed(1)} from ${b.reviews}` : ''}</small>
+          <Picture kind="business" id={id} canEdit={false} />
           <p className="pre">{b.description}</p>
           {b.contactPhone && <p>{t('Phone:')}{' '}{b.contactPhone}</p>}
           <Qualification businessId={id} />
@@ -122,6 +125,7 @@ function OrderCard({ o, payments, reload }: { o: Order; payments: boolean; reloa
   const pay = () => api<{ url: string }>(`/market/orders/${r.id}/payment-link`, 'POST').then((x) => location.assign(x.url)).catch((e: Error) => alert(e.message));
   return (
     <article className="card">
+      <Link to={`/orders/${r.id}/summary`}>{t('Order summary')}</Link>
       <h3>{r.selling ? r.buyer ?? 'Former member' : r.businessName} · {inr(r.totalMinor, r.currency)}</h3>
       <small>{date(r.createdAt)} · {label(r.status)}{' '}{t('· payment:')}{' '}{label(r.paymentStatus)}</small>
       <ul>{o.items.map((i, n) => <li key={n}>{i.quantity} × {i.title}{' '}{t('at')}{' '}{inr(i.unitPriceMinor, r.currency)}</li>)}</ul>
@@ -211,6 +215,8 @@ export function SellingPage() {
           <Field label={t('Currency (fixed after the first listing)')}><select value={b.currency} onChange={(e) => api(`/market/businesses/${b.id}/currency`, 'PUT', { currency: e.target.value }).then(list.reload).catch((x: Error) => alert(x.message))}>
             {['INR', 'USD', 'EUR', 'GBP', 'AED', 'SGD', 'AUD', 'CAD', 'LKR', 'NPR', 'BDT'].map((c) => <option key={c}>{c}</option>)}</select></Field>
           <BusinessEdit business={b} done={list.reload} />
+          <Picture kind="business" id={b.id} canEdit />
+          <ListingPictures businessId={b.id} />
           <Inventory business={b} />
           <SellerTools businessId={b.id} />
         </article>
@@ -226,5 +232,14 @@ export function SellingPage() {
         </Form>
       </section>
     </>
+  );
+}
+
+function ListingPictures({ businessId }: { businessId: string }) {
+  const list = useLoad(() => api<{ id: string; title: string }[]>(`/market/businesses/${businessId}/listings`), [businessId]);
+  return (
+    <details><summary>{t('Listing photos')}</summary>
+      {list.data?.map((l) => <div key={l.id}><strong>{l.title}</strong><Picture kind="listing" id={l.id} canEdit /></div>)}
+    </details>
   );
 }

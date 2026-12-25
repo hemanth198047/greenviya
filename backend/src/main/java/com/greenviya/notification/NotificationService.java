@@ -29,9 +29,12 @@ public class NotificationService {
     private final WeatherService weather;
     private final UserClock clock;
     private final PushSender push;
+    private final com.greenviya.mail.Mailer mailer;
 
     public NotificationService(JdbcClient db, CareService care, WeatherService weather, UserClock clock,
-                               PushSender push) {
+                               PushSender push,
+                               com.greenviya.mail.Mailer mailer) {
+        this.mailer = mailer;
         this.push = push;
         this.db = db;
         this.care = care;
@@ -133,6 +136,10 @@ public class NotificationService {
                 .params(userId, category, title, body, key).update();
         if (added == 1) {
             Preferences prefs = preferences(userId);
+            if ("ACTIVITY".equals(category) && mailer.configured()) {
+                db.sql("select email from users where id = ? and email_verified_at is not null").param(userId)
+                        .query(String.class).optional().ifPresent(to -> mailer.send(to, title, body));
+            }
             if (!quiet(LocalTime.now(clock.zone(userId)).getHour(), prefs.quietStart(), prefs.quietEnd())) {
                 push.send(userId, title, body);
             }

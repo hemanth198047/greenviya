@@ -1,3 +1,4 @@
+import { Matches } from './Shared';
 import { useState } from 'react';
 import { api } from '../api';
 import { Empty, Field, Form, State, date, label, text, useLoad } from '../ui';
@@ -72,6 +73,7 @@ export function VolunteeringPage() {
     <>
       <h1>{t('My volunteering')}</h1>
       <VolunteerProfile />
+      <Matches />
       <State data={data} error={error}>{() => data!.length ? (
         <article className="card">
           <h3>{t('Participation record')}</h3>
