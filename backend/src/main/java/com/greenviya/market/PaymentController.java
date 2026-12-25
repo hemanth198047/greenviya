@@ -23,9 +23,11 @@ public class PaymentController {
     private final Audit audit;
     private final ObjectMapper json;
     private final com.greenviya.billing.BillingController billing;
+    private final CommissionController commission;
 
     public PaymentController(JdbcClient db, PaymentProvider provider, Audit audit, ObjectMapper json,
-                             com.greenviya.billing.BillingController billing) {
+                             com.greenviya.billing.BillingController billing, CommissionController commission) {
+        this.commission = commission;
         this.billing = billing;
         this.db = db;
         this.provider = provider;
@@ -77,6 +79,7 @@ public class PaymentController {
         var found = db.sql("select id, order_id, amount_minor, status from payments where link_id = ? for update")
                 .param(link.path("id").asString("")).query(Pending.class).optional();
         if (found.isEmpty()) {
+            if (commission.paid(link.path("id").asString(""), link.path("amount_paid").asLong(-1), link.path("currency").asString(""))) return;
             if (billing.paid(link.path("id").asString(""), link.path("amount_paid").asLong(-1), link.path("currency").asString(""))) return;
             audit.log(null, "PAYMENT_UNKNOWN_LINK", link.path("id").asString(""));
             return;

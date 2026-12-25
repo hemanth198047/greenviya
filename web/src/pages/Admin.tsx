@@ -1,3 +1,4 @@
+import { Appeals, AuditSearch } from './Open';
 import { Staff } from './Platform';
 import { Operations, PlanOptions } from './Social';
 import { useState } from 'react';
@@ -131,5 +132,7 @@ export function AdminPage() {
   if (!me.data.admin) {
     return <>{title}{roles.data.includes('SUPPORT') && <SupportQueue />}{roles.data.includes('MODERATION') && <Reports />}{roles.data.includes('CONTENT') && <><Articles /><Catalogue /><NewChallenge /></>}</>;
   }
-  return <>{title}<SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><Operations /><Staff /><AuditLog /></>;
+  return <>{title}<SupportQueue /><Experts /><Flags /><Articles /><Catalogue /><NewChallenge /><Approvals /><Reports /><Refunds /><Users /><Plans /><Analytics /><Operations /><Staff /><Appeals />
+      <AuditSearch />
+      <AuditLog /></>;
 }

@@ -193,6 +193,69 @@ class ApiIT {
     }
 
     @Test
+    void openItemsFromBatch21() throws Exception {
+        String me = register();
+        assertEquals(200, call(me, "GET", "/impact/community", null).status());
+        assertEquals(200, call(me, "GET", "/me/appeal", null).status());
+        assertEquals(400, call(me, "POST", "/me/appeal", "{\"message\":\"please\"}").status(), "not suspended");
+        assertEquals(404, call(me, "GET", "/admin/appeals", null).status());
+        var group = call(me, "POST", "/groups", "{\"name\":\"Split\",\"groupType\":\"NEIGHBOURHOOD\",\"visibility\":\"PRIVATE\"}");
+        String g = group.body().get("id").asString();
+        assertEquals(201, call(me, "POST", "/groups/" + g + "/expenses",
+                "{\"spentOn\":\"2026-12-01\",\"description\":\"soil\",\"amount\":100,\"currency\":\"INR\"}").status());
+        assertEquals(200, call(me, "GET", "/groups/" + g + "/expenses/shares", null).status());
+        var project = call(me, "POST", "/projects",
+                "{\"name\":\"P\",\"goal\":\"g\",\"category\":\"SOIL\",\"visibility\":\"PUBLIC\"}");
+        String p = project.body().get("id").asString();
+        assertEquals(204, call(me, "PUT", "/projects/" + p,
+                "{\"name\":\"Renamed\",\"goal\":\"g\",\"category\":\"SOIL\",\"visibility\":\"PUBLIC\"}").status());
+        assertEquals(403, call(register(), "PUT", "/projects/" + p,
+                "{\"name\":\"No\",\"goal\":\"g\",\"category\":\"SOIL\",\"visibility\":\"PUBLIC\"}").status());
+        assertEquals(200, call(me, "GET", "/projects/" + p + "/trees?q=a&page=0", null).status());
+        assertEquals(200, call(me, "GET", "/account/export", null).status());
+    }
+
+    @Test
+    void oneAccountIsPausedAfterRepeatedWrongPasswords() throws Exception {
+        String wrong = "{\"email\":\"guessed@example.com\",\"password\":\"not-the-password\"}";
+        for (int i = 0; i < 10; i++) call(null, "POST", "/auth/login", wrong);
+        assertEquals(429, call(null, "POST", "/auth/login", wrong).status());
+    }
+
+    @Test
+    void signingOutEndsTheAccessTokenToo() throws Exception {
+        String email = UUID.randomUUID() + "@example.com";
+        var made = call(null, "POST", "/auth/register", "{\"email\":\"" + email + "\",\"password\":\"green-leaf-monsoon-42\","
+                + "\"displayName\":\"Out\",\"adultConfirmed\":true}");
+        String token = made.body().get("accessToken").asString();
+        assertEquals(200, call(token, "GET", "/me/id", null).status());
+        var login = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(
+                java.net.URI.create("http://localhost:" + port + "/api/v1/auth/login"))
+                .header("Content-Type", "application/json").header("X-Client", "mobile")
+                .POST(java.net.http.HttpRequest.BodyPublishers.ofString(
+                        "{\"email\":\"" + email + "\",\"password\":\"green-leaf-monsoon-42\"}")).build(),
+                java.net.http.HttpResponse.BodyHandlers.ofString()).body();
+        var session = json.readTree(login);
+        org.junit.jupiter.api.Assertions.assertNotNull(session.get("refreshToken"), login);
+        String second = session.get("accessToken").asString();
+        call(null, "POST", "/auth/logout", "{\"refreshToken\":\"" + session.get("refreshToken").asString() + "\"}");
+        assertEquals(401, call(second, "GET", "/me/id", null).status(), "signed-out session");
+        assertEquals(200, call(token, "GET", "/me/id", null).status(), "other session stays");
+    }
+
+    @Test
+    void zipExportCanBeDownloaded() throws Exception {
+        String token = register();
+        var res = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(
+                java.net.URI.create("http://localhost:" + port + "/api/v1/account/export.zip"))
+                .header("Authorization", "Bearer " + token).GET().build(), java.net.http.HttpResponse.BodyHandlers.ofByteArray());
+        assertEquals(200, res.statusCode());
+        var zip = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(res.body()));
+        assertEquals("data.json", zip.getNextEntry().getName());
+        org.junit.jupiter.api.Assertions.assertTrue(new String(zip.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).startsWith("{"));
+    }
+
+    @Test
     void adultConfirmationIsRequired() throws Exception {
         var reply = call(null, "POST", "/auth/register",
                 "{\"email\":\"child@example.com\",\"password\":\"green-leaf-monsoon-42\",\"displayName\":\"C\"}");

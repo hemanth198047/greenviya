@@ -1,3 +1,4 @@
+import { AppealPage } from './pages/Open';
 import { MessagesPage } from './pages/Social';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
@@ -107,6 +108,7 @@ export function App() {
       <main id="content" tabIndex={-1}>
         <Suspense fallback={<p className="muted" role="status">{t('Loading…')}</p>}>
         <Routes>
+          <Route path="/appeal" element={<AppealPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/onboarding" element={<Onboarding onDone={() => nav('/')} />} />
           <Route path="/gardens" element={<GardensPage />} />

@@ -1,3 +1,4 @@
+import { ExpenseShares } from './Open';
 import { Attachment } from './Social';
 import { api } from '../api';
 import { Empty, Field, Form, Options, State, date, label, num, text, today, useLoad } from '../ui';
@@ -73,6 +74,7 @@ export function Workspace({ groupId, canDecide }: { groupId: string; canDecide: 
             </details>
           </section>
           <section><h2>{tr('Shared expenses')}</h2>
+            <ExpenseShares groupId={groupId} version={d.expenses.length} />
             <ul className="list">{d.expenses.map((x) => <li key={x.id}><small>{date(x.spentOn)} · {x.paidByName ?? 'Former member'}{' '}{tr('paid')}{' '}{x.currency} {x.amount}{' '}{tr('for')}{' '}{x.description}</small></li>)}</ul>
             <details><summary>{tr('Record what you paid')}</summary>
               <Form submit="Save expense" onSubmit={(v) => send('/expenses', 'POST', { spentOn: v.spentOn, description: v.description, amount: num(v.amount) })}>

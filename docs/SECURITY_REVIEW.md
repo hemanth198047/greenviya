@@ -11,11 +11,11 @@ Written by the same AI that wrote the code, from reading it and from the automat
 
 ## Fixed in this review
 - Turning two-step sign-in on or off allowed unlimited code guesses. Wrong codes are now limited.
+- An access token used to stay valid after sign-out. It is now refused.
 
 ## Known gaps
-- Failed-attempt and rate limits are held in memory: they reset on restart and are not shared between servers.
-- Email addresses are not required to be verified.
-- An access token stays valid until it expires, even after sign-out.
+- Per-address rate limits are held in memory: they reset on restart and are not shared between servers.
+- Email verification is required only if `REQUIRE_VERIFIED_EMAIL` is on.
 - Database encryption at rest and TLS are the host's job; neither is set up by this repository.
 - The two-step key is derived from `JWT_SECRET` unless `MFA_KEY` is set. Changing it locks enrolled accounts out until an operator clears their enrolment.
 - `npm audit` on 24 Dec 2026: web 0 findings; mobile 3 moderate findings in its dependencies, not yet fixed.

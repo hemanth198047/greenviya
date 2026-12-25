@@ -108,7 +108,7 @@ export function SellerTools({ businessId }: { businessId: string }) {
           <label className="check"><input type="checkbox" name="locate" /> {t('I am at the business now: use this location')}</label>
         </Form>
       </details>
-      <CommissionStatements path={`${base}/commission`} />
+      <CommissionStatements path={`${base}/commission`} payable />
       <Slots businessId={businessId} owner />
     </>
   );

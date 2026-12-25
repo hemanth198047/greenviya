@@ -15,14 +15,14 @@
 - Project impact figures are reported by the project; a "checked" review is by a second person the lead chose.
 - Payments have never run against Razorpay, and no seller payout exists. Do not enable them for third-party sellers without split settlement and legal review.
 - Two-step sign-in is optional for administrators unless `ADMIN_MFA_REQUIRED=true`.
-- Site areas are estimates and self-intersecting boundaries are not rejected.
+- Site areas are estimates.
 - When a project lead deletes their account and no manager remains, another team member (possibly the checker) becomes lead.
 - Removing content by auto-hide needs a site moderator screen (batch 5) to review places and observations.
 - A sensitive species that is not on the short list, not flagged and not suggested by anyone shows a coarse location.
 - Account deletion passes owned groups to another member.
 - The offline care list stays in the browser if a session expires; signing out clears it. Do not rely on it on shared devices.
 - A phone stays registered for push if its session is ended remotely (suspension, expiry) until someone signs in and out on it.
-- Sensor readings are accepted once per metric per minute per device and are never pruned; there is no per-address limit on the device endpoint.
+- Sensor readings are accepted once per metric per minute per device.
 - Password checks for leaving children's mode are rate limited in memory, per API instance.
 - Email links, Google sign-in and Plus purchase have only been exercised against local stand-ins or not at all.
 - Email is sent once, in the background, with no retry or bounce handling.
@@ -30,3 +30,5 @@
 - Google Play and App Store purchase checks have never run against Apple or Google, and refunds or renewals are not pushed to the server.
 - Search by meaning has only run against a stand-in embeddings service. Rebuild the index after content changes.
 - See `docs/SECURITY_REVIEW.md` for security gaps.
+- Commission payment links have only been written against Razorpay's documented interface, never run.
+- The device and per-address sign-in rate limits are still in memory, per server.

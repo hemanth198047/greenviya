@@ -42,7 +42,7 @@ f("recommend", "Plant recommendations", "What should I grow, with reasons", phas
 f("growing", "Kitchen gardening and harvests", "Harvest weight, value and expenses", phase=2, issues=["No growing plans or crop rotation"])
 f("growing", "Soil and composting", "Soil tests with pH guidance, compost batches", phase=2, issues=["No step-by-step guides"])
 f("impact", "Impact dashboard", "Personal user-reported totals, printable", phase=4, issues=["Community view not built"])
-f("account", "Data export and account deletion", "JSON export; permanent deletion", issues=["Photo files are not in the export", "Shared gardens you own are deleted with the account"])
+f("account", "Data export and account deletion", "JSON export; permanent deletion", issues=["ZIP export includes photos"])
 f("plants", "Plant QR labels", "QR code opening the authorised profile", db="Not required", be="Not required")
 f("mobile", "Android application foundation", "Expo app: sign in, today's care", db="Not required", issues=["Never run on a device"])
 
@@ -51,7 +51,7 @@ def b3(module, feature, desc, issues=(), **kw):
     f(module, feature, desc, phase=3, issues=issues, **kw)
 
 b3("community", "Green Community", "Public and private groups, roles and join codes", ["No group photos or challenges"])
-b3("community", "Posts and replies", "Updates, questions, announcements, exchange posts, helpful marks", ["Text only; no photos; no editing"])
+b3("community", "Posts and replies", "Updates, questions, announcements, exchange posts, helpful marks", ["One photo per post"])
 b3("community", "Following and feed", "Follow members and filter the feed", ["No public profiles or expert verification"])
 b3("community", "Moderation and safety", "Report, block, ban, auto-hide, anti-spam limits", ["Age is self-declared (18+), not verified"])
 b3("community", "Apartment gardening", "Proposals, votes and recorded approvals", ["No proposal photos or plans"])
@@ -88,14 +88,14 @@ def b5(module, feature, desc, issues=(), **kw):
 
 b5("market", "Nursery portal", "Business registration, approval, listings and stock", ["No business editing, photos or staff accounts"])
 b5("market", "Marketplace", "Search, orders, stock reservation, pickup or delivery", ["No product photos, cart, delivery charges, taxes or invoices", "One item per order in the web app"])
-b5("market", "Ratings and reviews", "One review per completed order", ["No seller replies"])
+b5("market", "Ratings and reviews", "One review per completed order", [])
 b5("market", "Professional services", "Service listings and booking requests with preferred date", ["No availability calendar or quotes"])
 b5("payments", "Payments", "Hosted Razorpay payment links with signed webhook", ["Never run against Razorpay", "No seller payouts: collecting for other sellers needs split settlement and legal review", "Refunds are made outside the app"], status="Requires external configuration", integ="Requires external configuration", deps=["Razorpay account and keys"])
 b5("payments", "Refund tracking", "Refund-due list recorded by an administrator", ["Moves no money"])
 b5("csr", "Corporate CSR and NGO", "Programmes, project invitations with consent, totals and CSV report", ["Allocations are records only", "No statutory CSR filing format"])
 b5("admin", "Admin portal", "Business approvals and site-wide moderation", ["Administrators are set by configuration", "No multi-factor sign-in for administrators"])
-b5("admin", "Account suspension", "Suspend and restore accounts, ending sessions", ["No appeal process"])
-b5("admin", "Audit log viewer", "Latest 200 entries", ["No search or export"])
+b5("admin", "Account suspension", "Suspend and restore accounts, ending sessions", [])
+b5("admin", "Audit log viewer", "Latest 200 entries", [])
 b5("admin", "Product analytics", "Aggregate counts and weekly new accounts, no tracking scripts", ["No funnels or retention"])
 
 # ---- Batch 6
@@ -132,7 +132,7 @@ b7("learn", "Flashcards", "Plant flashcards from the catalogue", 3, ["Web only"]
 b7("kids", "Interactive story", "A short branching nature story", 3, ["One story"], be="Not required", db="Not required")
 b7("support", "Support requests", "Member requests and administrator replies", 5, ["No attachments or email replies"])
 b7("admin", "Feature flags", "Switch eight areas off for everyone", 5, ["Menu updates on reload"])
-b7("admin", "Catalogue and article management", "Edit plants, publish sourced articles, add challenges", 5, ["Courses cannot be edited", "Articles are plain text; none are written yet"])
+b7("admin", "Catalogue and article management", "Edit plants, publish sourced articles, add challenges", 5, ["Articles are plain text; none are written yet"])
 
 # ---- Batch 8
 def b8(module, feature, desc, phase, issues=(), **kw):
@@ -173,7 +173,7 @@ b10("Web Hindi and Kannada", "Interface text on all web screens", ["Machine draf
 b10("Mobile Hindi and Kannada", "Interface text and language choice", ["Machine drafted; needs native review"])
 b10("Account deletion on mobile", "Delete the account inside the app", ["Never run on a device"])
 b10("Privacy, terms and deletion pages", "Public pages reachable signed out", ["Draft wording; needs legal review"])
-b10("Sign-in hardening", "Per-account lockout, weak password refusal, sensor rate limit", ["In memory, so per server instance"])
+b10("Sign-in hardening", "Per-account lockout, weak password refusal, sensor rate limit", ["Per-address limits are kept per server"])
 b10("Web security headers", "Content security policy and related headers in nginx", ["Not checked against a deployed site"])
 b10("API documentation off by default", "Served only when API_DOCS=true")
 b10("Web accessibility basics", "Skip link, page titles and focus after navigation", ["No screen reader or contrast audit"])
@@ -334,6 +334,21 @@ f('platform', 'Store listing draft', 'docs/marketing/STORE_LISTING.md, needs own
 f('platform', 'Security self-review', 'docs/SECURITY_REVIEW.md, not independent', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
 f('platform', 'Hindi and Kannada for newest screens', 'Machine drafted', status='Implemented', phase=20, fe="Implemented", be="Implemented", db="Implemented")
 f('platform', 'Tamil and Telugu core screens', 'Machine drafted; navigation, sign-in and daily screens only', status='In progress', phase=20, fe="Implemented", be="Implemented", db="Implemented")
+f("auth", "Sign-out ends access at once", "Access tokens stop working when their session is signed out", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("auth", "Shared sign-in throttle", "Failed sign-ins counted in the database across servers", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("auth", "Optional verified-email rule", "REQUIRE_VERIFIED_EMAIL blocks public writing until verified", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("account", "Suspension appeals", "Appeal, review and answer", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("account", "ZIP export and safer deletion", "Photos included; shared gardens pass to another member", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("admin", "Audit search and CSV", "Search and download the audit log", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("restoration", "Edit projects and check boundaries", "Project editing; self-crossing boundaries refused", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("community", "Edit posts and comments", "Authors can correct their own text", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("community", "Expense shares", "Equal split balances for a group", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("market", "Edit businesses and reply to reviews", "Business editing and seller replies", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("market", "Commission payment", "Sellers pay a month of commission by payment link", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("knowledge", "Edit courses and lessons", "Teacher API for corrections", phase=21, fe="Not implemented", issues=["No screen yet"], be="Implemented", db="Implemented")
+f("platform", "Community impact totals", "Counts across public projects", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+f("platform", "Sensor history pruning", "Old readings removed after SENSOR_KEEP_DAYS", phase=21, fe="Implemented", be="Implemented", db="Implemented")
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

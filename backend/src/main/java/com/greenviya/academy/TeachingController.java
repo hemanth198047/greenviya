@@ -176,4 +176,23 @@ public class TeachingController {
         if (!db.sql("select exists(select 1 from courses where id = ? and author_id = ?)")
                 .params(course, Current.id(jwt)).query(Boolean.class).single()) throw ApiException.notFound("Course");
     }
+
+    @PutMapping("/courses/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void edit(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody NewCourse in) {
+        own(jwt, id);
+        db.sql("update courses set title = ?, level = ?, summary = ? where id = ?")
+                .params(in.title().trim(), in.level(), in.summary().trim(), id).update();
+    }
+
+    @PutMapping("/courses/{id}/lessons/{lessonId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void editLesson(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID lessonId,
+            @Valid @RequestBody NewLesson in) {
+        own(jwt, id);
+        if (db.sql("update lessons set title = ?, body = ?, video_url = ? where id = ? and course_id = ?")
+                .params(in.title().trim(), in.body().trim(), in.videoUrl(), lessonId, id).update() == 0) {
+            throw com.greenviya.common.ApiException.notFound("Lesson");
+        }
+    }
 }

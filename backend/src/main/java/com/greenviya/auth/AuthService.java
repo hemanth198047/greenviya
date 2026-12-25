@@ -187,7 +187,7 @@ public class AuthService {
 
     private Session issue(UUID userId, UUID familyId) {
         Instant now = Instant.now();
-        var claims = JwtClaimsSet.builder().subject(userId.toString()).issuedAt(now)
+        var claims = JwtClaimsSet.builder().claim("sid", familyId.toString()).subject(userId.toString()).issuedAt(now)
                 .expiresAt(now.plus(props.security().accessTokenMinutes(), ChronoUnit.MINUTES)).build();
         String access = jwt.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
                 .getTokenValue();

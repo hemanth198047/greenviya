@@ -73,10 +73,15 @@ public class TreeController {
 
     @GetMapping
     List<Tree> list(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID projectId,
-            @RequestParam(defaultValue = "false") boolean due) {
+            @RequestParam(defaultValue = "false") boolean due, @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "") String q) {
         participant(jwt, projectId);
-        return db.sql(SELECT + (due ? DUE : "") + " order by t.tag limit 1000").param("p", projectId)
-                .query(Tree.class).list();
+        // 1000 trees a page; q narrows by tag or species.
+        String find = q.isBlank() ? "" : " and (position(:q in lower(t.tag)) > 0 or position(:q in lower(t.species_name)) > 0)";
+        var query = db.sql(SELECT + (due ? DUE : "") + find + " order by t.tag limit 1000 offset :o").param("p", projectId)
+                .param("o", Math.max(0, Math.min(page, 1000)) * 1000);
+        if (!q.isBlank()) query = query.param("q", q.trim().toLowerCase());
+        return query.query(Tree.class).list();
     }
 
     /** Totals only, so anyone who can see the project can see them. */

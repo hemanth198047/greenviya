@@ -47,7 +47,11 @@ public class DeviceControlController {
     private final GardenAccess access;
     private final NotificationService notifications;
 
-    public DeviceControlController(JdbcClient db, GardenAccess access, NotificationService notifications) {
+    private final int keepDays;
+
+    public DeviceControlController(JdbcClient db, GardenAccess access, NotificationService notifications,
+            @org.springframework.beans.factory.annotation.Value("${SENSOR_KEEP_DAYS:400}") int keepDays) {
+        this.keepDays = keepDays;
         this.db = db;
         this.access = access;
         this.notifications = notifications;
@@ -143,5 +147,12 @@ public class DeviceControlController {
                 .query(Quiet.class).list()
                 .forEach(q -> notifications.add(q.userId(), "SENSOR", "Sensor is quiet",
                         q.name() + " has not reported. Check its power and connection.", "quiet:" + q.id() + ":" + LocalDate.now()));
+    }
+
+    /** Old readings are removed; SENSOR_KEEP_DAYS=0 keeps everything. */
+    @org.springframework.scheduling.annotation.Scheduled(cron = "0 50 3 * * *")
+    void prune() {
+        if (keepDays > 0) db.sql("delete from sensor_readings where recorded_at < now() - make_interval(days => ?)")
+                .param(keepDays).update();
     }
 }

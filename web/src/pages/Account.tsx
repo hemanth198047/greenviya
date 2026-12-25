@@ -9,10 +9,10 @@ export function AccountSection({ onDeleted }: { onDeleted: () => void }) {
   async function download() {
     setError('');
     try {
-      const url = URL.createObjectURL(await fetchBlob('/account/export'));
+      const url = URL.createObjectURL(await fetchBlob('/account/export.zip'));
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'greenviya-data.json';
+      a.download = 'greenviya-data.zip';
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {

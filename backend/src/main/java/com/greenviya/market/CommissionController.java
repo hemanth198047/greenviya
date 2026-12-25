@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 /** Monthly commission owed by sellers. Settling happens outside Greenviya; only the fact is recorded. */
@@ -36,8 +37,10 @@ public class CommissionController {
 
     private final JdbcClient db;
     private final Audit audit;
+    private final PaymentProvider provider;
 
-    public CommissionController(JdbcClient db, Audit audit) {
+    public CommissionController(JdbcClient db, Audit audit, PaymentProvider provider) {
+        this.provider = provider;
         this.db = db;
         this.audit = audit;
     }
@@ -69,5 +72,45 @@ public class CommissionController {
                 .param("b", businessId).param("m", month).param("r", in.reference()).update();
         if (n == 0) throw ApiException.notFound("Statement");
         audit.log(Current.id(jwt), "COMMISSION_SETTLED", businessId + " " + month);
+    }
+
+    /**
+     * A payment link for what a seller still owes for a month. This is the seller paying the platform's own fee;
+     * Greenviya never holds money that belongs to a seller.
+     */
+    @PostMapping("/market/businesses/{id}/commission/{month}/pay")
+    @Transactional
+    java.util.Map<String, String> pay(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable LocalDate month) {
+        Statement s = mine(jwt, id).stream().filter(x -> x.month().equals(month)).findFirst()
+                .orElseThrow(() -> ApiException.notFound("Statement"));
+        long due = s.commissionMinor() - s.settledMinor();
+        if (!provider.configured()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Online payment is not set up on this server");
+        if (!"INR".equals(s.currency()) || due < 100) throw ApiException.bad("Nothing that can be paid online for this month");
+        db.sql("select 1 from businesses where id = ? for update").param(id).query(Integer.class).single();
+        var open = db.sql("select url from commission_links where business_id = ? and month = ? and amount_minor = ? and paid_at is null")
+                .params(id, month, due).query(String.class).optional();
+        if (open.isPresent()) return java.util.Map.of("url", open.get());
+        var link = provider.createLink(due, java.util.UUID.randomUUID().toString().replace("-", ""),
+                "Greenviya commission " + month.toString().substring(0, 7));
+        db.sql("insert into commission_links(link_id, business_id, month, amount_minor, url) values (?,?,?,?,?)")
+                .params(link.id(), id, month, due, link.url()).update();
+        return java.util.Map.of("url", link.url());
+    }
+
+    /** Called for a signed payment notice. True when the link was a commission link. */
+    @Transactional
+    public boolean paid(String linkId, long amountPaid, String currency) {
+        record Link(UUID businessId, LocalDate month, long amountMinor, boolean done) {}
+        var link = db.sql("select business_id, month, amount_minor, paid_at is not null as done from commission_links "
+                + "where link_id = ? for update").param(linkId).query(Link.class).optional();
+        if (link.isEmpty()) return false;
+        Link l = link.get();
+        if (l.done() || amountPaid != l.amountMinor() || !"INR".equals(currency)) return true;
+        db.sql("update commission_links set paid_at = now() where link_id = ?").param(linkId).update();
+        db.sql("insert into commission_settlements(business_id, month, amount_minor, reference) values (?,?,?,?) "
+                + "on conflict (business_id, month) do update set amount_minor = commission_settlements.amount_minor "
+                + "+ excluded.amount_minor, reference = excluded.reference, settled_at = now()")
+                .params(l.businessId(), l.month(), l.amountMinor(), linkId).update();
+        return true;
     }
 }

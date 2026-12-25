@@ -28,7 +28,7 @@ public class BusinessController {
             String status, String reviewNote, Double rating, int reviews, String currency) {}
     public record Listing(UUID id, UUID businessId, String businessName, String locality, String kind, String title,
             String description, long priceMinor, Integer stock, boolean active, Double rating, String currency) {}
-    public record Review(UUID id, String author, int rating, String body) {}
+    public record Review(UUID id, String author, int rating, String body, String sellerReply) {}
     record Currency(@NotNull @Pattern(regexp = "INR|USD|EUR|GBP|AED|SGD|AUD|CAD|LKR|NPR|BDT") String currency) {}
 
     /** Fixed once the business has listings or orders, so no price silently changes meaning. */
@@ -98,7 +98,7 @@ public class BusinessController {
     @GetMapping("/businesses/{id}/reviews")
     List<Review> reviews(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         business(jwt, id);
-        return db.sql("select r.id, u.display_name as author, r.rating, r.body from reviews r "
+        return db.sql("select r.id, u.display_name as author, r.rating, r.body, r.seller_reply from reviews r "
                 + "left join users u on u.id = r.author_id where r.business_id = ? and not r.hidden "
                 + "order by r.created_at desc limit 50").param(id).query(Review.class).list();
     }
@@ -167,5 +167,29 @@ public class BusinessController {
     private String requireOwner(UUID me, UUID id) {
         return db.sql("select kind from businesses where id = ? and owner_id = ?").params(id, me).query(String.class)
                 .optional().orElseThrow(() -> ApiException.notFound("Business"));
+    }
+
+    /** A changed name or description goes back for approval, so an approved page cannot become something else. */
+    @PutMapping("/businesses/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void edit(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody BusinessInput in) {
+        if (db.sql("update businesses set status = case when status = 'APPROVED' and (name <> :n or description <> :d) "
+                + "then 'PENDING' else status end, name = :n, description = :d, locality = :l, contact_phone = :p "
+                + "where id = :i and owner_id = :u").param("n", in.name().trim()).param("d", in.description().trim())
+                .param("l", in.locality()).param("p", in.contactPhone()).param("i", id).param("u", Current.id(jwt)).update() == 0) {
+            throw ApiException.notFound("Business");
+        }
+    }
+
+    record Reply(@Size(max = 1000) String reply) {}
+
+    @PutMapping("/reviews/{id}/reply")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void reply(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody Reply in) {
+        String text = in.reply() == null || in.reply().isBlank() ? null : in.reply().trim();
+        if (db.sql("update reviews r set seller_reply = ? from businesses b where r.id = ? and b.id = r.business_id "
+                + "and b.owner_id = ? and not r.hidden").params(text, id, Current.id(jwt)).update() == 0) {
+            throw ApiException.notFound("Review");
+        }
     }
 }

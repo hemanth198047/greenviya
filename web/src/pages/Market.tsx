@@ -1,3 +1,4 @@
+import { BusinessEdit } from './Open';
 import { NearbySellers, Qualification, SellerTools, Slots } from './Social';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -84,7 +85,7 @@ export function BusinessPage() {
   const { id = '' } = useParams();
   const business = useLoad(() => api<Business>(`/market/businesses/${id}`), [id]);
   const listings = useLoad(() => api<Listing[]>(`/market/businesses/${id}/listings`), [id]);
-  const reviews = useLoad(() => api<{ id: string; author: string | null; rating: number; body: string | null }[]>(`/market/businesses/${id}/reviews`), [id]);
+  const reviews = useLoad(() => api<{ id: string; author: string | null; rating: number; body: string | null; sellerReply: string | null }[]>(`/market/businesses/${id}/reviews`), [id]);
   return (
     <State data={business.data} error={business.error}>{() => {
       const b = business.data!;
@@ -105,7 +106,7 @@ export function BusinessPage() {
           <section>
             <h2>{t('Reviews')}</h2>
             <State data={reviews.data} error={reviews.error}>{() => reviews.data!.length ? <>{reviews.data!.map((r) => (
-              <article key={r.id} className="card"><small>{'★'.repeat(r.rating)} · {r.author ?? 'Former member'}</small><p>{r.body}</p><button className="link" onClick={() => report('REVIEW', r.id)}>{t('Report')}</button></article>
+              <article key={r.id} className="card"><small>{'★'.repeat(r.rating)} · {r.author ?? 'Former member'}</small><p>{r.body}</p>{r.sellerReply && <p className="muted">{t('Seller’s reply:')} {r.sellerReply}</p>}<button className="link" onClick={() => report('REVIEW', r.id)}>{t('Report')}</button></article>
             ))}</> : <p className="muted">{t('No reviews yet.')}</p>}</State>
           </section>
         </>
@@ -209,6 +210,7 @@ export function SellingPage() {
           {b.kind === 'NURSERY' && <DeliveryFee businessId={b.id} currency={b.currency} />}
           <Field label={t('Currency (fixed after the first listing)')}><select value={b.currency} onChange={(e) => api(`/market/businesses/${b.id}/currency`, 'PUT', { currency: e.target.value }).then(list.reload).catch((x: Error) => alert(x.message))}>
             {['INR', 'USD', 'EUR', 'GBP', 'AED', 'SGD', 'AUD', 'CAD', 'LKR', 'NPR', 'BDT'].map((c) => <option key={c}>{c}</option>)}</select></Field>
+          <BusinessEdit business={b} done={list.reload} />
           <Inventory business={b} />
           <SellerTools businessId={b.id} />
         </article>

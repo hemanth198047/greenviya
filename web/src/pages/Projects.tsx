@@ -1,3 +1,4 @@
+import { ProjectEdit } from './Open';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
@@ -103,6 +104,7 @@ export function ProjectPage() {
           {manage ? (
             <Field label={t('Status')}><select value={p.status} onChange={(e) => api(`/projects/${id}/status`, 'PUT', { status: e.target.value }).then(reload).catch((x: Error) => alert(x.message))}><Options values={STATUSES} /></select></Field>
           ) : <p className="muted">{t('Status:')}{' '}{label(p.status)}</p>}
+          {manage && <ProjectEdit project={p} done={reload} />}
           <Sites projectId={id} manage={manage} participant={participant} />
           <Trees projectId={id} manage={manage} participant={participant} target={p.targetTrees} />
           {participant && <PlanBoard projectId={id} manage={manage} />}

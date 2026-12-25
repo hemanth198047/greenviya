@@ -57,12 +57,13 @@ export function Specialists() {
 
 interface Statement { businessId: string; business: string; month: string; orders: number; salesMinor: number; commissionMinor: number; settledMinor: number; currency: string }
 
-export function CommissionStatements({ path, admin }: { path: string; admin?: boolean }) {
+export function CommissionStatements({ path, admin, payable }: { path: string; admin?: boolean; payable?: boolean }) {
   const list = useLoad(() => api<Statement[]>(path), [path]);
   return (
     <details><summary>{t('Commission statements')}</summary>
       <ul className="list">{list.data?.map((s) => { const due = s.commissionMinor - s.settledMinor; return <li key={s.businessId + s.month}>
         <div><strong>{s.month.slice(0, 7)}{admin ? ` · ${s.business}` : ''}</strong><small>{t('Orders')}: {s.orders} · {inr(s.salesMinor, s.currency)} · {t('Commission')}: {inr(s.commissionMinor, s.currency)} · {t('Due')}: {inr(due, s.currency)}</small></div>
+        {payable && due >= 100 && s.currency === 'INR' && <button onClick={() => api<{ url: string }>(`/market/businesses/${s.businessId}/commission/${s.month}/pay`, 'POST').then((r) => location.assign(r.url)).catch(fail)}>{t('Pay')}</button>}
         {admin && due > 0 && <button className="ghost" onClick={() => { const reference = prompt(t('Payment reference')); if (reference !== null) api(`/admin/commission/${s.businessId}/${s.month}`, 'POST', { reference }).then(list.reload).catch(fail); }}>{t('Mark received')}</button>}
       </li>; })}</ul>
     </details>

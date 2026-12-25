@@ -17,7 +17,7 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
 }
 
 export function State({ data, error, children }: { data: unknown; error: string; children: () => ReactNode }) {
-  if (error) return <p className="error" role="alert">{error}</p>;
+  if (error) return <p className="error" role="alert">{error}{error.includes('suspended') && <> <a href="/appeal">{t('Appeal')}</a></>}</p>;
   if (data === undefined) return <p className="muted" role="status">{t('Loading…')}</p>;
   return <>{children()}</>;
 }

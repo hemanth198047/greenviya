@@ -54,8 +54,19 @@ public class SecurityConfig {
     JwtEncoder jwtEncoder(AppProperties props) { return new NimbusJwtEncoder(new ImmutableSecret<>(key(props))); }
 
     @Bean
-    JwtDecoder jwtDecoder(AppProperties props) {
-        return NimbusJwtDecoder.withSecretKey(key(props)).macAlgorithm(MacAlgorithm.HS256).build();
+    JwtDecoder jwtDecoder(AppProperties props, org.springframework.jdbc.core.simple.JdbcClient db) {
+        var decoder = NimbusJwtDecoder.withSecretKey(key(props)).macAlgorithm(MacAlgorithm.HS256).build();
+        // Signing out, suspension or a password change ends access at once, not when the token runs out.
+        decoder.setJwtValidator(new org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator<>(
+                new org.springframework.security.oauth2.jwt.JwtTimestampValidator(), token -> {
+            String session = token.getClaimAsString("sid");
+            boolean open = session != null && db.sql("select exists(select 1 from refresh_tokens where family_id = ?::uuid "
+                    + "and not revoked)").param(session).query(Boolean.class).single();
+            return open ? org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.success()
+                    : org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.failure(
+                            new org.springframework.security.oauth2.core.OAuth2Error("invalid_token", "Signed out", null));
+        }));
+        return decoder;
     }
 
     @Bean

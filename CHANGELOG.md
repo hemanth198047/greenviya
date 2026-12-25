@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0 (25 Dec 2026)
+- Signing out ends access at once. Failed sign-ins are counted in the database. `REQUIRE_VERIFIED_EMAIL` is new.
+- Suspended people can appeal. Audit log search and CSV download.
+- ZIP export with photos. Deleting an account keeps shared gardens.
+- Edit projects, posts, comments, businesses and (API only) courses. Seller replies to reviews.
+- Group expense balances, community impact totals, commission payment links, sensor history pruning.
+Not formally tested.
+
 ## 0.20.0 (24 Dec 2026)
 - Space photo reading; offline lesson and goal progress on mobile; guess limit on two-step codes.
 - Logo, social card, landing page, store listing draft, security self-review.

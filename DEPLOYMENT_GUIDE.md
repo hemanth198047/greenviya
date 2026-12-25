@@ -33,6 +33,8 @@ These must be passed to the `api` service (they are read from `.env` through `en
 | `GOOGLE_PLAY_PACKAGE`, `_SERVICE_EMAIL`, `_PRIVATE_KEY` | Verify Play subscriptions. |
 | `APPLE_BUNDLE_ID`, `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Verify App Store transactions. |
 | `STORE_PRODUCT_<PLAN>` | Store product id that grants a plan. |
+| `REQUIRE_VERIFIED_EMAIL` | `true` blocks posting, selling and publishing until the email is verified. |
+| `SENSOR_KEEP_DAYS` | Days of sensor readings kept. Default 400; `0` keeps all. |
 
 PostGIS and pgvector are optional. The application enables them if its database user may; otherwise have an
 administrator run `create extension postgis; create extension vector;` and restart.

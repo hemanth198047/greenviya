@@ -219,4 +219,27 @@ public class WorkspaceController {
     private static void need(int rows) {
         if (rows == 0) throw ApiException.notFound("Item");
     }
+
+    public record Share(UUID userId, String name, double paid, double balance, String currency) {}
+
+    /**
+     * Each recorded expense shared equally by today's members, per currency. A positive balance means the group owes
+     * that person. It is a guide: nothing is paid through Greenviya.
+     */
+    @GetMapping("/expenses/shares")
+    List<Share> shares(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID groupId) {
+        access.require(Current.id(jwt), groupId, Role.MEMBER);
+        return db.sql("""
+                with m as (select user_id from group_members where group_id = :g),
+                  c as (select currency, sum(amount) as total from group_expenses
+                    where group_id = :g and paid_by in (select user_id from m) group by currency)
+                select u.id as user_id, u.display_name as name,
+                  coalesce(sum(x.amount), 0)::float8 as paid,
+                  round((coalesce(sum(x.amount), 0) - c.total / (select count(*) from m))::numeric, 2)::float8 as balance,
+                  c.currency
+                from c cross join m join users u on u.id = m.user_id
+                left join group_expenses x on x.group_id = :g and x.paid_by = m.user_id and x.currency = c.currency
+                group by u.id, u.display_name, c.currency, c.total order by c.currency, balance desc""")
+                .param("g", groupId).query(Share.class).list();
+    }
 }

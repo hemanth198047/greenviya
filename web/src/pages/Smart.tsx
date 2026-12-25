@@ -1,3 +1,4 @@
+import { CommunityImpact } from './Open';
 import { Specialists } from './Security';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -114,6 +115,7 @@ export function ImpactPage() {
       <State data={data} error={error}>{() => <>
         <div className="stats">{items.map(([k, n]) => <div key={k}><b>{Math.round((data![k] as number) * 100) / 100}</b><span>{n}</span></div>)}</div>
         <p className="muted">{data!.basis}{t('. Counts cover gardens you own.')}</p>
+        <CommunityImpact />
         <button className="ghost" onClick={() => window.print()}>{t('Print or save as PDF')}</button>
       </>}</State>
     </>

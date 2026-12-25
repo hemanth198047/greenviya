@@ -32,8 +32,10 @@ public class AccountController {
     private final JdbcClient db;
     private final PasswordEncoder passwords;
     private final Audit audit;
+    private final com.greenviya.photo.FileStorage storage;
 
-    public AccountController(JdbcClient db, PasswordEncoder passwords, Audit audit) {
+    public AccountController(JdbcClient db, PasswordEncoder passwords, Audit audit, com.greenviya.photo.FileStorage storage) {
+        this.storage = storage;
         this.db = db;
         this.passwords = passwords;
         this.audit = audit;
@@ -122,6 +124,37 @@ public class AccountController {
                 .body(out.append('}').toString());
     }
 
+    private static final String MY_FILES = "select file_key from photos where plant_id in (" + MY_PLANTS + ") "
+            + "union select file_key from garden_photos where garden_id in (" + MY_GARDENS + ") "
+            + "union select file_key from space_photos where user_id = :u "
+            + "union select file_key from place_photos where user_id = :u "
+            + "union select file_key from post_photos where post_id in (select id from posts where author_id = :u)";
+
+    /** The same data as /export plus the pictures, as one zip. */
+    @GetMapping(value = "/export.zip", produces = "application/zip")
+    ResponseEntity<org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody> exportZip(
+            @AuthenticationPrincipal Jwt jwt) {
+        String data = export(jwt).getBody();
+        List<String> keys = db.sql(MY_FILES).param("u", Current.id(jwt)).query(String.class).list();
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=greenviya-data.zip")
+                .body(out -> {
+                    try (var zip = new java.util.zip.ZipOutputStream(out)) {
+                        zip.putNextEntry(new java.util.zip.ZipEntry("data.json"));
+                        zip.write(data.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                        for (String key : keys) {
+                            byte[] file;
+                            try {
+                                file = storage.get(key);
+                            } catch (RuntimeException e) {
+                                continue; // a missing file must not lose the rest of the export
+                            }
+                            zip.putNextEntry(new java.util.zip.ZipEntry("photos/" + key));
+                            zip.write(file);
+                        }
+                    }
+                });
+    }
+
     private final java.util.Map<UUID, java.util.ArrayDeque<Long>> attempts = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** Used to leave the children's mode on a shared device. Limited to five tries a minute. */
@@ -163,7 +196,15 @@ public class AccountController {
         db.sql("update orders set status = 'CANCELLED' where buyer_id = ? and status in ('PLACED','ACCEPTED')").param(me).update();
         db.sql("update orders set address = null, phone = null, note = null, preferred_date = null where buyer_id = ?")
                 .param(me).update();
-        List<UUID> owned = db.sql(MY_GARDENS).param("u", me).query(UUID.class).list();
+        // A garden someone else works in passes to them; only gardens nobody else uses are deleted.
+        for (UUID garden : db.sql(MY_GARDENS).param("u", me).query(UUID.class).list()) {
+            db.sql("update garden_members set role = 'OWNER' where garden_id = :g and user_id = (select user_id from garden_members "
+                    + "where garden_id = :g and user_id <> :u order by (role = 'EDITOR') desc limit 1)")
+                    .param("g", garden).param("u", me).update();
+        }
+        List<UUID> owned = db.sql("select garden_id from garden_members m where user_id = :u and role = 'OWNER' and not exists("
+                + "select 1 from garden_members o where o.garden_id = m.garden_id and o.user_id <> :u)")
+                .param("u", me).query(UUID.class).list();
         owned.forEach(g -> db.sql("delete from gardens where id = ?").param(g).update());
         // Hand owned groups to the longest-standing moderator or member; delete groups left empty.
         List<UUID> groups = db.sql("select group_id from group_members where user_id = ? and role = 'OWNER'")

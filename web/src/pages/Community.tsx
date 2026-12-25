@@ -50,6 +50,7 @@ function PostList({ posts, canAct, canModerate, reload }: { posts: Post[]; canAc
           <button className="link" onClick={() => act(`/users/${p.authorId}/follow`, p.following ? 'DELETE' : 'PUT')}>{p.following ? 'Unfollow' : 'Follow'}</button>
           <button className="link" onClick={() => report('POST', p.id)}>{tr('Report')}</button>
           <button className="link" onClick={() => { if (confirm(`Block ${p.authorName}? You will no longer see each other's posts.`)) act(`/users/${p.authorId}/block`, 'PUT'); }}>{tr('Block')}</button>
+          {p.authorId === me && <button className="link" onClick={() => { const body = prompt(tr('Edit post'), p.body); if (body?.trim()) api(`/posts/${p.id}`, 'PUT', { body }).then(reload).catch((e: Error) => alert(e.message)); }}>{tr('Edit')}</button>}
           {canModerate && <button className="link" onClick={() => { if (confirm('Delete this post?')) act(`/posts/${p.id}`, 'DELETE'); }}>{tr('Delete')}</button>}
         </div>
         {open === p.id && <Comments postId={p.id} canReply={canAct} />}

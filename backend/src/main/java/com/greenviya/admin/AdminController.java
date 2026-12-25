@@ -113,7 +113,6 @@ public class AdminController {
         if (admins.is(id)) throw ApiException.bad("Administrators cannot be suspended here");
         if (db.sql("update users set suspended_at = case when ? then coalesce(suspended_at, now()) end where id = ?")
                 .params(in.suspended(), id).update() == 0) throw ApiException.notFound("Account");
-        if (in.suspended()) db.sql("update refresh_tokens set revoked = true where user_id = ?").param(id).update();
         audit.log(Current.id(jwt), in.suspended() ? "USER_SUSPENDED" : "USER_RESTORED", id.toString());
     }
 
@@ -132,10 +131,30 @@ public class AdminController {
         audit.log(Current.id(jwt), "REFUND_RECORDED", id.toString());
     }
 
+    private static final String AUDIT = "select created_at, user_id, action, detail from audit_logs where "
+            + "(:q = '' or position(:q in lower(action || ' ' || coalesce(detail, '') || ' ' || coalesce(user_id::text, ''))) > 0) "
+            + "order by id desc limit ";
+
     @GetMapping("/audit")
-    List<Entry> audit() {
-        return db.sql("select created_at, user_id, action, detail from audit_logs order by id desc limit 200")
-                .query(Entry.class).list();
+    List<Entry> audit(@RequestParam(defaultValue = "") String q) {
+        return db.sql(AUDIT + 200).param("q", q.trim().toLowerCase()).query(Entry.class).list();
+    }
+
+    @GetMapping(value = "/audit/export", produces = "text/csv")
+    String auditCsv(@RequestParam(defaultValue = "") String q) {
+        var out = new StringBuilder("time,user,action,detail\n");
+        for (Entry e : db.sql(AUDIT + 10000).param("q", q.trim().toLowerCase()).query(Entry.class).list()) {
+            out.append(e.createdAt()).append(',').append(e.userId() == null ? "" : e.userId()).append(',')
+                    .append(cell(e.action())).append(',').append(cell(e.detail())).append('\n');
+        }
+        return out.toString();
+    }
+
+    /** Quoted, and never starting like a spreadsheet formula. */
+    private static String cell(String v) {
+        if (v == null) return "";
+        String safe = !v.isEmpty() && "=+-@".indexOf(v.charAt(0)) >= 0 ? "'" + v : v;
+        return '"' + safe.replace("\"", "\"\"") + '"';
     }
 
     /** Counts from data the product already holds. No tracking scripts or per-person profiles. */

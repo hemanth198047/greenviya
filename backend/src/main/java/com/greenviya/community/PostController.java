@@ -146,4 +146,24 @@ public class PostController {
         if (minimum == null) access.requireReadable(me, group);
         else access.require(me, group, minimum);
     }
+
+    /** Only the author may change words; moderators can remove a post but not rewrite it. */
+    @PutMapping("/posts/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void edit(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody NewComment in) {
+        UUID me = Current.id(jwt);
+        visiblePost(me, id, Role.MEMBER);
+        if (db.sql("update posts set body = ?, edited_at = now() where id = ? and author_id = ? and not hidden")
+                .params(in.body().trim(), id, me).update() == 0) throw ApiException.notFound("Post");
+    }
+
+    @PutMapping("/comments/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void editComment(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody NewComment in) {
+        UUID me = Current.id(jwt);
+        UUID post = db.sql("select post_id from comments where id = ? and author_id = ? and not hidden").params(id, me)
+                .query(UUID.class).optional().orElseThrow(() -> ApiException.notFound("Comment"));
+        visiblePost(me, post, Role.MEMBER);
+        db.sql("update comments set body = ?, edited_at = now() where id = ?").params(in.body().trim(), id).update();
+    }
 }

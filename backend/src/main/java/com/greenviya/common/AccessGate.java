@@ -25,9 +25,12 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
     private final Admins admins;
 
     private final boolean adminMfaRequired;
+    private final boolean requireVerifiedEmail;
 
     public AccessGate(JdbcClient db, Admins admins,
-            @org.springframework.beans.factory.annotation.Value("${ADMIN_MFA_REQUIRED:false}") boolean adminMfaRequired) {
+            @org.springframework.beans.factory.annotation.Value("${ADMIN_MFA_REQUIRED:false}") boolean adminMfaRequired,
+            @org.springframework.beans.factory.annotation.Value("${REQUIRE_VERIFIED_EMAIL:false}") boolean requireVerifiedEmail) {
+        this.requireVerifiedEmail = requireVerifiedEmail;
         this.adminMfaRequired = adminMfaRequired;
         this.db = db;
         this.admins = admins;
@@ -46,7 +49,8 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
                 + "from users where id = ?").param(user).query(Flags.class).optional()
                 .orElseThrow(() -> ApiException.unauthorized("This account no longer exists"));
         // A suspended person can still export or delete their data.
-        if (flags.suspended() && !request.getRequestURI().startsWith("/api/v1/account/")) {
+        if (flags.suspended() && !request.getRequestURI().startsWith("/api/v1/account/")
+                && !request.getRequestURI().equals("/api/v1/me/appeal")) {
             throw new ApiException(HttpStatus.FORBIDDEN, "This account is suspended");
         }
         String feature = feature(request.getRequestURI());
@@ -62,6 +66,12 @@ public class AccessGate implements WebMvcConfigurer, HandlerInterceptor {
         if (admin != null && adminMfaRequired && !db.sql("select mfa_enabled from users where id = ?").param(user)
                 .query(Boolean.class).single()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Turn on two-step sign-in in Settings to use this");
+        }
+        // With REQUIRE_VERIFIED_EMAIL, anything other people will see or buy needs a proven address.
+        if (requireVerifiedEmail && !"GET".equals(request.getMethod())
+                && request.getRequestURI().matches("/api/v1/(groups|posts|messages|market|places|observations|projects)(/.*)?")
+                && !db.sql("select email_verified_at is not null from users where id = ?").param(user).query(Boolean.class).single()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Confirm your email address to use this");
         }
         if (has(method, AdultOnly.class) && !flags.adult()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Confirm that you are 18 or older to use this");

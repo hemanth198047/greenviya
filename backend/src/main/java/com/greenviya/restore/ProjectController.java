@@ -143,4 +143,16 @@ public class ProjectController {
                 .params(id, user, in.role()).update();
         audit.log(me, "PROJECT_STAFF", id + " " + user + " " + in.role());
     }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void edit(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody Input in) {
+        UUID me = Current.id(jwt);
+        access.requireManager(me, id);
+        // Which organisation a project belongs to is fixed when it is created.
+        db.sql("update projects set name = ?, goal = ?, description = ?, category = ?, locality = ?, visibility = ?, "
+                + "target_trees = ? where id = ?").params(in.name().trim(), in.goal().trim(), in.description(), in.category(),
+                in.locality(), in.visibility(), in.targetTrees(), id).update();
+        audit.log(me, "PROJECT_EDITED", id.toString());
+    }
 }

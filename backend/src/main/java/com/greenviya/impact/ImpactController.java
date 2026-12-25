@@ -38,4 +38,21 @@ public class ImpactController {
                         rs.getDouble(5), rs.getDouble(6), "User-reported, not independently verified"))
                 .single();
     }
+
+    /** Totals across public projects, counted from their own records. Nothing about any one person. */
+    @GetMapping("/api/v1/impact/community")
+    java.util.Map<String, Object> community() {
+        var out = db.sql("""
+                with p as (select id from projects where visibility = 'PUBLIC')
+                select (select count(*) from p) as projects,
+                  (select count(*) from trees where project_id in (select id from p)) as trees_registered,
+                  (select count(*) from signups s join activities a on a.id = s.activity_id
+                     where s.attended and a.project_id in (select id from p)) as volunteer_attendances,
+                  (select coalesce(sum(s.hours), 0) from signups s join activities a on a.id = s.activity_id
+                     where s.attended and a.project_id in (select id from p)) as volunteer_hours,
+                  (select count(*) from impact_claims where status = 'CHECKED' and project_id in (select id from p)) as checked_claims
+                """).query().singleRow();
+        out.put("basis", "Reported by public projects. Only claims marked checked were reviewed by a second person.");
+        return out;
+    }
 }

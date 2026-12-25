@@ -14,12 +14,4 @@ class PasswordsTest {
         assertThrows(ApiException.class, () -> Passwords.requireAcceptable("me@example.com", "Me@Example.com"));
         assertDoesNotThrow(() -> Passwords.requireAcceptable("green-leaf-monsoon-42", "me@example.com"));
     }
-
-    @Test
-    void locksOneAccountAfterRepeatedFailuresOnly() {
-        var throttle = new LoginThrottle();
-        for (int i = 0; i < LoginThrottle.LIMIT; i++) throttle.failed("a@example.com");
-        assertThrows(ApiException.class, () -> throttle.check("A@example.com"));
-        assertDoesNotThrow(() -> throttle.check("b@example.com"));
-    }
 }
