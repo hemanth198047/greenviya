@@ -10,7 +10,7 @@ as a minimum. Nothing has been formally tested.
 | Photos | One picture per item; no galleries |
 | Community and projects | No sponsor or CSR filing format beyond CSV |
 | Market | Appointment slots are a list, not a calendar; no tax invoices |
-| Garden tools | No map polygon drawing, drag-to-move designer, crop rotation, spacing and companion rules, soil and compost guides |
+| Garden tools | No boundary drawing on a map. Companion pairs are empty until experts write them |
 | 51 Testing | Only a starter set; no browser, device, accessibility, performance or payment tests |
 | 52 Phase 7 | An actual deployment; store screenshots and artwork beyond a logo, social card and landing page |
 | Mobile | No designer, project creation, tree registration, selling screens or in-app purchase button; never run on a device |
