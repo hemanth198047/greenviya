@@ -46,6 +46,9 @@ export function restore(): Promise<boolean> {
   return refreshing;
 }
 
+/** A picture that needs the signed-in person's token. */
+export const picture = (path: string) => ({ uri: `${BASE}/api/v1${path}`, headers: { Authorization: `Bearer ${access}` } });
+
 export const hasSession = async () => !!(await SecureStore.getItemAsync(KEY));
 
 export async function signIn(path: '/auth/login' | '/auth/register', body: unknown) {

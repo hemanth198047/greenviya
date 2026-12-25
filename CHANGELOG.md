@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.23.0 (25 Dec 2026)
+- Mobile: marketplace, orders, quotations, community, projects, organisations, Green Kids.
+- Mobile: edit and delete gardens and plants, photo gallery, plant identification, profile and email verification.
+Type checked; never run on a device.
+
 ## 0.22.0 (25 Dec 2026)
 - Photos for groups, listings, businesses, trees and support requests.
 - Opt-in public profiles, group challenges, announcement notices.

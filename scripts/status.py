@@ -363,6 +363,18 @@ f("market", "Order summary", "Printable record, not a tax invoice", phase=22, fe
 f("market", "Quotation messages", "Buyer and seller talk about a quote", phase=22, fe="Implemented", be="Implemented", db="Implemented")
 f("knowledge", "Course editing screen", "Teachers correct courses and lessons", phase=22, fe="Implemented", be="Implemented", db="Implemented")
 
+f("mobile", "Marketplace browse and order", "Listings, ordering, quotation request", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "My orders", "Order list, cancel, payment link", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Quotations", "Accept, decline, messages", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Community", "Groups, posts, replies, challenges", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Projects and volunteering sign-up", "Project updates and activity sign-up", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Organisations", "Join by code and dashboard", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Green Kids profiles", "Child profiles and recorded activities", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Edit and delete gardens and plants", "Rename, change status, delete", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Photo gallery", "Plant photo timeline with removal", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Plant identification", "Photo to AI identification", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+f("mobile", "Profile and email verification", "Public profile and verification email", phase=23, fe="Implemented", be="Implemented", db="Implemented", issues=["Never run on a device or emulator"])
+
 # ---- Not built yet
 def todo(module, feature, phase):
     f(module, feature, feature, status="Not started", phase=phase, fe="Not started", be="Not started",

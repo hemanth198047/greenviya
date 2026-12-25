@@ -1,5 +1,5 @@
 # What the brief asks for that is not built
-Updated on 25 Dec 2026 after batch 22, against `docs/MASTER_PROMPT.md`. A review by reading, not testing, so treat it
+Updated on 25 Dec 2026 after batch 23, against `docs/MASTER_PROMPT.md`. A review by reading, not testing, so treat it
 as a minimum. Nothing has been formally tested.
 
 ## Not built, or only partly
@@ -13,7 +13,7 @@ as a minimum. Nothing has been formally tested.
 | Garden tools | No map polygon drawing, drag-to-move designer, crop rotation, spacing and companion rules, soil and compost guides |
 | 51 Testing | Only a starter set; no browser, device, accessibility, performance or payment tests |
 | 52 Phase 7 | An actual deployment; store screenshots and artwork beyond a logo, social card and landing page |
-| Mobile | Marketplace, projects other than tree inspections, organisations, designer and Green Kids are web only |
+| Mobile | No designer, project creation, tree registration, selling screens or in-app purchase button; never run on a device |
 | 45 Security | A self-review only (`docs/SECURITY_REVIEW.md`); no independent review |
 
 ## Built in a narrower form than the brief describes

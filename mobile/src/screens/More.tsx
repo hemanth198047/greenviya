@@ -7,6 +7,9 @@ import { enablePush } from '../push';
 import { Button, Card, Input, Screen, nice, useAction } from '../ui';
 import { Around, Assistants, Goals, Learn, Messages, Security, Sensors, Suggestions, Volunteering } from './Extra';
 import { Inspections, Journal, Observe } from './Field';
+import { Groups, Organisations, Projects } from './Community';
+import { Market, Orders, Quotes } from './Market';
+import { Identify, Kids, Profile } from './Personal';
 import { t } from '../i18n';
 
 interface Species { id: string; commonName: string; scientificName: string; regionalNames: string; description: string; sunlight: string; toxicityNote: string | null }
@@ -58,7 +61,7 @@ function Waiting({ back }: { back: () => void }) {
 
 const WEB = process.env.EXPO_PUBLIC_WEB_URL ?? 'http://10.0.2.2:5173';
 
-const PAGES = { journal: ['Journal', Journal], observe: ['Observe nature', Observe], plants: ['Plant encyclopedia', Plants], trees: ['Tree inspections', Inspections], alerts: ['Alerts', Alerts], waiting: ['Waiting to send', Waiting],
+const PAGES = { identify: ['Identify a plant', Identify], community: ['Community', Groups], market: ['Marketplace', Market], orders: ['My orders', Orders], quotes: ['Quotations', Quotes], projects: ['Projects', Projects], orgs: ['Organisations', Organisations], kids: ['Green Kids', Kids], profile: ['My profile', Profile], journal: ['Journal', Journal], observe: ['Observe nature', Observe], plants: ['Plant encyclopedia', Plants], trees: ['Tree inspections', Inspections], alerts: ['Alerts', Alerts], waiting: ['Waiting to send', Waiting],
   around: ['Around you', Around], suggest: ['Plants suggested for you', Suggestions], assistants: ['Specialist assistants', Assistants],
   messages: ['Messages', Messages], learn: ['Learn', Learn], volunteering: ['My volunteering', Volunteering],
   goals: ['Garden goals', Goals], sensors: ['Sensors', Sensors], security: ['Two-step sign-in', Security] } as const;
